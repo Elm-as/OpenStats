@@ -1,7 +1,7 @@
 """Authentication domain logic: route guards (simplified for Open Source)."""
 
 from functools import wraps
-from flask import current_app, g, request
+from flask import current_app, g, jsonify, request
 from app.models.user import User
 
 def _get_dev_user():
@@ -72,6 +72,10 @@ def login_required(f):
         # Mode open-source : pas de comptes, pas de tokens.
         # On utilise un utilisateur local unique pour garder la compatibilité
         # avec les champs (uploaded_by, audits, etc.).
+        if current_app.config.get("SAAS_MODE", False):
+            # En ligne, X-Client-Id permettrait de se faire passer pour un autre.
+            # Les vrais comptes (JWT) arrivent à l'étape suivante.
+            return jsonify({"error": "Authentification requise"}), 401
         g.current_user = _get_dev_user()
         return f(*args, **kwargs)
 

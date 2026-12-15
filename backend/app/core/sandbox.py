@@ -134,11 +134,22 @@ def _worker_run_custom(code: str, df: pd.DataFrame, params: dict[str, Any] | Non
         queue.put({"status": "error", "message": str(exc)})
 
 
+def _refuser_en_ligne() -> None:
+    """Les scripts Python libres restent réservés au desktop tant qu'ils ne tournent pas en conteneur isolé."""
+    try:
+        from flask import current_app
+        if current_app and current_app.config.get("SAAS_MODE", False):
+            raise ValueError("Les scripts Python sont disponibles uniquement dans l'application desktop.")
+    except RuntimeError:
+        pass  # hors contexte Flask (tests unitaires, desktop)
+
+
 def run_sandboxed_transform(code: str, df: pd.DataFrame, timeout_seconds: int = 30) -> pd.DataFrame:
     """
     Exécute un script de transformation de DataFrame dans un processus isolé.
     Retourne le DataFrame résultat ou lève ValueError en cas d'erreur ou timeout.
     """
+    _refuser_en_ligne()
     validate_python_code_safety(code)
 
     ctx = mp.get_context("spawn")
@@ -167,6 +178,7 @@ def run_sandboxed_custom(code: str, df: pd.DataFrame, params: dict[str, Any] | N
     Exécute une fonction d'analyse 'analyze_custom(df, params)' dans un processus isolé.
     Retourne le dictionnaire de résultats ou lève ValueError.
     """
+    _refuser_en_ligne()
     validate_python_code_safety(code)
 
     ctx = mp.get_context("spawn")

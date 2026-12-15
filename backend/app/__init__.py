@@ -139,6 +139,11 @@ def create_app(config_class=Config):
 
     # Configuration Flask-CORS globale
     origins = app.config.get("CORS_ORIGINS", "*")
+    if app.config.get("SAAS_MODE", False):
+        if app.config.get("LOCAL_DEV_MODE", False):
+            raise RuntimeError("SAAS_MODE=true est incompatible avec LOCAL_DEV_MODE=true.")
+        if "*" in [o.strip() for o in origins.split(",")]:
+            raise RuntimeError("SAAS_MODE=true exige CORS_ORIGINS avec des domaines explicites (pas *).")
     cors_origins = "*" if origins == "*" else [o.strip() for o in origins.split(",") if o.strip()]
     if isinstance(cors_origins, list) and "*" in cors_origins:
         cors_origins = "*"

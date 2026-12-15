@@ -49,3 +49,8 @@ class Config:
     
     CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*")
 
+    # SaaS : true pour le service en ligne multi-clients, false pour le desktop.
+    # En ligne : pas d'identifiant X-Client-Id, pas de scripts Python libres,
+    # CORS limité à des domaines explicites.
+    SAAS_MODE = os.getenv("SAAS_MODE", "false").lower() == "true"
+
