@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Check, CheckCircle2, Clock, Loader2 } from 'lucide-react';
+import { Check, CheckCircle2, Clock, Download, Loader2 } from 'lucide-react';
+import { buildApiHeaders, resolveApiV1Url } from '../../lib/apiBase';
 import { baseApi } from '../../store/baseApi';
 import { useAppDispatch } from '../../hooks';
 import {
@@ -16,6 +17,19 @@ const fcfa = (n: number) => `${n.toLocaleString('fr-FR')} FCFA`;
 const duree = (mois: number) => (mois === 12 ? '1 an' : mois === 1 ? '1 mois' : `${mois} mois`);
 const dateCourte = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+
+async function telechargerRecu(reference: string): Promise<boolean> {
+  const rep = await fetch(resolveApiV1Url(`/abonnement/paiements/${encodeURIComponent(reference)}/recu.pdf`), {
+    headers: buildApiHeaders(),
+  }).catch(() => null);
+  if (!rep?.ok) return false;
+  const lien = document.createElement('a');
+  lien.href = URL.createObjectURL(await rep.blob());
+  lien.download = `recu_${reference}.pdf`;
+  lien.click();
+  URL.revokeObjectURL(lien.href);
+  return true;
+}
 
 const ATOUTS: Record<PassEnVente['formule'], string[]> = {
   etudiant: ['10 projets', 'Fichiers jusqu’à 50 Mo', '5 h de calcul par mois', 'Tous les modules, Auto complet', 'Exports sans mention'],
@@ -148,6 +162,17 @@ export function ChoisirFormule() {
                 <span className={p.statut === 'paye' ? 'ui-tag ui-tag-ok' : 'ui-tag'}>
                   {p.statut === 'paye' ? 'Payé' : <><Clock aria-hidden="true" style={{ width: 12, height: 12 }} /> En attente</>}
                 </span>
+                {p.statut === 'paye' && (
+                  <button
+                    type="button"
+                    className="ui-btn ui-btn-ghost"
+                    onClick={async () => {
+                      if (!(await telechargerRecu(p.reference))) setErreur('Le reçu n’a pas pu être téléchargé. Réessayez.');
+                    }}
+                  >
+                    <Download aria-hidden="true" style={{ width: 12, height: 12 }} /> Reçu
+                  </button>
+                )}
               </li>
             ))}
           </ul>

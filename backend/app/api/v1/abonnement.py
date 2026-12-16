@@ -116,6 +116,21 @@ def etat_paiement(reference):
     return jsonify(p.to_dict())
 
 
+@api_v1_bp.route("/abonnement/paiements/<reference>/recu.pdf", methods=["GET"])
+@login_required
+def recu_paiement(reference):
+    """Reçu PDF d'un paiement confirmé."""
+    from flask import send_file
+    import io
+    from app.models.paiement import Paiement
+    from app.services.recu import recu_pdf
+    p = Paiement.query.filter_by(id=reference, user_id=g.current_user.id).first()
+    if p is None or p.statut != "paye":
+        return jsonify({"error": "Reçu introuvable : ce paiement n'est pas confirmé."}), 404
+    return send_file(io.BytesIO(recu_pdf(p, g.current_user.email)), mimetype="application/pdf",
+                     as_attachment=True, download_name=f"recu_{p.id}.pdf")
+
+
 @api_v1_bp.route("/abonnement/webhook/saspay", methods=["POST"])
 def webhook_saspay():
     """Notification SasPay. Publique, mais rien n'est cru sans signature valide."""

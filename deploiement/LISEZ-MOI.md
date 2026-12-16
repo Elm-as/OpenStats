@@ -25,6 +25,10 @@ corriger (`docker compose logs web`).
 - Sauvegarde : lancer `scripts/sauvegarde.sh` une fois à la main, puis
   restaurer l'archive sur une base vide pour vérifier qu'elle est bonne.
   Enfin l'ajouter à cron (voir l'en-tête du script).
+- Rappels de fin de pass (7 jours puis 1 jour avant) : une ligne cron par jour,
+  par exemple à 9 h :
+  `0 9 * * * cd /opt/openstats/deploiement && docker compose exec -T web flask --app run abonnement rappels`
+  Il faut que SMTP soit configuré, sinon les e-mails sont seulement écrits dans les journaux.
 - Renseigner l'hébergeur et le pays sur le site
   (`NEXT_PUBLIC_HEBERGEUR`, `NEXT_PUBLIC_HEBERGEMENT_PAYS`).
 

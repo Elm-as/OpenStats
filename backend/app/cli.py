@@ -1,4 +1,4 @@
-"""Commandes d'administration : `flask --app wsgi abonnement ...`."""
+"""Commandes d'administration : `flask --app run abonnement ...`."""
 
 import click
 from flask.cli import AppGroup
@@ -37,3 +37,11 @@ def voir_cmd(email):
     click.echo(f"Formule en cours : {formule_de(user.id)}")
     for a in Abonnement.query.filter_by(user_id=user.id).order_by(Abonnement.debut).all():
         click.echo(f"  {a.formule:9} {a.debut:%d/%m/%Y} -> {a.fin:%d/%m/%Y}  ({a.source})")
+
+
+@abonnement_cli.command("rappels")
+def rappels():
+    """Envoie les rappels de fin de pass (7 jours, puis 1 jour avant). Une fois par jour."""
+    from app.services.rappels import envoyer_rappels
+
+    click.echo(f"{envoyer_rappels()} rappel(s) envoyé(s).")

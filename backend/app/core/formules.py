@@ -120,3 +120,20 @@ def accorder(user_id: str, formule: str, jours: int, source: str = "admin", refe
     db.session.add(a)
     db.session.commit()
     return a
+
+
+def projets_en_lecture_seule(user_id: str) -> set[str]:
+    """Projets au-delà de la limite de la formule actuelle (après la fin d'un pass).
+
+    Les plus récemment modifiés restent modifiables, dans la limite de la
+    formule ; les autres restent consultables, exportables et supprimables,
+    mais ne se modifient plus. Rien n'est effacé.
+    """
+    from app.models.dataset import Dataset
+
+    maximum = limites(user_id)["projets"]
+    if maximum == SANS_LIMITE:
+        return set()
+    projets = (Dataset.query.filter(Dataset.uploaded_by == user_id)
+               .order_by(Dataset.updated_at.desc(), Dataset.created_at.desc()).all())
+    return {d.id for d in projets[maximum:]}

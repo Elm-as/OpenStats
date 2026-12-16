@@ -168,3 +168,15 @@ def test_offres(c):
     d = c.get("/api/v1/abonnement/offres", headers=h).get_json()
     assert {"formule": "pro", "nom": "Pro", "mois": 12, "prix": 50000, "jours": 365, "prix_par_mois": 4167} in d["passes"]
     assert d["paiement_ouvert"] is True
+
+
+def test_recu_pdf_seulement_pour_un_paiement_confirme(c, saspay):
+    h, _ = _compte(c)
+    ref = c.post("/api/v1/abonnement/paiement", json={"formule": "etudiant", "mois": 3}, headers=h).get_json()["reference"]
+    assert c.get(f"/api/v1/abonnement/paiements/{ref}/recu.pdf", headers=h).status_code == 404
+    _webhook(c, _succes(ref, "6000.00"))
+    rep = c.get(f"/api/v1/abonnement/paiements/{ref}/recu.pdf", headers=h)
+    assert rep.status_code == 200 and rep.mimetype == "application/pdf"
+    assert rep.data.startswith(b"%PDF")
+    h2, _ = _compte(c, "b@ex.com")
+    assert c.get(f"/api/v1/abonnement/paiements/{ref}/recu.pdf", headers=h2).status_code == 404
