@@ -252,7 +252,8 @@ class DatasetManager(
     def list_datasets(self, page: int = 1, per_page: int = 20, user_id: str = None, workspace_id: str = None) -> dict:
         """Liste paginée des datasets filtrés par utilisateur et/ou workspace."""
         from flask import current_app, g
-        query = Dataset.query
+        from app.core.isolation import datasets_visibles
+        query = datasets_visibles()
         if user_id:
             query = query.filter_by(uploaded_by=user_id)
         elif not current_app.config.get("AUTH_ENABLED", False):
