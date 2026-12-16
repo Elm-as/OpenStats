@@ -53,4 +53,12 @@ class Config:
     # En ligne : pas d'identifiant X-Client-Id, pas de scripts Python libres,
     # CORS limité à des domaines explicites.
     SAAS_MODE = os.getenv("SAAS_MODE", "false").lower() == "true"
+    JWT_DUREE_HEURES = int(os.getenv("JWT_DUREE_HEURES", "168"))  # 7 jours
+
+    # E-mails (codes de connexion). Sans SMTP_HOST, les e-mails vont dans les logs.
+    SMTP_HOST = os.getenv("SMTP_HOST", "")
+    SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+    SMTP_USER = os.getenv("SMTP_USER", "")
+    SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+    SMTP_FROM = os.getenv("SMTP_FROM", "")
 

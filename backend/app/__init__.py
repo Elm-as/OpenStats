@@ -168,7 +168,8 @@ def create_app(config_class=Config):
     migrate.init_app(app, db)
 
     # Flask-Limiter : désactivé par défaut en mode local (pas d'attaques à limiter).
-    limiter.enabled = False
+    # En ligne (SAAS_MODE), il est actif pour freiner les essais de mots de passe.
+    limiter.enabled = bool(app.config.get("SAAS_MODE", False)) and not app.config.get("TESTING", False)
     limiter.init_app(app)
 
     # Logging structuré

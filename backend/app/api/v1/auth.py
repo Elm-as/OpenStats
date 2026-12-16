@@ -1,0 +1,177 @@
+"""Comptes du mode SaaS : inscription, connexion par mot de passe ou par code e-mail.
+
+Ces routes n'existent qu'avec SAAS_MODE=true ; le desktop garde son utilisateur local.
+"""
+
+import hashlib
+import hmac
+import re
+import secrets
+from datetime import datetime, timedelta, timezone
+
+from flask import current_app, g, jsonify, request
+from werkzeug.security import check_password_hash, generate_password_hash
+
+from app.api.v1 import api_v1_bp
+from app.core.auth import login_required
+from app.core.tokens import creer_jeton
+from app.extensions import db, limiter
+from app.models.login_code import LoginCode
+from app.models.user import User
+from app.models.workspace import Workspace
+from app.services.mailer import envoyer_email
+
+MOT_DE_PASSE_MIN = 8
+CODE_DUREE_MINUTES = 10
+CODE_ESSAIS_MAX = 5
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+@api_v1_bp.before_request
+def _routes_auth_saas_uniquement():
+    if request.path.startswith("/api/v1/auth/") and not current_app.config.get("SAAS_MODE", False):
+        return jsonify({"error": "Comptes disponibles uniquement en ligne"}), 404
+    return None
+
+
+def _email(data: dict) -> str:
+    return str(data.get("email") or "").strip().lower()
+
+
+def _hacher_code(email: str, code: str) -> str:
+    cle = current_app.config["SECRET_KEY"].encode()
+    return hmac.new(cle, f"{email}:{code}".encode(), hashlib.sha256).hexdigest()
+
+
+def _session(user: User):
+    user.update_last_login()
+    db.session.commit()
+    return jsonify({"token": creer_jeton(user.id), "user": user.to_dict()})
+
+
+def _nouvel_id(modele) -> str:
+    from app.models.base import generate_uuid
+    for _ in range(10):
+        candidat = generate_uuid()
+        if db.session.get(modele, candidat) is None:
+            return candidat
+    raise RuntimeError("Impossible de générer un identifiant libre")
+
+
+@api_v1_bp.route("/auth/register", methods=["POST"])
+@limiter.limit("10 per hour")
+def register():
+    data = request.get_json(silent=True) or {}
+    email = _email(data)
+    mot_de_passe = str(data.get("password") or "")
+    nom = str(data.get("display_name") or "").strip()[:100] or email.split("@")[0]
+
+    if not _EMAIL_RE.match(email) or len(email) > 255:
+        return jsonify({"error": "Adresse e-mail invalide"}), 400
+    if len(mot_de_passe) < MOT_DE_PASSE_MIN:
+        return jsonify({"error": f"Le mot de passe doit faire au moins {MOT_DE_PASSE_MIN} caractères"}), 400
+    if db.session.query(User).filter_by(email=email).first():
+        return jsonify({"error": "Un compte existe déjà avec cette adresse"}), 409
+
+    user = User(
+        id=_nouvel_id(User),
+        email=email,
+        display_name=nom,
+        password_hash=generate_password_hash(mot_de_passe),
+        role="analyst",
+        is_active=True,
+    )
+    db.session.add(user)
+    db.session.flush()
+    db.session.add(Workspace(id=_nouvel_id(Workspace), name="Mon espace", owner_id=user.id))
+    resp = _session(user)
+    resp.status_code = 201
+    return resp
+
+
+@api_v1_bp.route("/auth/login", methods=["POST"])
+@limiter.limit("10 per minute")
+def login():
+    data = request.get_json(silent=True) or {}
+    email = _email(data)
+    mot_de_passe = str(data.get("password") or "")
+    user = db.session.query(User).filter_by(email=email).first() if email else None
+
+    if user is None or not user.password_hash or not check_password_hash(user.password_hash, mot_de_passe):
+        return jsonify({"error": "E-mail ou mot de passe incorrect"}), 401
+    if not user.is_active:
+        return jsonify({"error": "Compte désactivé"}), 403
+    return _session(user)
+
+
+@api_v1_bp.route("/auth/code/request", methods=["POST"])
+@limiter.limit("5 per 15 minutes")
+def request_code():
+    """Envoie un code à 6 chiffres. Répond toujours pareil pour ne pas révéler quels e-mails existent."""
+    data = request.get_json(silent=True) or {}
+    email = _email(data)
+    user = db.session.query(User).filter_by(email=email).first() if _EMAIL_RE.match(email) else None
+
+    if user is not None and user.is_active:
+        db.session.query(LoginCode).filter_by(email=email, used=False).update({"used": True})
+        code = f"{secrets.randbelow(1_000_000):06d}"
+        db.session.add(LoginCode(
+            id=_nouvel_id(LoginCode),
+            email=email,
+            code_hash=_hacher_code(email, code),
+            expires_at=datetime.now(timezone.utc) + timedelta(minutes=CODE_DUREE_MINUTES),
+        ))
+        db.session.commit()
+        envoyer_email(
+            email,
+            "Votre code de connexion OpenStats",
+            f"Votre code de connexion : {code}\n\n"
+            f"Il est valable {CODE_DUREE_MINUTES} minutes. "
+            "Si vous n'avez rien demandé, ignorez ce message.",
+        )
+
+    return jsonify({"message": "Si un compte existe pour cette adresse, un code vient d'être envoyé."})
+
+
+@api_v1_bp.route("/auth/code/verify", methods=["POST"])
+@limiter.limit("10 per 15 minutes")
+def verify_code():
+    data = request.get_json(silent=True) or {}
+    email = _email(data)
+    code = str(data.get("code") or "").strip()
+    refus = (jsonify({"error": "Code invalide ou expiré"}), 401)
+
+    entree = (
+        db.session.query(LoginCode)
+        .filter_by(email=email, used=False)
+        .order_by(LoginCode.created_at.desc())
+        .first()
+    )
+    if entree is None:
+        return refus
+
+    expire = entree.expires_at
+    if expire.tzinfo is None:  # SQLite rend des dates sans fuseau
+        expire = expire.replace(tzinfo=timezone.utc)
+    if expire < datetime.now(timezone.utc) or entree.attempts >= CODE_ESSAIS_MAX:
+        entree.used = True
+        db.session.commit()
+        return refus
+
+    if not hmac.compare_digest(entree.code_hash, _hacher_code(email, code)):
+        entree.attempts += 1
+        db.session.commit()
+        return refus
+
+    entree.used = True
+    user = db.session.query(User).filter_by(email=email).first()
+    if user is None or not user.is_active:
+        db.session.commit()
+        return refus
+    return _session(user)
+
+
+@api_v1_bp.route("/auth/me", methods=["GET"])
+@login_required
+def me():
+    return jsonify({"user": g.current_user.to_dict()})
