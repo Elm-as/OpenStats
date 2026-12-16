@@ -106,3 +106,22 @@ def test_rapport_apres_analyse_auto_avec_transformations():
     bundle = {"cleaning_log": [{"action": "remove_duplicates"}],
               "transform_logs": {"logs": [{"column": "prix", "label": "Standardisation (Z-score)"}]}}
     assert _cleaning_lines(bundle) == ["remove_duplicates", "prix : Standardisation (Z-score)"]
+
+
+def _rapport_html(c, h):
+    ds = c.post("/api/v1/datasets/upload", data={"file": (io.BytesIO(b"x,y\n1,2\n3,4\n5,7\n"), "v.csv")},
+                headers=h, content_type="multipart/form-data").get_json()["dataset_id"]
+    rep = c.post(f"/api/v1/datasets/{ds}/report/professional/html", json={}, headers=h)
+    assert rep.status_code == 200, rep.get_data(as_text=True)[:300]
+    return rep.get_data(as_text=True)
+
+
+def test_rapport_decouverte_porte_la_mention(c):
+    h, _ = _compte(c)
+    assert "formule Découverte" in _rapport_html(c, h)
+
+
+def test_rapport_formule_payante_sans_mention(c):
+    h, uid = _compte(c)
+    accorder(uid, "etudiant", 30)
+    assert "formule Découverte" not in _rapport_html(c, h)

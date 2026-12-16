@@ -34,6 +34,15 @@ ROUTES_PUBLIQUES = {
 
 CLES_DATASET = ("dataset_id", "datasetId", "dataset")
 
+# Permis sur un projet en lecture seule : le lire, l'exporter, en tirer un
+# rapport, le supprimer.
+PERMIS_LECTURE_SEULE = {
+    "api_v1.export_dataset",
+    "api_v1.generate_report",
+    "api_v1.professional_report",
+    "api_v1.report_preview",
+}
+
 
 def saas_actif() -> bool:
     return bool(current_app.config.get("SAAS_MODE", False))
@@ -119,9 +128,20 @@ def controler_acces():
         return jsonify({"error": "Authentification requise", "code": "auth_required"}), 401
     g.current_user = user
 
-    for dataset_id in _identifiants_dataset():
+    ids = _identifiants_dataset()
+    for dataset_id in ids:
         if not peut_voir_dataset(dataset_id):
             return _introuvable()
+    if (ids and request.method in ("POST", "PUT", "PATCH")
+            and request.endpoint not in PERMIS_LECTURE_SEULE):
+        from app.core.formules import projets_en_lecture_seule
+
+        if ids & projets_en_lecture_seule(user.id):
+            return jsonify({
+                "error": "Ce projet est en lecture seule : votre formule actuelle en permet moins. "
+                         "Vous pouvez l'ouvrir, l'exporter ou le supprimer, ou reprendre un pass pour le modifier.",
+                "code": "projet_lecture_seule",
+            }), 403
 
     vues = request.view_args or {}
     if vues.get("workspace_id") and not _peut_voir_espace(user, vues["workspace_id"]):

@@ -21,6 +21,8 @@ class Abonnement(db.Model):
     source = db.Column(db.String(20), nullable=False, default="admin")
     reference = db.Column(db.String(120), nullable=True)  # identifiant de paiement
     cree_le = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    # Rappels de fin déjà envoyés : "7", puis "7,1".
+    rappels = db.Column(db.String(20), nullable=False, default="", server_default="")
 
     __table_args__ = (db.Index("ix_abonnements_user_fin", "user_id", "fin"),)
 

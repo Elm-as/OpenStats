@@ -150,3 +150,57 @@ def test_supprimer_le_compte_supprime_ses_abonnements(c):
     accorder(uid, "pro", 30)
     assert c.delete("/api/v1/auth/me", json={"password": "motdepasse1"}, headers=h).status_code == 200
     assert Abonnement.query.filter_by(user_id=uid).count() == 0
+
+
+def test_fin_de_pass_met_les_projets_en_trop_en_lecture_seule(c):
+    import time
+    from app.models.abonnement import Abonnement
+    h, uid = _compte(c)
+    accorder(uid, "etudiant", 30)
+    ids = []
+    for _ in range(3):
+        ids.append(_importer(c, h).get_json()["dataset_id"])
+        time.sleep(0.02)
+    for a in Abonnement.query.filter_by(user_id=uid).all():
+        a.fin = datetime.now(timezone.utc) - timedelta(days=1)
+    db.session.commit()
+
+    flux = {"nodes": [], "edges": []}
+    ancien, recent = ids[0], ids[-1]
+    rep = c.put(f"/api/v1/datasets/{ancien}/flux", json=flux, headers=h)
+    assert rep.status_code == 403 and rep.get_json()["code"] == "projet_lecture_seule"
+    assert c.put(f"/api/v1/datasets/{recent}/flux", json=flux, headers=h).status_code == 200
+    assert c.get(f"/api/v1/datasets/{ancien}", headers=h).status_code == 200
+    assert c.post(f"/api/v1/datasets/{ancien}/export/json", json={}, headers=h).status_code == 200
+    assert c.delete(f"/api/v1/datasets/{ancien}", headers=h).status_code in (200, 204)
+
+
+def test_rappels_sept_jours_puis_un_jour_une_seule_fois(c, monkeypatch):
+    from app.models.abonnement import Abonnement
+    from app.services import rappels
+    envoyes = []
+    monkeypatch.setattr(rappels, "envoyer_email", lambda a, s, t: envoyes.append((a, s)))
+    _, uid = _compte(c)
+    accorder(uid, "etudiant", 30)
+    fin = Abonnement.query.filter_by(user_id=uid).one().fin.replace(tzinfo=timezone.utc)
+
+    assert rappels.envoyer_rappels(fin - timedelta(days=10)) == 0
+    assert rappels.envoyer_rappels(fin - timedelta(days=6, hours=20)) == 1
+    assert "7 jours" in envoyes[-1][1]
+    assert rappels.envoyer_rappels(fin - timedelta(days=5)) == 0       # pas deux fois
+    assert rappels.envoyer_rappels(fin - timedelta(hours=20)) == 1
+    assert "demain" in envoyes[-1][1]
+    assert rappels.envoyer_rappels(fin - timedelta(hours=2)) == 0
+    assert envoyes[0][0] == "a@ex.com"
+
+
+def test_pas_de_rappel_si_le_pass_est_deja_prolonge(c, monkeypatch):
+    from app.models.abonnement import Abonnement
+    from app.services import rappels
+    envoyes = []
+    monkeypatch.setattr(rappels, "envoyer_email", lambda a, s, t: envoyes.append(s))
+    _, uid = _compte(c)
+    accorder(uid, "etudiant", 30)
+    fin = Abonnement.query.filter_by(user_id=uid).one().fin.replace(tzinfo=timezone.utc)
+    accorder(uid, "etudiant", 30)
+    assert rappels.envoyer_rappels(fin - timedelta(days=3)) == 0 and not envoyes

@@ -24,7 +24,30 @@ FORMATS = {
 }
 
 
+MENTION_DECOUVERTE = (
+    "Rapport produit avec OpenStats, formule Découverte (gratuite). "
+    "Les formules Étudiant et Pro produisent des rapports sans cette mention."
+)
+
+
+def _mention_formule() -> str:
+    """Mention ajoutée aux rapports des comptes en ligne de la formule Découverte."""
+    from flask import current_app, g, has_request_context
+
+    if not has_request_context() or not current_app.config.get("SAAS_MODE"):
+        return ""
+    user = getattr(g, "current_user", None)
+    if user is None:
+        return ""
+    from app.core.formules import limites
+    return MENTION_DECOUVERTE if limites(user.id).get("mention_rapport") else ""
+
+
 def _render(report, fmt: str) -> bytes:
+    mention = _mention_formule()
+    if mention:
+        from app.core.report.model import Paragraph, Section
+        report.sections.append(Section("À propos de ce rapport", [Paragraph(mention)]))
     if fmt == "pdf":
         from app.core.report.render_pdf import render_pdf
         return render_pdf(report)
