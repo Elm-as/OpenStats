@@ -7,6 +7,8 @@ export interface CanvasCodeExportPayload {
   edges: unknown[];
   dataset_name: string;
   language: CanvasExportLanguage;
+  /** Résultats d'une analyse automatique exécutée : le script reprend ses choix. */
+  results?: Record<string, unknown>;
 }
 
 export interface CanvasCodeExportResponse {

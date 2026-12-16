@@ -88,7 +88,7 @@ def emit(node_type: str, params: dict[str, Any], dataset_name: str) -> CodeBlock
         return CodeBlock(
             body=[
                 f"# NON TRADUIT : le noeud '{node_type}' n'a pas d'equivalent R.",
-                f"stop({r_literal(f'Noeud non traduit : {node_type}')})",
+                f"warning({r_literal(f'Etape non reproduite dans ce script : {node_type}')}, call. = FALSE)",
             ],
             supported=False,
             note=f"aucune traduction R pour '{node_type}'",

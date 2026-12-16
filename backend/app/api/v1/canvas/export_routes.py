@@ -22,6 +22,10 @@ def export_canvas_code():
     edges = data.get("edges", [])
     language = (data.get("language") or "python").lower()
     dataset_name = data.get("dataset_name") or "dataset.csv"
+    if isinstance(data.get("results"), dict):
+        # Analyse automatique exécutée : le script reprend ses choix.
+        from app.core.code_generation.reglages_execution import injecter_reglages
+        nodes = injecter_reglages(nodes, data["results"])
 
     ordered_node_ids = _topo_sort(nodes, edges)
     node_map = {n["id"]: n for n in nodes}

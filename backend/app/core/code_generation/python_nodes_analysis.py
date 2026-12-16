@@ -160,7 +160,65 @@ def emit_cluster(params: dict[str, Any]) -> CodeBlock:
     )
 
 
+def _regression_application(app: dict[str, Any]) -> CodeBlock:
+    """Rejoue le modele retenu par l'application : memes variables, meme decoupage."""
+    target = py_literal(app["target"])
+    params = ", ".join(f"{k}={v!r}" for k, v in sorted(app["params"].items()))
+    body = [
+        f"# Modele retenu par l'application : {app.get('model_name') or app['classe']}",
+        f"_features = {py_cols(app['features'])}",
+        f"_frame = df.dropna(subset=[{target}])",
+        f"_X, _y = _frame[_features], _frame[{target}]",
+    ]
+    if app.get("temporal_column"):
+        body += [
+            f"# Decoupage temporel : les {app['train_size']} premieres dates pour l'entrainement, la suite pour le test",
+            f"_ordre = lire_dates(_frame[{py_literal(app['temporal_column'])}]).sort_values().index",
+            "_X, _y = _X.loc[_ordre], _y.loc[_ordre]",
+        ]
+    else:
+        body.append("# Decoupage dans l'ordre du fichier")
+    scaler = ", ('scaler', StandardScaler())" if app.get("needs_scaling") else ""
+    body += [
+        f"_Xtr, _Xte = _X.iloc[:{app['train_size']}], _X.iloc[{app['train_size']}:]",
+        f"_ytr, _yte = _y.iloc[:{app['train_size']}], _y.iloc[{app['train_size']}:]",
+        "_num = _Xtr.select_dtypes(include='number').columns.tolist()",
+        "_cat = [c for c in _Xtr.columns if c not in _num]",
+        "_prep = ColumnTransformer([",
+        f"    ('num', Pipeline([('imputer', SimpleImputer(strategy='median')){scaler}]), _num),",
+        "    ('cat', Pipeline([('imputer', SimpleImputer(strategy='most_frequent')), ('onehot', OneHotEncoder(handle_unknown='ignore', sparse_output=False))]), _cat),",
+        "], remainder='passthrough')",
+        f"_modele = {app['classe']}({params})",
+        "if 'random_state' in _modele.get_params():",
+        "    _modele.set_params(random_state=42)",
+        "_pipe = Pipeline([('preprocessor', _prep), ('model', _modele)]).fit(_Xtr, _ytr)",
+        "_pred = _pipe.predict(_Xte)",
+        "_r2 = r2_score(_yte, _pred)",
+        "_rmse = mean_squared_error(_yte, _pred) ** 0.5",
+        "print(f'Test : R2 = {_r2:.4f}  RMSE = {_rmse:.4f}  ({len(_yte)} observations)')",
+        "RESULTATS['modele'] = {'r2': float(_r2), 'rmse': float(_rmse)}",
+    ]
+    from app.core.code_generation.python_nodes_econometrics import AIDES_TEMPORELLES
+    return CodeBlock(
+        imports=[
+            PANDAS,
+            "import warnings",
+            "from statsmodels.tsa.stattools import adfuller, kpss",
+            AIDES_TEMPORELLES,
+            "from sklearn.compose import ColumnTransformer",
+            "from sklearn.pipeline import Pipeline",
+            "from sklearn.impute import SimpleImputer",
+            "from sklearn.preprocessing import OneHotEncoder, StandardScaler",
+            "from sklearn.metrics import r2_score, mean_squared_error",
+            f"from {app['module']} import {app['classe']}",
+        ],
+        body=body,
+    )
+
+
 def emit_regression(params: dict[str, Any]) -> CodeBlock:
+    if isinstance(params.get("_app"), dict):
+        return _regression_application(params["_app"])
     target = target_helper(params)
     if not target:
         return CodeBlock(

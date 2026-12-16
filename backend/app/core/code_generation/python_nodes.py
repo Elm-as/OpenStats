@@ -88,9 +88,8 @@ def emit(node_type: str, params: dict[str, Any], dataset_name: str) -> CodeBlock
         return CodeBlock(
             body=[
                 f"# NON TRADUIT : le noeud '{node_type}' n'a pas d'equivalent Python.",
-                (
-                    f"raise NotImplementedError({py_literal(f'Noeud non traduit : {node_type}')})"
-                ),
+                # Signale a l'execution sans arreter les etapes suivantes.
+                f"print({py_literal(f'ATTENTION : etape non reproduite dans ce script : {node_type}')})",
             ],
             supported=False,
             note=f"aucune traduction Python pour '{node_type}'",

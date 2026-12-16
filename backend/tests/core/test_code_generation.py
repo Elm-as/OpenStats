@@ -123,7 +123,7 @@ def test_unknown_node_is_declared_not_silent():
         [{"source": "d", "target": "z"}], "sample.csv")
 
     assert result.unsupported == ["noeud_inexistant"]
-    assert "NotImplementedError" in result.code
+    assert "etape non reproduite" in result.code
     assert result.notes
 
 

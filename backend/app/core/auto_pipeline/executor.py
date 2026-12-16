@@ -208,20 +208,22 @@ def _dispatch(step: PipelineStep, df: pd.DataFrame, ctx: dict[str, Any]) -> Any:
 
     if op == "timeseries_stationarity":
         from app.core.timeseries.stationarity import test_stationarity
-        cols = params.get("columns") or [c for c in df.select_dtypes(include="number").columns]
+        data = _series_alignees(df, params)
         res = {}
-        for c in cols[:10]:
+        for c in list(data.columns)[:10]:
             try:
-                res[c] = test_stationarity(df[c].dropna())
+                res[c] = test_stationarity(data[c].dropna())
             except Exception as e:
                 res[c] = {"error": str(e)}
         return res
 
     if op == "timeseries_cointegration":
         from app.core.timeseries.multivariate import test_johansen_cointegration
-        cols = params.get("columns") or [c for c in df.select_dtypes(include="number").columns]
-        if len(cols) >= 2:
-            return test_johansen_cointegration(df[cols].dropna())
+        data = _series_alignees(df, params)
+        if data.shape[1] >= 2:
+            res = test_johansen_cointegration(data.dropna())
+            res["columns"] = list(data.columns)
+            return res
         return {"status": "skipped", "message": "Nécessite au moins 2 séries numériques"}
 
     if op == "timeseries":
@@ -235,12 +237,18 @@ def _dispatch(step: PipelineStep, df: pd.DataFrame, ctx: dict[str, Any]) -> Any:
 
     if op == "timeseries_multivariate":
         from app.core.timeseries import run_multivariate_timeseries_analysis
-        return run_multivariate_timeseries_analysis(
+        res = run_multivariate_timeseries_analysis(
             df,
             date_col=params["date_col"],
             value_cols=params["value_cols"],
             forecast_steps=params.get("forecast_steps", 10),
         )
+        # Un seul test de Johansen dans le rapport : celui de l'étape dédiée,
+        # qui porte sur les seules séries intégrées.
+        coint = (ctx.get("steps") or {}).get("timeseries_cointegration") or {}
+        if isinstance(res, dict) and coint.get("status") == "success":
+            res["johansen_cointegration"] = coint["result"]
+        return res
 
     if op == "survival":
         from app.core.survival_analysis import run_survival_analysis
@@ -325,3 +333,19 @@ def _exec_clean(df: pd.DataFrame, params: dict[str, Any]) -> dict[str, Any]:
     summary["after_cols"] = cleaned.shape[1]
     summary["df"] = cleaned  # retourné pour mutation downstream
     return summary
+
+
+def _series_alignees(df: pd.DataFrame, params: dict[str, Any]) -> pd.DataFrame:
+    """Séries numériques triées par date, sans la colonne de temps.
+
+    Même préparation que la prévision et le VAR : tri par date, une ligne par
+    date, valeur manquante remplacée par la précédente. Sans colonne de date,
+    l'ordre du fichier est gardé.
+    """
+    date_col = params.get("date_col")
+    cols = params.get("columns") or list(df.select_dtypes(include="number").columns)
+    cols = [c for c in cols if c != date_col and c in df.columns]
+    if date_col and date_col in df.columns:
+        from app.core.timeseries.series_preparation import _prepare_multivariate
+        return _prepare_multivariate(df, date_col, cols)
+    return df[cols].apply(pd.to_numeric, errors="coerce")

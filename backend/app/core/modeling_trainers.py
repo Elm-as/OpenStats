@@ -101,6 +101,10 @@ def train_single_model(
 
     preprocessor = _build_preprocessor(X_train_fit, needs_scaling)
     base_model = model_cls()
+    # Graine fixe : deux executions sur les memes donnees donnent le meme
+    # modele, et le script reproductible peut le reconstruire a l'identique.
+    if "random_state" in base_model.get_params():
+        base_model.set_params(random_state=42)
     pipe = Pipeline([("preprocessor", preprocessor), ("model", base_model)])
 
     scoring = "r2" if task_type == "regression" else "f1_weighted"
@@ -122,7 +126,8 @@ def train_single_model(
         pipe.set_params(**fast_params)
         pipe.fit(X_train_fit, y_train_fit)
         model = pipe
-        best_params = {k: (v[0] if isinstance(v, list) and v else v) for k, v in param_grid.items()}
+        # Les reglages rapportes sont ceux reellement utilises (plafond inclus).
+        best_params = {k.replace("model__", ""): v for k, v in fast_params.items()}
     else:
         pipe_params = {f"model__{k}": v for k, v in param_grid.items() if isinstance(v, list)}
         fixed_params = {f"model__{k}": v for k, v in param_grid.items() if not isinstance(v, list)}
