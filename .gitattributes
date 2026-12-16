@@ -1,0 +1,2 @@
+# Les scripts shell tournent sur le serveur Linux : fins de ligne LF.
+*.sh text eol=lf
