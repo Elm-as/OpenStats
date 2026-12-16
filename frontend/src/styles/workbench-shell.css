@@ -51,11 +51,8 @@
   place-items: center;
   width: 24px;
   height: 24px;
-  border-radius: var(--ui-radius-sm);
-  background: var(--ui-text);
-  color: var(--ui-bg-app);
+  border-radius: 6px;
 }
-.os-brand-mark svg { width: 18px; height: 18px; }
 
 .os-brand-name {
   font-size: 15px;
@@ -255,8 +252,18 @@
   background: var(--ui-accent);
 }
 
-.os-activity-icon { width: 20px; height: 20px; }
-.os-activity-item[aria-current='page'] .os-activity-icon { color: var(--ui-accent); }
+.os-activity-icon { width: 20px; height: 20px; color: var(--os-mod, currentColor); }
+
+/* Une teinte par module, prise dans la palette des graphiques (lisible dans les deux thèmes). */
+.os-activity-item[data-module='data'] { --os-mod: var(--ui-chart-1); }
+.os-activity-item[data-module='analyze'] { --os-mod: var(--ui-chart-3); }
+.os-activity-item[data-module='auto'] { --os-mod: var(--ui-chart-2); }
+.os-activity-item[data-module='flow'] { --os-mod: var(--ui-chart-6); }
+.os-activity-item[data-module='report'] { --os-mod: var(--ui-chart-4); }
+.os-activity-item[data-module][aria-current='page'] {
+  background: color-mix(in srgb, var(--os-mod) 15%, transparent);
+}
+.os-activity-item[data-module][aria-current='page']::before { background: var(--os-mod); }
 .os-activity-label { font-size: 11px; font-weight: 500; line-height: 1; }
 
 /* ── Repli responsive ───────────────────────────────────────────── */

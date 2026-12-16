@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { X, Copy, Download, Check, FileCode, Code, Terminal } from 'lucide-react';
+import { LogoLangage } from '../ui/LogoLangage';
+import { X, Copy, Download, Check, FileCode } from 'lucide-react';
 
 interface CodeViewerModalProps {
   isOpen: boolean;
@@ -67,21 +68,21 @@ export default function CodeViewerModal(props: CodeViewerModalProps) {
               onClick={() => setLanguage('python')}
               className={`ui-btn text-xs ${language === 'python' ? 'ui-btn-primary' : 'ui-btn-ghost'}`}
             >
-              <Terminal size={13} /> Python
+              <LogoLangage langage="python" /> Python
             </button>
             <button
               type="button"
               onClick={() => setLanguage('r')}
               className={`ui-btn text-xs ${language === 'r' ? 'ui-btn-primary' : 'ui-btn-ghost'}`}
             >
-              <Code size={13} /> R
+              <LogoLangage langage="r" /> R
             </button>
           </div>
 
           <div className="flex items-center gap-2">
             {onExportNotebook && (
               <button type="button" onClick={onExportNotebook} className="ui-btn text-xs">
-                <FileCode size={13} /> Notebook (.ipynb)
+                <LogoLangage langage="notebook" /> Notebook (.ipynb)
               </button>
             )}
             <button type="button" onClick={handleCopy} className="ui-btn text-xs">
