@@ -281,3 +281,12 @@
   .os-chain-text { flex-wrap: wrap; }
   .os-chain-tools { grid-column: 1 / -1; justify-content: flex-end; }
 }
+
+/* Cible rangée par question : un nombre, une catégorie, rien. */
+.os-target-groups { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--ui-border); border-radius: 5px; background: var(--ui-bg-panel); }
+.os-target-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; padding: 12px 14px; }
+.os-target-row + .os-target-row { border-top: 1px solid var(--ui-border); }
+.os-target-row-head { display: flex; flex-direction: column; gap: 3px; }
+.os-target-row-head strong { font-size: 13px; color: var(--ui-text); }
+.os-target-row-head span { font-size: 12px; line-height: 1.4; color: var(--ui-text-muted); }
+@media (max-width: 900px) { .os-target-row { grid-template-columns: 1fr; gap: 8px; } }
