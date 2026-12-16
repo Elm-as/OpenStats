@@ -11,7 +11,7 @@ import queue
 import time
 import threading
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
-from flask import request, jsonify, current_app, Response, stream_with_context
+from flask import g, request, jsonify, current_app, Response, stream_with_context
 
 from app.api.v1 import api_v1_bp
 from app.api.v1.canvas.graph import _resolve_cleaned_flag
@@ -54,6 +54,9 @@ def stream_canvas_pipeline():
     rerun_nodes = set()
 
     app = current_app._get_current_object()
+    # Les blocs tournent dans d'autres fils : ils doivent garder l'utilisateur
+    # de la requête, sinon l'isolation (mode en ligne) ne leur montre aucun jeu.
+    utilisateur = getattr(g, "current_user", None)
     dataset_id_map_lock = threading.Lock()
     results_lock = threading.Lock()
     rerun_lock = threading.Lock()
@@ -74,6 +77,7 @@ def stream_canvas_pipeline():
 
     def process_node(node_id):
         with app.app_context():
+            g.current_user = utilisateur
             node = node_map.get(node_id)
             if not node:
                 event_queue.put({"type": "node_error", "node_id": node_id, "error": "Nœud introuvable"})
