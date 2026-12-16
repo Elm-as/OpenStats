@@ -29,7 +29,7 @@ const CAPACITES = [
   {
     titre: 'Code source exportable',
     texte:
-      "Votre analyse s'exporte en script Python, en script R ou en carnet Jupyter — avec les " +
+      "Votre analyse s'exporte en script Python, en script R ou en carnet Jupyter, avec les " +
       "mêmes constantes que celles utilisées dans le logiciel. Rien n'est enfermé.",
   },
   {
@@ -51,7 +51,7 @@ const GARANTIES = [
     titre: 'Licence perpétuelle',
     texte:
       "Vous achetez une version, vous la gardez. Si vous ne renouvelez pas la maintenance, " +
-      "le logiciel continue de fonctionner — vous cessez simplement de recevoir les nouveautés.",
+      "le logiciel continue de fonctionner : vous cessez simplement de recevoir les nouveautés.",
   },
   {
     titre: 'Hors ligne pendant trois semaines',
@@ -88,7 +88,7 @@ export default function Accueil() {
               href="/tarifs"
               className="rounded-xl bg-accent-500 px-6 py-3 text-sm font-semibold text-surface-950 transition-colors hover:bg-accent-400"
             >
-              Acheter — {formaterXOF(solo.prixXOF)} · ${prixUSD(solo.prixXOF)}
+              Acheter : {formaterXOF(solo.prixXOF)} (${prixUSD(solo.prixXOF)})
             </Link>
             <Link
               href="/fonctionnalites"
@@ -148,7 +148,7 @@ export default function Accueil() {
             Une licence, deux machines, pour toujours.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[14px] leading-relaxed text-surface-300">
-            {formaterXOF(solo.prixXOF)} — environ ${prixUSD(solo.prixXOF)} — avec douze mois de
+            {formaterXOF(solo.prixXOF)} (environ ${prixUSD(solo.prixXOF)}), avec douze mois de
             mises à jour incluses et toutes les analyses débloquées.
           </p>
           <Link

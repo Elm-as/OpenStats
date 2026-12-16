@@ -4,8 +4,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: "OpenStats — L'analyse statistique sans compromis sur la rigueur",
-    template: '%s — OpenStats',
+    default: "OpenStats : l'analyse statistique sans compromis sur la rigueur",
+    template: '%s | OpenStats',
   },
   description:
     "Logiciel d'analyse statistique pour Windows : économétrie, séries temporelles, " +

@@ -49,8 +49,8 @@ export default function Documentation() {
             Documentation
           </h1>
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-surface-300">
-            La documentation des analyses elles-mêmes — hypothèses, formules, lecture des
-            résultats — est intégrée au logiciel, dans l&apos;onglet Docs. Les pages ci-dessous
+            La documentation des analyses elles-mêmes (hypothèses, formules, lecture des
+            résultats) est intégrée au logiciel, dans l&apos;onglet Docs. Les pages ci-dessous
             traitent de l&apos;installation et de la licence.
           </p>
         </div>

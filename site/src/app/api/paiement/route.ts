@@ -54,7 +54,7 @@ export async function POST(requete: Request) {
   try {
     const session = await creerSessionPaiement({
       montantXOF: offre.prixXOF,
-      description: `OpenStats — licence ${offre.nom} (${offre.postes} postes)`,
+      description: `OpenStats, licence ${offre.nom} (${offre.postes} postes)`,
       email,
       nom,
       telephone: corps.telephone ? String(corps.telephone).trim() : undefined,
