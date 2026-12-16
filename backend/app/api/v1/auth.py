@@ -175,3 +175,55 @@ def verify_code():
 @login_required
 def me():
     return jsonify({"user": g.current_user.to_dict()})
+
+
+@api_v1_bp.route("/auth/me/espace", methods=["GET"])
+@login_required
+def espace_disque():
+    """Place occupée par le compte, pour l'afficher dans les réglages."""
+    from app.services.storage_service import storage
+    quota = current_app.config["STOCKAGE_MAX_MO_PAR_COMPTE"] * 1024 * 1024
+    return jsonify({
+        "utilise": storage.taille_compte(g.current_user.id),
+        "quota": quota,
+        "a_mot_de_passe": bool(g.current_user.password_hash),
+    })
+
+
+@api_v1_bp.route("/auth/me", methods=["DELETE"])
+@login_required
+def supprimer_compte():
+    """Supprime le compte, ses données en base et tous ses fichiers.
+
+    Confirmation : le mot de passe si le compte en a un, sinon le mot
+    « SUPPRIMER » (comptes créés par code e-mail).
+    """
+    from app.models.dataset import Dataset
+    from app.models.extension import UserScript
+    from app.services.dataset_service import dataset_manager
+    from app.services.storage_service import storage
+
+    user = g.current_user
+    corps = request.get_json(silent=True) or {}
+    if user.password_hash:
+        if not check_password_hash(user.password_hash, corps.get("password") or ""):
+            return jsonify({"error": "Mot de passe incorrect"}), 403
+    elif corps.get("confirmation") != "SUPPRIMER":
+        return jsonify({"error": "Écrivez SUPPRIMER pour confirmer"}), 400
+
+    # Ses jeux, et ceux rangés dans les espaces qu'il possède (qui disparaissent
+    # avec lui) : on passe par delete_dataset pour effacer aussi les fichiers.
+    espaces = [w.id for w in Workspace.query.filter_by(owner_id=user.id).all()]
+    a_supprimer = Dataset.query.filter(
+        (Dataset.uploaded_by == user.id) | (Dataset.workspace_id.in_(espaces))
+    ).all()
+    for ds in a_supprimer:
+        dataset_manager.delete_dataset(ds.id)
+    UserScript.query.filter_by(user_id=user.id).delete()
+    LoginCode.query.filter_by(email=user.email).delete()
+    for espace in Workspace.query.filter_by(owner_id=user.id).all():
+        db.session.delete(espace)
+    db.session.delete(user)
+    db.session.commit()
+    storage.supprimer_compte(user.id)
+    return jsonify({"message": "Compte supprimé"})

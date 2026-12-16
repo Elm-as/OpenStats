@@ -25,13 +25,81 @@ class StorageService:
         self.datasets_dir.mkdir(parents=True, exist_ok=True)
         self._cache: dict[str, pd.DataFrame] = {}
         self._max_cache = 20  # Max datasets en mémoire
+        self._proprietaires: dict[str, str] = {}
 
     # ── Chemins ────────────────────────────────────────────────
+    #
+    # Bureau : data/datasets/<id>/ (un seul utilisateur).
+    # En ligne : data/comptes/<compte>/datasets/<id>/, pour mesurer, sauvegarder
+    # et effacer les fichiers d'un compte d'un seul geste.
 
-    def _dataset_dir(self, dataset_id: str) -> Path:
-        p = self.datasets_dir / dataset_id
+    def _saas(self) -> bool:
+        try:
+            from flask import current_app
+            return bool(current_app.config.get("SAAS_MODE", False))
+        except RuntimeError:  # hors contexte Flask
+            return bool(getattr(Config, "SAAS_MODE", False))
+
+    def _proprietaire(self, dataset_id: str) -> str | None:
+        if dataset_id in self._proprietaires:
+            return self._proprietaires[dataset_id]
+        try:
+            from app.extensions import db
+            from app.models.dataset import Dataset
+            ds = db.session.get(Dataset, dataset_id)
+        except Exception:
+            return None
+        proprietaire = ds.uploaded_by if ds is not None else None
+        if proprietaire:
+            self._proprietaires[dataset_id] = proprietaire
+        return proprietaire
+
+    def dossier_compte(self, user_id: str) -> Path:
+        return self.data_dir / "comptes" / user_id
+
+    def dossier_televersements(self, user_id: str | None) -> Path:
+        """Où ranger le fichier d'origine importé par ce compte."""
+        if self._saas() and user_id:
+            p = self.dossier_compte(user_id) / "televersements"
+        else:
+            p = Path(Config.UPLOAD_FOLDER)
+            try:
+                from flask import current_app
+                p = Path(current_app.config.get("UPLOAD_FOLDER", p))
+            except RuntimeError:
+                pass
         p.mkdir(parents=True, exist_ok=True)
         return p
+
+    def _racine_dataset(self, dataset_id: str) -> Path:
+        if self._saas():
+            proprietaire = self._proprietaire(dataset_id)
+            if proprietaire:
+                return self.dossier_compte(proprietaire) / "datasets" / dataset_id
+        return self.datasets_dir / dataset_id
+
+    def _dataset_dir(self, dataset_id: str) -> Path:
+        p = self._racine_dataset(dataset_id)
+        p.mkdir(parents=True, exist_ok=True)
+        return p
+
+    # ── Comptes (mode en ligne) ────────────────────────────────
+
+    def taille_compte(self, user_id: str) -> int:
+        """Octets occupés sur le disque par un compte."""
+        racine = self.dossier_compte(user_id)
+        if not racine.exists():
+            return 0
+        return sum(f.stat().st_size for f in racine.rglob("*") if f.is_file())
+
+    def supprimer_compte(self, user_id: str) -> None:
+        """Efface tous les fichiers d'un compte."""
+        racine = self.dossier_compte(user_id)
+        if racine.exists():
+            shutil.rmtree(racine)
+        for dataset_id in [d for d, u in self._proprietaires.items() if u == user_id]:
+            self._proprietaires.pop(dataset_id, None)
+            self._purger_cache(dataset_id)
 
     def _version_path(self, dataset_id: str, version: int) -> Path:
         return self._dataset_dir(dataset_id) / f"v{version}.parquet"
@@ -103,12 +171,14 @@ class StorageService:
 
     def delete_dataset(self, dataset_id: str) -> None:
         """Supprime tous les fichiers d'un dataset."""
-        ds_dir = self.datasets_dir / dataset_id
+        ds_dir = self._racine_dataset(dataset_id)
         if ds_dir.exists():
             shutil.rmtree(ds_dir)
-        # Purge cache
-        keys_to_remove = [k for k in self._cache if k.startswith(dataset_id)]
-        for k in keys_to_remove:
+        self._proprietaires.pop(dataset_id, None)
+        self._purger_cache(dataset_id)
+
+    def _purger_cache(self, dataset_id: str) -> None:
+        for k in [k for k in self._cache if k.startswith(dataset_id)]:
             del self._cache[k]
 
     def list_versions(self, dataset_id: str) -> list[int]:

@@ -132,7 +132,7 @@ class DatasetManager(
             raise PermissionError("Accès non autorisé à ce dataset")
 
         from flask import current_app
-        upload_dir = current_app.config.get("UPLOAD_FOLDER", "data/uploads")
+        upload_dir = str(storage.dossier_televersements(ds.uploaded_by))
         filepath = os.path.join(upload_dir, ds.original_filename)
         if not os.path.exists(filepath):
             filepath = os.path.join("data", "uploads", ds.original_filename)

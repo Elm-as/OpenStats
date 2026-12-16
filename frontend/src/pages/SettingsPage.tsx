@@ -1,4 +1,5 @@
-import { SAAS_MODE, logout } from '../lib/saas';
+import { SAAS_MODE } from '../lib/saas';
+import { CompteEnLigne } from '../components/settings/CompteEnLigne';
 import { useEffect, useState } from 'react';
 import {
   Activity, Monitor, Sun, Moon, Rows3, Rows4, RotateCcw, RefreshCw, Sliders,
@@ -160,12 +161,7 @@ export default function SettingsPage() {
   return (
     <ModuleFrame title="Réglages">
       <div className="flex flex-col space-y-4">
-        {SAAS_MODE && (
-          <section className="ui-panel p-4 flex items-center justify-between gap-3">
-            <p className="ui-t" style={{ fontSize: 'var(--ui-fs-sm)' }}>Vous êtes connecté à votre compte OpenStats en ligne.</p>
-            <button type="button" onClick={logout} className="ui-btn ui-focusable">Se déconnecter</button>
-          </section>
-        )}
+        {SAAS_MODE && <CompteEnLigne />}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Apparence et ergonomie */}
           <section className="ui-panel p-4 space-y-4">
