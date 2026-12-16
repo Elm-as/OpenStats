@@ -49,9 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="sticky top-0 z-50 border-b border-white/5 bg-surface-900/80 backdrop-blur-xl">
           <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent-500/15 font-mono text-sm font-bold text-accent-400">
-                OS
-              </span>
+              <img src="/logo-openstats.png" alt="" aria-hidden="true" width={32} height={32} className="h-8 w-8" />
               <span className="text-[15px] font-bold tracking-tight text-white">OpenStats</span>
             </Link>
 
@@ -82,9 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-4">
             <div className="md:col-span-2">
               <div className="flex items-center gap-2.5">
-                <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent-500/15 font-mono text-xs font-bold text-accent-400">
-                  OS
-                </span>
+                <img src="/logo-openstats.png" alt="" aria-hidden="true" width={28} height={28} className="h-7 w-7" />
                 <span className="font-bold tracking-tight text-white">OpenStats</span>
               </div>
               <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-surface-400">
