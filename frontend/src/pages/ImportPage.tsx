@@ -18,7 +18,7 @@ export default function ImportPage() {
           puis vous vérifiez le dictionnaire avant d’analyser. Tout reste sur votre machine.
         </p>
         <FileUpload
-          onUploaded={id => navigate(`/data/dictionnaire?dataset=${encodeURIComponent(id)}`)}
+          onUploaded={id => navigate(`/data/dictionnaire?dataset=${encodeURIComponent(id)}&nouveau=1`)}
         />
       </div>
     </ModuleFrame>

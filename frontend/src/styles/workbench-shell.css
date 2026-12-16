@@ -286,3 +286,42 @@
   .os-activity-item { height: 46px; }
   .os-dataset-trigger { max-width: 200px; }
 }
+
+/* ── Suites proposées après un import ───────────────────────────── */
+.os-next {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--ui-border);
+  border-radius: 5px;
+  background: var(--ui-bg-panel);
+}
+.os-next-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.os-next-title { margin: 0; font-size: 16px; font-weight: 600; color: var(--ui-text); }
+.os-next-sub { margin: 4px 0 0; font-size: 13px; color: var(--ui-text-secondary); }
+.os-next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.os-next-card {
+  --os-mod: var(--ui-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: 5px;
+  background: var(--ui-bg-app);
+  color: var(--ui-text);
+  text-decoration: none;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.os-next-card[data-module='auto'] { --os-mod: var(--ui-chart-2); }
+.os-next-card[data-module='analyze'] { --os-mod: var(--ui-chart-3); }
+.os-next-card[data-module='data'] { --os-mod: var(--ui-chart-1); }
+.os-next-card:hover { border-color: var(--os-mod); background: color-mix(in srgb, var(--os-mod) 6%, var(--ui-bg-app)); }
+.os-next-card.is-main { border-color: color-mix(in srgb, var(--os-mod) 60%, var(--ui-border)); }
+.os-next-icon {
+  display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 9px;
+  color: var(--os-mod);
+  background: color-mix(in srgb, var(--os-mod) 15%, transparent);
+}
+.os-next-card-title { font-size: 14px; font-weight: 600; }
+.os-next-card-text { font-size: 12.5px; line-height: 1.45; color: var(--ui-text-secondary); }

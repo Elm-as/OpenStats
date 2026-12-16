@@ -42,7 +42,8 @@ export default function TitleBar(props: Props) {
           <img className="os-brand-mark" src={logoOpenStats} alt="" aria-hidden="true" width={24} height={24} draggable={false} />
           <span className="os-brand-name">OpenStats</span>
         </Link>
-        <DesktopMenuBar isDesktop={isDesktop} onAction={props.onMenuAction} />
+        {/* Dans le navigateur, la barre de gauche et Ctrl+K suffisent : pas de menus en double. */}
+        {isDesktop && <DesktopMenuBar isDesktop={isDesktop} onAction={props.onMenuAction} />}
       </div>
 
       <div className="os-titlebar-center">
