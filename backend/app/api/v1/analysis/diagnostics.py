@@ -157,9 +157,9 @@ def auto_pipeline_execute(dataset_id):
         if "clean" in steps and steps["clean"].get("status") == "success":
             store["cleaning_log"] = steps["clean"]["result"].get("actions", [])
         if "transform" in steps and steps["transform"].get("status") == "success":
-            store["transform_logs"] = steps["transform"]["result"]
+            store["transform_logs"] = (steps["transform"]["result"] or {}).get("logs", [])
         elif "stationarization_transform" in steps and steps["stationarization_transform"].get("status") == "success":
-            store["transform_logs"] = steps["stationarization_transform"]["result"]
+            store["transform_logs"] = (steps["stationarization_transform"]["result"] or {}).get("logs", [])
         if "model" in steps and steps["model"].get("status") == "success":
             model_res = steps["model"]["result"]
             if "explainability" in steps and steps["explainability"].get("status") == "success":

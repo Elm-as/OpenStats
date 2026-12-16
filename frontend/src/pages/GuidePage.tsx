@@ -2,26 +2,30 @@ import { useMemo, useState } from 'react';
 import { Search, HelpCircle } from 'lucide-react';
 import {
   ANALYSES_DATA,
-  ANALYSES_CATEGORIES,
   type AnalysisDoc,
 } from '../docs/analysesData';
 import { AnalysisDocDetail } from '../components/docs/AnalysisDocDetail';
 import { EmptyState } from '../components/ui';
 import ModuleFrame from '../components/shell/ModuleFrame';
+import { PoigneeLargeur } from '../components/ui/PoigneeLargeur';
 
 /**
  * Guide des méthodes statistiques en deux panneaux :
  * liste filtrable à gauche et aperçu détaillé avec formules KaTeX à droite.
  */
+// Fiches regroupées par catégorie, dans l'ordre d'apparition des catégories.
+const ORDRE_CAT = [...new Set(ANALYSES_DATA.map(a => a.categoryLabel))];
+const ORDONNEES = [...ANALYSES_DATA].sort(
+  (a, b) => ORDRE_CAT.indexOf(a.categoryLabel) - ORDRE_CAT.indexOf(b.categoryLabel),
+);
+
 export default function GuidePage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedId, setSelectedId] = useState<string>(ANALYSES_DATA[0]?.id ?? '');
+  const [selectedId, setSelectedId] = useState<string>(ORDONNEES[0]?.id ?? '');
 
   const filteredAnalyses = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return ANALYSES_DATA.filter(item => {
-      if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
+    return ORDONNEES.filter(item => {
       if (!query) return true;
       return (
         item.title.toLowerCase().includes(query)
@@ -33,7 +37,7 @@ export default function GuidePage() {
         )
       );
     });
-  }, [selectedCategory, searchQuery]);
+  }, [searchQuery]);
 
   const activeAnalysis: AnalysisDoc | null = useMemo(() => {
     if (filteredAnalyses.length === 0) return null;
@@ -42,9 +46,9 @@ export default function GuidePage() {
 
   return (
     <ModuleFrame title="Guide des méthodes">
-      <div className="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[var(--os-w-guide,300px)_minmax(0,1fr)] gap-6 items-start">
         <aside
-          className="ui-panel overflow-hidden flex flex-col lg:sticky lg:top-0"
+          className="ui-panel relative flex flex-col lg:sticky lg:top-0"
           style={{ maxHeight: 'calc(100vh - 124px)' }}
           aria-label="Liste des fiches méthodologiques"
         >
@@ -68,33 +72,22 @@ export default function GuidePage() {
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Rechercher : Student, ANOVA, VIF, ARIMA, SHAP…"
+                placeholder="Chercher une méthode : Student, ANOVA, ARIMA…"
                 className="ui-input w-full"
                 style={{ paddingLeft: 30, fontSize: 'var(--ui-fs-xs)' }}
                 aria-label="Rechercher une fiche statistique"
               />
             </div>
 
-            <select
-              value={selectedCategory}
-              onChange={e => setSelectedCategory(e.target.value)}
-              className="ui-select w-full"
-              style={{ fontSize: 'var(--ui-fs-xs)' }}
-              aria-label="Filtrer par catégorie statistique"
-            >
-              {ANALYSES_CATEGORIES.map(cat => (
-                <option key={cat.id} value={cat.id}>
-                  {cat.label}
-                </option>
-              ))}
-            </select>
           </div>
 
           <ul className="flex-1 overflow-y-auto ui-scroll p-1.5 space-y-0.5">
-            {filteredAnalyses.map(item => {
+            {filteredAnalyses.map((item, i) => {
               const isSelected = activeAnalysis?.id === item.id;
+              const nouveauGroupe = i === 0 || filteredAnalyses[i - 1].categoryLabel !== item.categoryLabel;
               return (
                 <li key={item.id}>
+                  {nouveauGroupe && <div className="os-guide-groupe">{item.categoryLabel}</div>}
                   <button
                     type="button"
                     onClick={() => setSelectedId(item.id)}
@@ -114,12 +107,6 @@ export default function GuidePage() {
                     >
                       {item.title}
                     </div>
-                    <div
-                      className="truncate mt-0.5"
-                      style={{ fontSize: 'var(--ui-fs-xs)', color: 'var(--ui-text-faint)' }}
-                    >
-                      {item.categoryLabel}
-                    </div>
                   </button>
                 </li>
               );
@@ -131,6 +118,7 @@ export default function GuidePage() {
               </li>
             )}
           </ul>
+          <PoigneeLargeur variable="--os-w-guide" defaut={300} max={560} decalage={12} label="Régler la largeur de la liste des méthodes" />
         </aside>
 
         <section className="min-w-0">
@@ -144,10 +132,10 @@ export default function GuidePage() {
               action={
                 <button
                   type="button"
-                  onClick={() => { setSearchQuery(''); setSelectedCategory('all'); }}
+                  onClick={() => setSearchQuery('')}
                   className="ui-btn ui-focusable"
                 >
-                  Réinitialiser les filtres
+                  Effacer la recherche
                 </button>
               }
             />

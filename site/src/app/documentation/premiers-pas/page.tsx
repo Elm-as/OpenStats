@@ -48,7 +48,7 @@ export default function PremiersPas() {
       <h2>5. Sortir du logiciel</h2>
       <p>
         Exportez le tout en rapport PDF, Word ou PowerPoint, ou récupérez votre analyse sous
-        forme de script Python, de script R ou de carnet Jupyter — avec les mêmes réglages que
+        forme de script Python, de script R ou de carnet Jupyter, avec les mêmes réglages que
         ceux utilisés dans l&apos;application.
       </p>
     </PageDoc>

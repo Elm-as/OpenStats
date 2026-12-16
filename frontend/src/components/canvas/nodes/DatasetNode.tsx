@@ -95,7 +95,7 @@ export function DatasetNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
   };
 
   return (
-    <NodeShell id={id} data={data} color="#10b981" icon={Database} title="Source de donnees" hasInput={false}>
+    <NodeShell id={id} data={data} color="#10b981" icon={Database} title="Source de données" hasInput={false}>
       <div>
         <NodeLabel>Mode d'import</NodeLabel>
         <NodeSelect name="importMode" value={importMode} onChange={handleModeChange}>

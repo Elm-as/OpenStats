@@ -42,50 +42,17 @@ export const AnalysisDocDetail: React.FC<AnalysisDocDetailProps> = ({ analysis, 
 
       <section className="space-y-3">
         <h3 className="font-semibold ui-t" style={{ fontSize: 'var(--ui-fs-md)' }}>
-          Objectif et domaine d’application
+          À quoi ça sert
         </h3>
         <p style={{ fontSize: 'var(--ui-fs-sm)', color: 'var(--ui-text-secondary)', lineHeight: 1.65 }}>
           {analysis.useCase}
         </p>
 
-        {analysis.assumptions.length > 0 && (
-          <div className="pt-2 space-y-2">
-            <h4 className="ui-label">Hypothèses et prérequis</h4>
-            <ol className="grid grid-cols-1 md:grid-cols-2 gap-2">
-              {analysis.assumptions.map((assumption, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-start gap-2.5 p-3 rounded-[var(--ui-radius-sm)]"
-                  style={{ background: 'var(--ui-bg-sunken)', border: '1px solid var(--ui-border)' }}
-                >
-                  <span className="ui-mono ui-num font-semibold shrink-0" style={{ color: 'var(--ui-accent-text)' }}>
-                    {idx + 1}.
-                  </span>
-                  <span style={{ fontSize: 'var(--ui-fs-xs)', color: 'var(--ui-text-secondary)', lineHeight: 1.55 }}>
-                    {assumption}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
       </section>
 
       <section className="space-y-2.5">
         <h3 className="font-semibold ui-t" style={{ fontSize: 'var(--ui-fs-md)' }}>
-          Formulation mathématique
-        </h3>
-        <FormulaCard
-          title={analysis.formulaTitle}
-          formulaTex={analysis.formulaTex}
-          variables={analysis.variables}
-          note={analysis.formulaNote}
-        />
-      </section>
-
-      <section className="space-y-2.5">
-        <h3 className="font-semibold ui-t" style={{ fontSize: 'var(--ui-fs-md)' }}>
-          Interprétation des indicateurs
+          Comment lire les résultats
         </h3>
         <div className="space-y-2.5">
           {analysis.interpretationGuide.map((item, idx) => (
@@ -160,6 +127,42 @@ export const AnalysisDocDetail: React.FC<AnalysisDocDetailProps> = ({ analysis, 
           </p>
         </div>
       </section>
+      {analysis.assumptions.length > 0 && (
+        <section className="space-y-2.5">
+          <h3 className="font-semibold ui-t" style={{ fontSize: 'var(--ui-fs-md)' }}>Conditions à vérifier</h3>
+          <div className="pt-2 space-y-2">
+            <ol className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {analysis.assumptions.map((assumption, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 p-3 rounded-[var(--ui-radius-sm)]"
+                  style={{ background: 'var(--ui-bg-sunken)', border: '1px solid var(--ui-border)' }}
+                >
+                  <span className="ui-mono ui-num font-semibold shrink-0" style={{ color: 'var(--ui-accent-text)' }}>
+                    {idx + 1}.
+                  </span>
+                  <span style={{ fontSize: 'var(--ui-fs-xs)', color: 'var(--ui-text-secondary)', lineHeight: 1.55 }}>
+                    {assumption}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      <details className="os-doc-formule">
+        <summary className="font-semibold ui-t ui-focusable" style={{ fontSize: 'var(--ui-fs-md)' }}>
+          La formule, pour aller plus loin
+        </summary>
+        <FormulaCard
+          title={analysis.formulaTitle}
+          formulaTex={analysis.formulaTex}
+          variables={analysis.variables}
+          note={analysis.formulaNote}
+        />
+      </details>
+
     </article>
   );
 };

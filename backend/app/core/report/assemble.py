@@ -49,13 +49,23 @@ def _versions() -> str:
     return ", ".join(parts)
 
 
+def _as_list(value) -> list:
+    """Journal rangé en liste. Les anciennes analyses automatiques l'ont enregistré
+    sous la forme {"logs": [...]}."""
+    if isinstance(value, dict):
+        value = value.get("logs") or value.get("actions") or []
+    return list(value) if isinstance(value, list) else []
+
+
 def _cleaning_lines(bundle: dict) -> list[str]:
     lines = []
-    for entry in (bundle.get("cleaning_log") or []) + (bundle.get("transform_logs") or []):
+    for entry in _as_list(bundle.get("cleaning_log")) + _as_list(bundle.get("transform_logs")):
         if isinstance(entry, str):
             lines.append(entry)
         elif isinstance(entry, dict):
             text = entry.get("description") or entry.get("message") or entry.get("operation") or entry.get("action")
+            if not text and entry.get("label"):
+                text = f"{entry['column']} : {entry['label']}" if entry.get("column") else entry["label"]
             if text:
                 lines.append(str(text))
     return lines[:20]

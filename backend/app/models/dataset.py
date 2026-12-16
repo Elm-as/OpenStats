@@ -37,6 +37,8 @@ class Dataset(db.Model, TimestampMixin):
 
     # Profil courant (JSON sérialisé)
     profile = db.Column(db.JSON)
+    # Flux du projet (graphe de blocs), sauvegardé pour le retrouver à la reconnexion.
+    flux = db.Column(db.JSON, nullable=True)
 
     # Relations
     workspace = db.relationship("Workspace", back_populates="datasets")
@@ -71,6 +73,7 @@ class Dataset(db.Model, TimestampMixin):
             "file_size": self.file_size,
             "excluded_columns": self.excluded_columns or [],
             "versions_count": len(self.versions),
+            "has_flux": bool(self.flux and (self.flux.get("nodes") if isinstance(self.flux, dict) else None)),
         }
         if include_profile and self.profile:
             d["profile"] = self.profile

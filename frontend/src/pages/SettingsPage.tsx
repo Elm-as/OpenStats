@@ -1,3 +1,6 @@
+import { SAAS_MODE } from '../lib/saas';
+import { CompteEnLigne } from '../components/settings/CompteEnLigne';
+import { ChoisirFormule } from '../components/compte/ChoisirFormule';
 import { useEffect, useState } from 'react';
 import {
   Activity, Monitor, Sun, Moon, Rows3, Rows4, RotateCcw, RefreshCw, Sliders,
@@ -159,6 +162,8 @@ export default function SettingsPage() {
   return (
     <ModuleFrame title="Réglages">
       <div className="flex flex-col space-y-4">
+        {SAAS_MODE && <CompteEnLigne />}
+        {SAAS_MODE && <ChoisirFormule />}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Apparence et ergonomie */}
           <section className="ui-panel p-4 space-y-4">

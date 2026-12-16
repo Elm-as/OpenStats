@@ -8,6 +8,7 @@ import {
   Shuffle, FlaskConical, Zap, Code2, FileBarChart, Radar, Search,
 } from 'lucide-react';
 import { CANVAS_CATEGORIES, type CanvasCategoryKey } from './canvasCategories';
+import { PoigneeLargeur } from '../ui/PoigneeLargeur';
 
 interface SidebarItem {
   type: string;
@@ -31,7 +32,7 @@ const SIDEBAR_GROUPS: readonly SidebarGroup[] = [
   {
     category: 'preparation',
     items: [
-      { type: 'typing', label: 'Détection de types', icon: Type },
+      { type: 'typing', label: 'Types des variables', icon: Type },
       { type: 'cleaning', label: 'Nettoyage', icon: Eraser },
       { type: 'transform', label: 'Transformation', icon: Wand2 },
       { type: 'computeVariable', label: 'Variable calculée', icon: Code2 },
@@ -41,35 +42,35 @@ const SIDEBAR_GROUPS: readonly SidebarGroup[] = [
   {
     category: 'stats',
     items: [
-      { type: 'descriptiveNumeric', label: 'Stats numériques', icon: BarChart2 },
-      { type: 'descriptiveCategorical', label: 'Stats catégorielles', icon: PieChart },
-      { type: 'bootstrap', label: 'Bootstrap IC (0.95)', icon: FlaskConical },
+      { type: 'descriptiveNumeric', label: 'Résumé numérique', icon: BarChart2 },
+      { type: 'descriptiveCategorical', label: 'Résumé catégoriel', icon: PieChart },
+      { type: 'bootstrap', label: 'Intervalle (bootstrap)', icon: FlaskConical },
       { type: 'correlation', label: 'Matrice de corrélation', icon: TrendingUp },
-      { type: 'vif', label: 'VIF (Multicolinéarité)', icon: AlertTriangle },
-      { type: 'outliers', label: 'Détection d’anomalies', icon: AlertTriangle },
+      { type: 'vif', label: 'Redondance (VIF)', icon: AlertTriangle },
+      { type: 'outliers', label: 'Valeurs atypiques', icon: AlertTriangle },
       { type: 'pca', label: 'ACP', icon: Layers },
       { type: 'ca', label: 'AFC', icon: Grid3X3 },
       { type: 'mca', label: 'ACM', icon: Layers },
       { type: 'visualization', label: 'Graphique', icon: FileBarChart },
-      { type: 'insights', label: 'Insights narratifs', icon: Zap },
-      { type: 'output', label: 'Rapport / Export', icon: FileOutput },
+      { type: 'insights', label: 'Constats rédigés', icon: Zap },
+      { type: 'output', label: 'Rapport et export', icon: FileOutput },
     ],
   },
   {
     category: 'tests',
     items: [
-      { type: 'testCompareMeans', label: 'Comparaison moyennes', icon: GitCompare },
-      { type: 'testAnova', label: 'ANOVA & Kruskal-Wallis', icon: GitCompare },
+      { type: 'testCompareMeans', label: 'Comparer des moyennes', icon: GitCompare },
+      { type: 'testAnova', label: 'ANOVA, Kruskal-Wallis', icon: GitCompare },
       { type: 'testCorrelation', label: 'Test de corrélation', icon: Link2 },
       { type: 'testIndependence', label: 'Test d’indépendance', icon: Grid3X3 },
-      { type: 'powerAnalysis', label: 'Puissance & Effet', icon: Gauge },
-      { type: 'equivalenceTest', label: 'Test d’équivalence (TOST)', icon: Equal },
-      { type: 'testStationarity', label: 'Test stationnarité', icon: Activity },
-      { type: 'testNormality', label: 'Test de normalité', icon: Activity },
+      { type: 'powerAnalysis', label: 'Puissance et effet', icon: Gauge },
+      { type: 'equivalenceTest', label: 'Équivalence (TOST)', icon: Equal },
+      { type: 'testStationarity', label: 'Stationnarité', icon: Activity },
+      { type: 'testNormality', label: 'Normalité', icon: Activity },
       { type: 'granger', label: 'Causalité de Granger', icon: Shuffle },
-      { type: 'cointegration', label: 'Cointégration (Johansen)', icon: Shuffle },
-      { type: 'chowTest', label: 'Rupture de Chow', icon: Shuffle },
-      { type: 'causal', label: 'Inférence causale (PSM / DiD)', icon: GitCompare },
+      { type: 'cointegration', label: 'Cointégration', icon: Shuffle },
+      { type: 'chowTest', label: 'Rupture (Chow)', icon: Shuffle },
+      { type: 'causal', label: 'Effet causal (PSM, DiD)', icon: GitCompare },
     ],
   },
   {
@@ -77,20 +78,20 @@ const SIDEBAR_GROUPS: readonly SidebarGroup[] = [
     items: [
       { type: 'regression', label: 'Régression', icon: TrendingUp },
       { type: 'classification', label: 'Classification', icon: Target },
-      { type: 'explainability', label: 'Explicabilité SHAP', icon: Target },
-      { type: 'regressionDiagnostics', label: 'Diagnostics régression', icon: Stethoscope },
-      { type: 'clustering', label: 'Clustering K-Means', icon: Radar },
-      { type: 'hierarchicalClustering', label: 'Clustering CAH', icon: Radar },
-      { type: 'timeseries', label: 'Univariée (ARIMA)', icon: LineChart },
-      { type: 'tsDecomposition', label: 'Décomposition STL', icon: LineChart },
-      { type: 'garch', label: 'Volatilité GARCH(1,1)', icon: TrendingUp },
-      { type: 'multivariateTimeseries', label: 'Multivariée (VAR)', icon: Shuffle },
+      { type: 'explainability', label: 'Explication (SHAP)', icon: Target },
+      { type: 'regressionDiagnostics', label: 'Diagnostics', icon: Stethoscope },
+      { type: 'clustering', label: 'Groupes (k-means)', icon: Radar },
+      { type: 'hierarchicalClustering', label: 'Groupes (CAH)', icon: Radar },
+      { type: 'timeseries', label: 'Prévision (ARIMA)', icon: LineChart },
+      { type: 'tsDecomposition', label: 'Saisonnalité (STL)', icon: LineChart },
+      { type: 'garch', label: 'Volatilité (GARCH)', icon: TrendingUp },
+      { type: 'multivariateTimeseries', label: 'Plusieurs séries (VAR)', icon: Shuffle },
       { type: 'panel', label: 'Panel (FE / RE)', icon: Grid3x3 },
       { type: 'countModel', label: 'Comptage (Poisson)', icon: Hash },
       { type: 'quantileRegression', label: 'Régression quantile', icon: SlidersHorizontal },
-      { type: 'survival', label: 'Survie (KM & Cox)', icon: Activity },
-      { type: 'manifold', label: 't-SNE & DBSCAN', icon: Layers },
-      { type: 'simulation', label: 'Simulation & Scénarios', icon: PlayCircle },
+      { type: 'survival', label: 'Survie (KM, Cox)', icon: Activity },
+      { type: 'manifold', label: 'Projection (t-SNE)', icon: Layers },
+      { type: 'simulation', label: 'Scénarios', icon: PlayCircle },
       { type: 'ai', label: 'Assistant IA', icon: Brain },
       { type: 'extension', label: 'Extension IA', icon: Sparkles },
     ],
@@ -100,7 +101,8 @@ const SIDEBAR_GROUPS: readonly SidebarGroup[] = [
 const normalize = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 const OPEN_KEY = 'openstats_canvas_open_families';
-const DEFAULT_OPEN: CanvasCategoryKey[] = ['source', 'preparation', 'stats'];
+// Ouvert au départ : de quoi construire un premier flux, sans tout déplier.
+const DEFAULT_OPEN: CanvasCategoryKey[] = ['source', 'stats'];
 
 function readOpen(): Set<CanvasCategoryKey> {
   try {
@@ -190,6 +192,7 @@ export default function Sidebar() {
         })}
         {groups.length === 0 && <p className="os-blocks-empty">Aucun bloc ne correspond.</p>}
       </div>
+      <PoigneeLargeur variable="--os-w-blocs" defaut={224} max={460} label="Régler la largeur de la palette de blocs" />
     </aside>
   );
 }

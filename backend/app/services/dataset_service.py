@@ -132,7 +132,7 @@ class DatasetManager(
             raise PermissionError("Accès non autorisé à ce dataset")
 
         from flask import current_app
-        upload_dir = current_app.config.get("UPLOAD_FOLDER", "data/uploads")
+        upload_dir = str(storage.dossier_televersements(ds.uploaded_by))
         filepath = os.path.join(upload_dir, ds.original_filename)
         if not os.path.exists(filepath):
             filepath = os.path.join("data", "uploads", ds.original_filename)
@@ -252,7 +252,8 @@ class DatasetManager(
     def list_datasets(self, page: int = 1, per_page: int = 20, user_id: str = None, workspace_id: str = None) -> dict:
         """Liste paginée des datasets filtrés par utilisateur et/ou workspace."""
         from flask import current_app, g
-        query = Dataset.query
+        from app.core.isolation import datasets_visibles
+        query = datasets_visibles()
         if user_id:
             query = query.filter_by(uploaded_by=user_id)
         elif not current_app.config.get("AUTH_ENABLED", False):
@@ -317,6 +318,8 @@ class DatasetManager(
             profile=source.profile,
             excluded_columns=source.excluded_columns,
             type_overrides=source.type_overrides,
+            information_contract=source.information_contract,
+            flux=source.flux,
         )
         db.session.add(new_ds)
         db.session.flush()

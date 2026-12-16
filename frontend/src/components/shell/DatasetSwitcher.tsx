@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ChevronDown, Database, RefreshCw, Search, Upload } from 'lucide-react';
+import { Check, ChevronDown, Database, FolderOpen, RefreshCw, Search, Upload } from 'lucide-react';
 import type { DatasetSummary } from '../../types';
 import { Popover } from '../ui';
 
@@ -40,7 +40,7 @@ export default function DatasetSwitcher({ datasets, active, isFetching, onSelect
         title="Changer de jeu de données"
       >
         <Database className="os-dataset-icon" aria-hidden="true" />
-        <span className="os-dataset-name">{active?.name ?? 'Aucun dataset'}</span>
+        <span className="os-dataset-name">{active?.name ?? 'Aucun jeu de données'}</span>
         {active && <span className="os-dataset-shape ui-num">{formatShape(active)}</span>}
         <ChevronDown className="os-dataset-chevron" aria-hidden="true" />
       </button>
@@ -48,8 +48,8 @@ export default function DatasetSwitcher({ datasets, active, isFetching, onSelect
         type="button"
         className="os-titlebar-icon ui-focusable"
         onClick={onRefresh}
-        title="Rafraîchir les datasets"
-        aria-label="Rafraîchir les datasets"
+        title="Actualiser la liste"
+        aria-label="Actualiser la liste"
       >
         <RefreshCw className={isFetching ? 'animate-spin' : undefined} aria-hidden="true" />
       </button>
@@ -93,10 +93,16 @@ export default function DatasetSwitcher({ datasets, active, isFetching, onSelect
             );
           })}
         </ul>
-        <Link to="/import" onClick={close} className="ui-btn ui-btn-primary os-dataset-import ui-focusable">
-          <Upload className="w-3.5 h-3.5" aria-hidden="true" />
-          Importer un jeu de données
-        </Link>
+        <div className="os-dataset-foot">
+          <Link to="/projets" onClick={close} className="ui-btn ui-focusable">
+            <FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />
+            Tous mes projets
+          </Link>
+          <Link to="/import" onClick={close} className="ui-btn ui-btn-primary ui-focusable">
+            <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+            Importer
+          </Link>
+        </div>
       </Popover>
     </div>
   );

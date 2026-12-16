@@ -1,0 +1,30 @@
+# APP_DOMAINE vient de .env (ex. app.openstats.example). Caddy obtient et
+# renouvelle le certificat https tout seul.
+{$APP_DOMAINE} {
+	encode gzip
+
+	# Le serveur Python : API et santé.
+	handle /api/* {
+		reverse_proxy web:8000
+	}
+	handle /health {
+		reverse_proxy web:8000
+	}
+
+	# L'interface : une seule page, toutes les adresses mènent à index.html.
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	request_body {
+		max_size 210MB
+	}
+}

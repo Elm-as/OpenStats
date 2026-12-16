@@ -69,6 +69,26 @@ export function resolveApiV1Url(path: string): string {
   return `${base}/${path}`;
 }
 
+const AUTH_TOKEN_KEY = 'openstats_auth_token';
+
+/** Jeton JWT du compte en ligne (mode SaaS). Absent sur le desktop. */
+export function getAuthToken(): string {
+  try {
+    return localStorage.getItem(AUTH_TOKEN_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setAuthToken(token: string | null): void {
+  try {
+    if (token) localStorage.setItem(AUTH_TOKEN_KEY, token);
+    else localStorage.removeItem(AUTH_TOKEN_KEY);
+  } catch {
+    // localStorage indisponible
+  }
+}
+
 /**
  * Construit une nouvelle instance `Headers` enrichie avec `X-Session-Token` et `X-Client-Id`
  * sans muter l'argument fourni.
@@ -78,6 +98,10 @@ export function buildApiHeaders(extra?: HeadersInit): Headers {
   const token = getSessionToken();
   if (token && !headers.has('X-Session-Token')) {
     headers.set('X-Session-Token', token);
+  }
+  const authToken = getAuthToken();
+  if (authToken && !headers.has('Authorization')) {
+    headers.set('Authorization', `Bearer ${authToken}`);
   }
   if (!headers.has('X-Client-Id')) {
     try {

@@ -1,4 +1,5 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
+import { Menu, type MenuEntry } from '../ui/Menu';
 import {
   Play,
   Loader2,
@@ -12,6 +13,7 @@ import {
   Search,
   FolderDown,
   FolderUp,
+  MoreHorizontal,
 } from 'lucide-react';
 
 interface CanvasActionToolbarProps {
@@ -46,6 +48,19 @@ export function CanvasActionToolbar(props: CanvasActionToolbarProps) {
     }
   };
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  const moreRef = useRef<HTMLButtonElement>(null);
+
+  const entries: MenuEntry[] = [
+    { kind: 'item', id: 'layout', label: 'Ranger les blocs automatiquement', icon: <LayoutGrid size={14} />, onSelect: props.onAutoLayout, disabled: isDisabled },
+    { kind: 'item', id: 'search', label: 'Rechercher un bloc', shortcut: 'Ctrl+F', icon: <Search size={14} />, onSelect: props.onOpenSearch, disabled: isDisabled },
+    { kind: 'item', id: 'minimap', label: props.showMiniMap ? 'Masquer la mini-carte' : 'Afficher la mini-carte', icon: <Map size={14} />, onSelect: props.onToggleMiniMap },
+    { kind: 'separator', id: 'sep1' },
+    { kind: 'item', id: 'template', label: 'Enregistrer comme gabarit', icon: <Save size={14} />, onSelect: props.onSaveTemplate, disabled: isDisabled },
+    { kind: 'item', id: 'open', label: 'Ouvrir un fichier .openstats', icon: <FolderUp size={14} />, onSelect: () => fileInputRef.current?.click() },
+    { kind: 'item', id: 'export', label: 'Enregistrer en fichier .openstats', icon: <FolderDown size={14} />, onSelect: props.onExportWorkspace, disabled: isDisabled },
+  ];
+
   return (
     <div className="flex items-center gap-1.5 flex-wrap">
       <input
@@ -56,123 +71,36 @@ export function CanvasActionToolbar(props: CanvasActionToolbarProps) {
         onChange={handleFileChange}
       />
 
-      <div className="flex items-center gap-0.5">
-        <button
-          type="button"
-          className="ui-btn ui-btn-ghost ui-focusable"
-          onClick={props.onUndo}
-          disabled={!props.canUndo}
-          title="Annuler (Ctrl+Z)"
-        >
-          <Undo2 size={14} />
-        </button>
-        <button
-          type="button"
-          className="ui-btn ui-btn-ghost ui-focusable"
-          onClick={props.onRedo}
-          disabled={!props.canRedo}
-          title="Rétablir (Ctrl+Y)"
-        >
-          <Redo2 size={14} />
-        </button>
-        <button
-          type="button"
-          className="ui-btn ui-btn-ghost ui-focusable"
-          onClick={props.onAutoLayout}
-          disabled={isDisabled}
-          title="Organiser automatiquement les nœuds"
-        >
-          <LayoutGrid size={14} />
-        </button>
-        <button
-          type="button"
-          className={`ui-btn ui-focusable ${props.showMiniMap ? 'ui-btn-primary' : 'ui-btn-ghost'}`}
-          onClick={props.onToggleMiniMap}
-          title={props.showMiniMap ? 'Masquer la Minimap' : 'Afficher la Minimap'}
-        >
-          <Map size={14} />
-        </button>
-        <button
-          type="button"
-          className="ui-btn ui-btn-ghost ui-focusable"
-          onClick={props.onOpenSearch}
-          disabled={isDisabled}
-          title="Rechercher un nœud (Ctrl+F)"
-        >
-          <Search size={14} />
-        </button>
-      </div>
-
-      <span className="ui-sep" aria-hidden />
-
-      <div className="flex items-center gap-0.5">
-        <button
-          type="button"
-          className="ui-btn ui-btn-ghost ui-focusable"
-          onClick={() => fileInputRef.current?.click()}
-          title="Ouvrir un projet (.openstats)"
-        >
-          <FolderUp size={14} />
-        </button>
-        <button
-          type="button"
-          className="ui-btn ui-btn-ghost ui-focusable"
-          onClick={props.onExportWorkspace}
-          disabled={isDisabled}
-          title="Exporter le projet (.openstats)"
-        >
-          <FolderDown size={14} />
-        </button>
-      </div>
-
-      <span className="ui-sep" aria-hidden />
-
+      <button type="button" className="ui-btn ui-btn-ghost ui-focusable" onClick={props.onUndo} disabled={!props.canUndo} title="Annuler (Ctrl+Z)" aria-label="Annuler">
+        <Undo2 size={14} />
+      </button>
+      <button type="button" className="ui-btn ui-btn-ghost ui-focusable" onClick={props.onRedo} disabled={!props.canRedo} title="Rétablir (Ctrl+Y)" aria-label="Rétablir">
+        <Redo2 size={14} />
+      </button>
       <button
+        ref={moreRef}
         type="button"
-        className="ui-btn ui-focusable"
-        onClick={props.onOpenGlobalCodeModal}
-        disabled={isDisabled}
-        title="Exporter le script Python & R complet"
+        className="ui-btn ui-btn-ghost ui-focusable"
+        onClick={() => setMenuOpen(o => !o)}
+        aria-haspopup="menu"
+        aria-expanded={menuOpen}
+        title="Plus d’actions"
       >
+        <MoreHorizontal size={14} /> Plus
+      </button>
+      <Menu isOpen={menuOpen} onClose={() => setMenuOpen(false)} anchor={moreRef.current} triggerRef={moreRef} entries={entries} ariaLabel="Plus d’actions" placement="bottom-end" />
+
+      <span className="ui-sep" aria-hidden />
+
+      <button type="button" className="ui-btn ui-focusable" onClick={props.onOpenGlobalCodeModal} disabled={isDisabled} title="Voir et télécharger le script Python ou R de tout le flux">
         <FileCode size={13} /> Code
       </button>
-
-      <button
-        type="button"
-        className="ui-btn ui-focusable"
-        onClick={props.onSaveTemplate}
-        disabled={isDisabled}
-        title="Enregistrer comme modèle"
-      >
-        <Save size={13} /> Modèle
-      </button>
-
-      <button
-        type="button"
-        className="ui-btn ui-focusable"
-        onClick={props.onShare}
-        disabled={props.isSharing || isDisabled}
-        title="Générer un lien de partage en lecture seule"
-      >
+      <button type="button" className="ui-btn ui-focusable" onClick={props.onShare} disabled={props.isSharing || isDisabled} title="Créer un lien de lecture seule">
         {props.isSharing ? <Loader2 size={13} className="animate-spin" /> : <Share2 size={13} />}
         Partager
       </button>
-
-      <button
-        type="button"
-        className="ui-btn ui-btn-primary ui-focusable"
-        onClick={props.onRun}
-        disabled={props.isRunning || isDisabled}
-      >
-        {props.isRunning ? (
-          <>
-            <Loader2 size={13} className="animate-spin" /> Exécution…
-          </>
-        ) : (
-          <>
-            <Play size={13} fill="currentColor" /> Exécuter
-          </>
-        )}
+      <button type="button" className="ui-btn ui-btn-primary ui-focusable" onClick={props.onRun} disabled={props.isRunning || isDisabled}>
+        {props.isRunning ? (<><Loader2 size={13} className="animate-spin" /> Exécution…</>) : (<><Play size={13} fill="currentColor" /> Exécuter</>)}
       </button>
     </div>
   );

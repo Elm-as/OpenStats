@@ -128,7 +128,8 @@ def execute_node(node_type, data, dataset_id, log_callback=None):
     """
     if not dataset_id and node_type != "dataset":
         from app.models.dataset import Dataset
-        latest = Dataset.query.order_by(Dataset.created_at.desc()).first()
+        from app.core.isolation import datasets_visibles
+        latest = datasets_visibles().order_by(Dataset.created_at.desc()).first()
         if latest:
             dataset_id = latest.id
 

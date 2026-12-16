@@ -37,7 +37,7 @@ export default function TemplateSelector({ onSelect }: TemplateSelectorProps) {
         className="ui-btn ui-focusable text-xs"
       >
         <LayoutTemplate size={14} style={{ color: 'var(--ui-accent-text)' }} />
-        <span>Modèles prédéfinis</span>
+        <span>Partir d’un gabarit</span>
       </button>
 
       {isOpen && (
@@ -51,7 +51,7 @@ export default function TemplateSelector({ onSelect }: TemplateSelectorProps) {
             <header className="ui-panel-header">
               <span className="flex items-center gap-2">
                 <LayoutTemplate size={14} style={{ color: 'var(--ui-accent-text)' }} />
-                Modèles de pipeline
+                Gabarits de flux
               </span>
               <button
                 type="button"

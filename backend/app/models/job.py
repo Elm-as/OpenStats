@@ -8,7 +8,10 @@ class Job(TimestampMixin, db.Model):
     __tablename__ = "jobs"
 
     id = db.Column(db.String(16), primary_key=True, default=lambda: generate_uuid() + generate_uuid())
-    dataset_id = db.Column(db.String(8), db.ForeignKey("datasets.id"), nullable=False)
+    # Vide pour une requête différée sans jeu de données dans l'adresse (Flux).
+    dataset_id = db.Column(db.String(8), db.ForeignKey("datasets.id"), nullable=True)
+    # Compte qui a lancé la tâche (requêtes différées du mode en ligne).
+    user_id = db.Column(db.String(8), db.ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True)
     task_type = db.Column(db.String(50), nullable=False, index=True)
     status = db.Column(
         db.String(20), nullable=False, default="pending",
@@ -22,6 +25,9 @@ class Job(TimestampMixin, db.Model):
     started_at = db.Column(db.DateTime, nullable=True)
     completed_at = db.Column(db.DateTime, nullable=True)
     error_message = db.Column(db.Text, nullable=True)
+    # Réponse d'une requête différée : code HTTP et corps JSON.
+    resultat_statut = db.Column(db.Integer, nullable=True)
+    resultat = db.Column(db.JSON, nullable=True)
 
     dataset = db.relationship("Dataset", backref=db.backref("jobs", lazy="dynamic", cascade="all, delete-orphan"))
 
@@ -39,4 +45,6 @@ class Job(TimestampMixin, db.Model):
             "started_at": self.started_at.isoformat() if self.started_at else None,
             "completed_at": self.completed_at.isoformat() if self.completed_at else None,
             "error_message": self.error_message,
+            "resultat_statut": self.resultat_statut,
+            "resultat": self.resultat,
         }

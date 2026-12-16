@@ -5,6 +5,8 @@ import MethodologyPanel from '../components/methodology/MethodologyPanel';
 import ModuleFrame from '../components/shell/ModuleFrame';
 import { useWorkspace } from '../components/shell/useWorkspace';
 import { EmptyState, SegmentedControl, SkeletonTable } from '../components/ui';
+import { SAAS_MODE } from '../lib/saas';
+import { useGetEspaceQuery } from '../store/endpoints/compteEndpoints';
 
 type Depth = 'express' | 'standard' | 'rigoureux';
 
@@ -28,7 +30,10 @@ export default function AutoPage() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const raw = params.get('profondeur');
-  const depth: Depth = isDepth(raw) ? raw : 'standard';
+  // En ligne, la formule Découverte s'arrête à Express.
+  const { data: espace } = useGetEspaceQuery(undefined, { skip: !SAAS_MODE });
+  const expressSeul = SAAS_MODE && espace?.formule.auto_complet === false;
+  const depth: Depth = expressSeul ? 'express' : isDepth(raw) ? raw : 'standard';
   const current = DEPTHS.find(d => d.value === depth)!;
 
   const setDepth = (next: Depth) => {
@@ -39,13 +44,16 @@ export default function AutoPage() {
   };
 
   const depthControl = (
-    <div className="os-depth" title={current.hint}>
+    <div
+      className="os-depth"
+      title={expressSeul ? 'Standard et Rigoureux sont inclus dans les formules Étudiant et Pro.' : current.hint}
+    >
       <span className="os-depth-label">Profondeur</span>
       <SegmentedControl<Depth>
         value={depth}
         onChange={setDepth}
         ariaLabel="Profondeur de l’analyse automatique"
-        options={DEPTHS.map(d => ({ value: d.value, label: d.label }))}
+        options={DEPTHS.map(d => ({ value: d.value, label: d.label, disabled: expressSeul && d.value !== 'express' }))}
       />
     </div>
   );
@@ -68,7 +76,10 @@ export default function AutoPage() {
         />
       ) : (
         <>
-          <p className="os-depth-hint">{current.hint}</p>
+          <p className="os-depth-hint">
+            {current.hint}
+            {expressSeul && ' Standard et Rigoureux sont inclus dans les formules Étudiant et Pro.'}
+          </p>
           {depth === 'rigoureux' ? (
             <MethodologyPanel key={active.id} datasetId={active.id} datasetName={active.name} />
           ) : (

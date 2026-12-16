@@ -7,7 +7,7 @@
  * Exécuté par `npm run verifier:tarifs`, lui-même appelé par `npm run build`.
  */
 
-import { OFFRES, formaterXOF, prixParPoste, prixUSD, tarifsCoherents } from '../src/lib/tarifs.ts';
+import { FORMULES_EN_LIGNE, OFFRES, formaterXOF, passesCoherents, prixParPoste, prixUSD, tarifsCoherents } from '../src/lib/tarifs.ts';
 
 const echecs: string[] = [];
 
@@ -24,6 +24,18 @@ if (!tarifsCoherents()) {
       'qui monte en gamme paierait plus cher le poste, et achèterait plusieurs ' +
       'licences inférieures à la place.',
   );
+}
+
+if (!passesCoherents()) {
+  echecs.push(
+    'En ligne, le prix par mois ne baisse pas quand la durée du pass s\'allonge : ' +
+      'le client aurait intérêt à enchaîner des passes courts.',
+  );
+}
+for (const f of FORMULES_EN_LIGNE) {
+  for (const p of f.passes) {
+    if (!Number.isInteger(p.prixXOF) || p.prixXOF <= 0) echecs.push(`${f.nom} ${p.mois} mois : montant invalide.`);
+  }
 }
 
 console.log('Grille tarifaire :');

@@ -80,6 +80,15 @@ export const datasetEndpoints = baseApi.injectEndpoints({
       invalidatesTags: ['Dataset'],
     }),
 
+    renameDataset: builder.mutation<{ dataset: DatasetDetail }, { id: string; name: string }>({
+      query: ({ id, name }) => ({
+        url: `/datasets/${id}`,
+        method: 'PATCH',
+        body: { name },
+      }),
+      invalidatesTags: (_r, _e, { id }) => ['Dataset', { type: 'Dataset', id }],
+    }),
+
     previewDataset: builder.query<PreviewData, { id: string; n?: number; cleaned?: boolean }>({
       query: ({ id, n = 50, cleaned = true }) =>
         `/datasets/${id}/preview?n=${n}&cleaned=${cleaned}`,
@@ -224,6 +233,7 @@ export const {
   useSwitchDatasetSheetMutation,
   useDeleteDatasetMutation,
   useCopyDatasetMutation,
+  useRenameDatasetMutation,
   usePreviewDatasetQuery,
   useCleanDatasetMutation,
   useAutoCleanMutation,

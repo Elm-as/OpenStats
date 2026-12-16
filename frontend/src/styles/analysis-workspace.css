@@ -19,7 +19,7 @@
 .os-ws-helpbox { max-height: 280px; overflow: auto; }
 
 /* ── Deux colonnes ──────────────────────────────────────────────── */
-.os-ws-body { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start; }
+.os-ws-body { display: grid; grid-template-columns: var(--os-w-reglages, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
 .os-ws-body.is-full { grid-template-columns: minmax(0, 1fr); }
 .os-ws-body.is-rail { grid-template-columns: 36px minmax(0, 1fr); }
 .os-ws-rail { position: sticky; top: 0; display: flex; flex-direction: column; gap: 8px; }

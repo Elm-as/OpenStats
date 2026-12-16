@@ -9,6 +9,8 @@ export interface CanvasSessionSnapshot {
   showResults: boolean;
   logs: LogEntry[];
   lastTemplateEncoded: string | null;
+  /** Projet (jeu de données) auquel appartient le graphe en mémoire. */
+  projetId: string | null;
 }
 
 const snapshot: CanvasSessionSnapshot = {
@@ -18,7 +20,16 @@ const snapshot: CanvasSessionSnapshot = {
   showResults: false,
   logs: [],
   lastTemplateEncoded: null,
+  projetId: null,
 };
+
+export function getCanvasProjetId(): string | null {
+  return snapshot.projetId;
+}
+
+export function setCanvasProjetId(id: string | null): void {
+  snapshot.projetId = id;
+}
 
 /**
  * Conserve le graphe, les logs et les résultats du Canvas en mémoire

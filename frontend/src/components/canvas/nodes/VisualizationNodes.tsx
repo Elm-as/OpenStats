@@ -30,7 +30,7 @@ export function VisualizationNode({ id, data }: NodeProps<Node<CanvasNodeData>>)
   const needsNoAxes = chartType === 'pie' || chartType === 'auto';
 
   return (
-    <NodeShell id={id} data={data} color="#14b8a6" icon={FileBarChart} title="Visualisation" hasInput>
+    <NodeShell id={id} data={data} color="#14b8a6" icon={FileBarChart} title="Graphique" hasInput>
       <div>
         <NodeLabel>Type de graphique</NodeLabel>
         <NodeSelect name="chartType" value={chartType} onChange={handleChange}>

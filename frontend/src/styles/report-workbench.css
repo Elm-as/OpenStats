@@ -2,7 +2,7 @@
    MODULE RAPPORT — réglages à gauche, aperçu du document à droite.
    ═══════════════════════════════════════════════════════════════════ */
 
-.os-report { grid-template-columns: 300px minmax(0, 1fr); }
+.os-report { grid-template-columns: var(--os-w-rapport, 300px) minmax(0, 1fr); }
 .os-report .os-ws-settings { height: calc(var(--ws-height) - 8px); }
 
 .os-report-toc { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; }

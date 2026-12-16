@@ -173,7 +173,7 @@ export function ExplainabilityNode({ id, data }: NodeProps<Node<CanvasNodeData>>
   const { columns } = useConnectedColumns(id);
 
   return (
-    <NodeShell id={id} data={data} color="#8b5cf6" icon={Target} title="Explicabilité SHAP" hasInput>
+    <NodeShell id={id} data={data} color="#8b5cf6" icon={Target} title="Explication (SHAP)" hasInput>
       <div className="text-surface-400 text-[11px] leading-relaxed mb-2">
         Calcul des valeurs SHAP (Tree/Kernel Explainer) pour l'importance et l'impact local des variables.
       </div>

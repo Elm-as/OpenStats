@@ -53,6 +53,7 @@ export default function ResultsWizard(props: Props) {
   const { datasetId, execution, execError, onReset, onLowCode } = props;
   const [activeTab, setActiveTab] = useState<ResultTab>('overview');
   const [reportFormat, setReportFormat] = useState<'pdf' | 'docx'>('pdf');
+  const [erreurRapport, setErreurRapport] = useState<string | null>(null);
 
   const [generateProfessionalReport, { isLoading: isGeneratingReport }] =
     useGenerateProfessionalReportMutation();
@@ -69,11 +70,13 @@ export default function ResultsWizard(props: Props) {
   }, [stepEntries]);
 
   const handleDownloadReport = async () => {
+    setErreurRapport(null);
     try {
       const blob = await generateProfessionalReport({
         id: datasetId,
         format: reportFormat,
         title: execution.title,
+        steps: execution.steps as Record<string, unknown>,
       }).unwrap();
 
       const url = window.URL.createObjectURL(blob);
@@ -88,6 +91,13 @@ export default function ResultsWizard(props: Props) {
       window.URL.revokeObjectURL(url);
     } catch (err) {
       console.error('Erreur téléchargement rapport:', err);
+      const donnees = (err as { data?: unknown })?.data;
+      let message = 'Le rapport n’a pas pu être généré. Réessayez, ou signalez le problème.';
+      if (donnees instanceof Blob) {
+        const corps = await donnees.text().catch(() => '');
+        try { message = JSON.parse(corps).error || message; } catch { /* corps non JSON */ }
+      }
+      setErreurRapport(message);
     }
   };
 
@@ -225,6 +235,9 @@ export default function ResultsWizard(props: Props) {
             isGenerating={isGeneratingReport}
             hasResults={stats.success > 0}
           />
+        )}
+        {activeTab === 'report' && erreurRapport && (
+          <p role="alert" style={{ color: 'var(--ui-danger)', fontSize: 'var(--ui-fs-sm)', marginTop: 12 }}>{erreurRapport}</p>
         )}
       </div>
 

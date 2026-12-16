@@ -1,7 +1,7 @@
 """Authentication domain logic: route guards (simplified for Open Source)."""
 
 from functools import wraps
-from flask import current_app, g, request
+from flask import current_app, g, jsonify, request
 from app.models.user import User
 
 def _get_dev_user():
@@ -66,12 +66,37 @@ def _get_dev_user():
         return User(id=client_id, email="local@openstats.local", display_name="Local User", role="admin", is_active=True)
 
 
+def _get_jwt_user():
+    """Mode SaaS : utilisateur actif désigné par le jeton `Authorization: Bearer`."""
+    from app.core.tokens import lire_jeton
+    from app.extensions import db
+
+    entete = request.headers.get("Authorization", "")
+    if not entete.startswith("Bearer "):
+        return None
+    user_id = lire_jeton(entete[7:].strip())
+    if not user_id:
+        return None
+    user = db.session.get(User, user_id)
+    if user is None or not user.is_active:
+        return None
+    return user
+
+
 def login_required(f):
     @wraps(f)
     def decorated(*args, **kwargs):
         # Mode open-source : pas de comptes, pas de tokens.
         # On utilise un utilisateur local unique pour garder la compatibilité
         # avec les champs (uploaded_by, audits, etc.).
+        if current_app.config.get("SAAS_MODE", False):
+            # En ligne, X-Client-Id permettrait de se faire passer pour un autre :
+            # seul un jeton JWT valide identifie l'utilisateur.
+            user = getattr(g, "current_user", None) or _get_jwt_user()
+            if user is None:
+                return jsonify({"error": "Authentification requise", "code": "auth_required"}), 401
+            g.current_user = user
+            return f(*args, **kwargs)
         g.current_user = _get_dev_user()
         return f(*args, **kwargs)
 

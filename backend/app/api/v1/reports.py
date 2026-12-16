@@ -16,13 +16,18 @@ def _build_export_filename(dataset_id: str, ext: str) -> str:
     return f"export_{dataset_id}_{timestamp}.{ext}"
 
 
-def _send_report(dataset_id: str, fmt: str, title: str | None = None, figures: list | None = None):
-    """Rapport d'analyse (moteur app.core.report) envoyé en pièce jointe."""
-    from app.services.report_service import dataset_report
+def _send_report(dataset_id: str, fmt: str, title: str | None = None, figures: list | None = None,
+                 steps: dict | None = None):
+    """Rapport d'analyse (moteur app.core.report) envoyé en pièce jointe.
+
+    steps : résultats d'une analyse automatique, ajoutés au rapport (modèle,
+    séries temporelles, ACP)."""
+    from app.services.report_service import auto_bundle, dataset_report
     if title == "Rapport d'Analyse":  # valeur par défaut du schéma : on garde le titre du rapport
         title = None
     try:
-        path, filename, mime = dataset_report(dataset_id, fmt, title=title, figures=figures)
+        bundle = auto_bundle(dataset_id, steps) if isinstance(steps, dict) and steps else None
+        path, filename, mime = dataset_report(dataset_id, fmt, title=title, figures=figures, bundle=bundle)
     except LookupError as e:
         return jsonify({"error": str(e)}), 404
     except ValueError as e:
@@ -117,7 +122,7 @@ def professional_report(dataset_id, fmt):
         return jsonify({"error": f"Format '{fmt}' non supporté. Utilisez pdf, docx, html ou pptx."}), 400
     if fmt != "pptx":
         body = request.get_json(silent=True) or {}
-        return _send_report(dataset_id, fmt, body.get("title"), body.get("figures"))
+        return _send_report(dataset_id, fmt, body.get("title"), body.get("figures"), body.get("steps"))
 
     ds = dataset_manager.get(dataset_id)
     if ds is None:

@@ -26,14 +26,13 @@ class _SafeJSONProvider(DefaultJSONProvider):
 
 def _ensure_legacy_schema_compatibility(app: Flask):
     """Met a niveau une base SQLite existante avec les colonnes/tables recentes."""
+    engine = db.engine
+    if engine.dialect.name != "sqlite":
+        return
     try:
         db.create_all()
     except Exception as e:
         app.logger.warning("Erreur db.create_all() dans compatibilité: %s", e)
-
-    engine = db.engine
-    if engine.dialect.name != "sqlite":
-        return
 
     inspector = inspect(engine)
     existing_tables = set(inspector.get_table_names())
@@ -48,6 +47,17 @@ def _ensure_legacy_schema_compatibility(app: Flask):
             statements.append("ALTER TABLE datasets ADD COLUMN uploaded_by VARCHAR(8)")
         if "information_contract" not in dataset_columns:
             statements.append("ALTER TABLE datasets ADD COLUMN information_contract JSON")
+        if "flux" not in dataset_columns:
+            statements.append("ALTER TABLE datasets ADD COLUMN flux JSON")
+
+    if "jobs" in existing_tables:
+        job_columns = {col["name"] for col in inspector.get_columns("jobs")}
+        if "user_id" not in job_columns:
+            statements.append("ALTER TABLE jobs ADD COLUMN user_id VARCHAR(8)")
+        if "resultat_statut" not in job_columns:
+            statements.append("ALTER TABLE jobs ADD COLUMN resultat_statut INTEGER")
+        if "resultat" not in job_columns:
+            statements.append("ALTER TABLE jobs ADD COLUMN resultat JSON")
 
     if "users" in existing_tables:
         user_columns = {col["name"] for col in inspector.get_columns("users")}
@@ -137,8 +147,23 @@ def create_app(config_class=Config):
     if app.config.get("LOCAL_DEV_MODE", False) and os.getenv("FLASK_ENV") == "production":
         raise RuntimeError("LOCAL_DEV_MODE=true est interdit avec FLASK_ENV=production.")
 
+    from app.core.production import brancher_suivi_erreurs, verifier_config_en_ligne
+    verifier_config_en_ligne(app.config)
+    # Derrière l'hébergeur, l'adresse vue est celle du relais : sans cela, tous les
+    # clients partageraient les mêmes limites (10 inscriptions par heure pour tout le site).
+    relais = int(os.getenv("PROXY_RELAIS", "1" if app.config.get("SAAS_MODE") else "0"))
+    if relais > 0:
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=relais, x_proto=relais, x_host=relais)
+    brancher_suivi_erreurs(app)
+
     # Configuration Flask-CORS globale
     origins = app.config.get("CORS_ORIGINS", "*")
+    if app.config.get("SAAS_MODE", False):
+        if app.config.get("LOCAL_DEV_MODE", False):
+            raise RuntimeError("SAAS_MODE=true est incompatible avec LOCAL_DEV_MODE=true.")
+        if "*" in [o.strip() for o in origins.split(",")]:
+            raise RuntimeError("SAAS_MODE=true exige CORS_ORIGINS avec des domaines explicites (pas *).")
     cors_origins = "*" if origins == "*" else [o.strip() for o in origins.split(",") if o.strip()]
     if isinstance(cors_origins, list) and "*" in cors_origins:
         cors_origins = "*"
@@ -163,7 +188,8 @@ def create_app(config_class=Config):
     migrate.init_app(app, db)
 
     # Flask-Limiter : désactivé par défaut en mode local (pas d'attaques à limiter).
-    limiter.enabled = False
+    # En ligne (SAAS_MODE), il est actif pour freiner les essais de mots de passe.
+    limiter.enabled = bool(app.config.get("SAAS_MODE", False)) and not app.config.get("TESTING", False)
     limiter.init_app(app)
 
     # Logging structuré
@@ -178,13 +204,12 @@ def create_app(config_class=Config):
             db.create_all()
             app.logger.info("SQLite: tables créées/vérifiées via create_all()")
         else:
+            # PostgreSQL : le schéma vient uniquement des migrations Alembic.
+            # Un échec arrête le démarrage : compléter en silence avec
+            # create_all() cacherait un schéma faux en production.
             from flask_migrate import upgrade as _migrate_upgrade
-            try:
-                _migrate_upgrade()
-                app.logger.info("Migrations appliquées via flask db upgrade")
-            except Exception as exc:
-                app.logger.warning("flask db upgrade a échoué: %s. Fallback sur create_all().", exc)
-                db.create_all()
+            _migrate_upgrade()
+            app.logger.info("Migrations appliquées via flask db upgrade")
 
         _ensure_legacy_schema_compatibility(app)
 
@@ -269,5 +294,8 @@ def create_app(config_class=Config):
     if not app.config.get("TESTING") and os.getenv("OPENSTATS_PRELOAD", "1") != "0":
         from app.core.preload import start_background_preload
         start_background_preload(app.logger)
+
+    from app.cli import abonnement_cli
+    app.cli.add_command(abonnement_cli)
 
     return app

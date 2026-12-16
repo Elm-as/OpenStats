@@ -13,12 +13,12 @@ export const pipelineEndpoints = baseApi.injectEndpoints({
 
     generateProfessionalReport: builder.mutation<
       Blob,
-      { id: string; format: 'pdf' | 'docx' | 'pptx'; title?: string }
+      { id: string; format: 'pdf' | 'docx' | 'pptx'; title?: string; steps?: Record<string, unknown> }
     >({
-      query: ({ id, format, title }) => ({
+      query: ({ id, format, title, steps }) => ({
         url: `/datasets/${id}/report/professional/${format}`,
         method: 'POST',
-        body: title ? { title } : {},
+        body: { ...(title ? { title } : {}), ...(steps ? { steps } : {}) },
         responseHandler: response => response.blob(),
       }),
     }),

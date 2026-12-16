@@ -7,6 +7,9 @@ export interface DatasetSummary {
   shape: { rows: number; columns: number };
   versions_count?: number;
   file_size?: number;
+  updated_at?: string;
+  /** Un Flux est enregistré pour ce projet. */
+  has_flux?: boolean;
 }
 
 export interface ColumnProfile {

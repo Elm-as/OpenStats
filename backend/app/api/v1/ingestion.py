@@ -32,35 +32,39 @@ def upload_dataset():
 
         user_id = g.current_user.id
 
-        # Vérification des quotas (utile en mode multi-user / SaaS).
-        # En mode open-source (sans auth), on reste volontairement simple.
-        if current_app.config.get("AUTH_ENABLED", False):
-            MAX_DATASETS_PER_USER = 10
-            MAX_STORAGE_PER_USER_MB = 100
+        # En ligne : taille de fichier selon la formule, puis espace total du compte.
+        if current_app.config.get("SAAS_MODE", False):
+            from app.core.formules import limites
+            from app.services.storage_service import storage
+            lim = limites(user_id)
+            quota_mo = current_app.config["STOCKAGE_MAX_MO_PAR_COMPTE"]
+            envoye = request.files["file"]
+            envoye.seek(0, os.SEEK_END)
+            taille_envoi = envoye.tell()
+            envoye.seek(0)
+            if taille_envoi > lim["fichier_mo"] * 1024 * 1024:
+                return jsonify({
+                    "error": f"Fichier trop lourd : la formule {lim['nom']} accepte des fichiers jusqu'à {lim['fichier_mo']} Mo. "
+                             "Passez à une formule supérieure pour importer celui-ci.",
+                    "code": "quota_fichier",
+                }), 403
+            if storage.taille_compte(user_id) + taille_envoi > quota_mo * 1024 * 1024:
+                return jsonify({
+                    "error": f"Espace plein : votre compte dispose de {quota_mo} Mo. Supprimez un jeu de données pour en importer un autre.",
+                    "code": "quota_stockage",
+                }), 403
 
-            user_datasets = Dataset.query.filter_by(uploaded_by=user_id).all()
-
-            if len(user_datasets) >= MAX_DATASETS_PER_USER:
-                return jsonify({"error": f"Quota atteint : maximum {MAX_DATASETS_PER_USER} datasets autorisés."}), 403
-
-            total_size_mb = sum((ds.file_size or 0) for ds in user_datasets) / (1024 * 1024)
-
-            # La taille du fichier uploadé est comptée dans le quota.
-            file = request.files["file"]
-            file.seek(0, os.SEEK_END)
-            file_length = file.tell()
-            file.seek(0)
-
-            if total_size_mb + (file_length / (1024 * 1024)) > MAX_STORAGE_PER_USER_MB:
-                return jsonify({"error": f"Quota de stockage atteint : maximum {MAX_STORAGE_PER_USER_MB} Mo autorisés."}), 403
+        refus = _refus_quota_projets()
+        if refus:
+            return refus
 
         file = request.files["file"]
         if file.filename == "" or not _allowed_file(file.filename):
             return jsonify({"error": "Fichier invalide ou format non supporté"}), 400
 
         filename = secure_filename(file.filename)
-        upload_dir = current_app.config["UPLOAD_FOLDER"]
-        os.makedirs(upload_dir, exist_ok=True)
+        from app.services.storage_service import storage
+        upload_dir = str(storage.dossier_televersements(user_id))
         unique_filename = f"{uuid.uuid4().hex[:12]}_{filename}" if filename else uuid.uuid4().hex[:12]
         filepath = os.path.join(upload_dir, unique_filename)
         file.save(filepath)
@@ -142,12 +146,75 @@ def get_dataset(dataset_id):
     return jsonify(result)
 
 
+def _refus_quota_projets():
+    """En ligne : refuse un nouveau projet quand le compte a atteint sa limite."""
+    if not current_app.config.get("SAAS_MODE", False):
+        return None
+    from app.core.formules import limites
+    lim = limites(g.current_user.id)
+    limite = lim["projets"]
+    if not limite:
+        return None
+    if Dataset.query.filter_by(uploaded_by=g.current_user.id).count() >= limite:
+        return jsonify({
+            "error": f"La formule {lim['nom']} permet {limite} projets. Supprimez-en un, ou passez à une formule supérieure.",
+            "code": "quota_projets",
+        }), 403
+    return None
+
+
+@api_v1_bp.route("/datasets/<dataset_id>", methods=["PATCH"])
+@login_required
+def rename_dataset(dataset_id):
+    """Renomme un projet (jeu de données)."""
+    nom = ((request.get_json(silent=True) or {}).get("name") or "").strip()
+    if not nom or len(nom) > 255:
+        return jsonify({"error": "Donnez un nom de 1 à 255 caractères."}), 400
+    ds = db.session.get(Dataset, dataset_id)
+    if ds is None:
+        return jsonify({"error": "Projet introuvable"}), 404
+    ds.name = nom
+    db.session.commit()
+    return jsonify({"dataset": ds.to_dict()})
+
+
+@api_v1_bp.route("/datasets/<dataset_id>/flux", methods=["GET"])
+@login_required
+def get_flux(dataset_id):
+    """Flux sauvegardé du projet (vide s'il n'y en a pas)."""
+    ds = db.session.get(Dataset, dataset_id)
+    if ds is None:
+        return jsonify({"error": "Projet introuvable"}), 404
+    return jsonify({"flux": ds.flux or None})
+
+
+@api_v1_bp.route("/datasets/<dataset_id>/flux", methods=["PUT"])
+@login_required
+def save_flux(dataset_id):
+    """Sauvegarde le graphe du Flux (blocs et liens, sans les résultats)."""
+    corps = request.get_json(silent=True) or {}
+    noeuds, liens = corps.get("nodes"), corps.get("edges")
+    if not isinstance(noeuds, list) or not isinstance(liens, list):
+        return jsonify({"error": "nodes et edges attendus"}), 400
+    if len(request.get_data()) > 2 * 1024 * 1024:
+        return jsonify({"error": "Flux trop volumineux"}), 413
+    ds = db.session.get(Dataset, dataset_id)
+    if ds is None:
+        return jsonify({"error": "Projet introuvable"}), 404
+    ds.flux = {"nodes": noeuds, "edges": liens}
+    db.session.commit()
+    return jsonify({"ok": True})
+
+
 @api_v1_bp.route("/datasets/<dataset_id>/copy", methods=["POST"])
 @login_required
 def copy_dataset(dataset_id):
     """Crée une copie du dataset."""
     data = request.get_json() or {}
     new_name = data.get("new_name")
+    refus = _refus_quota_projets()
+    if refus:
+        return refus
     
     try:
         new_id = dataset_manager.copy_dataset(dataset_id, new_name, user_id=g.current_user.id)

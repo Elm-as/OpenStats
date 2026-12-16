@@ -61,7 +61,7 @@ export default async function Merci({
         Paiement confirmé
       </p>
       <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white">
-        Merci — votre licence est prête.
+        Merci, votre licence est prête.
       </h1>
 
       <div className="mt-8 rounded-2xl border border-accent-500/25 bg-accent-500/5 p-6">

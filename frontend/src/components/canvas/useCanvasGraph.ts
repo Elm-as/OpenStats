@@ -13,6 +13,7 @@ import {
   saveCanvasGraphState,
   setCanvasLastTemplate,
 } from './canvasSessionStore';
+import { useFluxProjet } from './useFluxProjet';
 
 let idCounter = 1;
 const getNextId = () => `node_${idCounter++}`;
@@ -309,6 +310,19 @@ function resolveEdgeStyle(sourceType?: string): { color: string; speed: string; 
     },
     [setNodes, setEdges, onNodeDataChange, onNodeDelete, getConnectedDatasetId, onResetPipeline]
   );
+
+  useFluxProjet({
+    datasetId: searchParams.get('dataset'),
+    importEnCours: Boolean(searchParams.get('template')) || searchParams.get('from') === 'methodology',
+    nodes,
+    edges,
+    appliquer: applyGraph,
+    vider: () => {
+      importedRef.current = false;
+      setEdges([]);
+      setNodes([]);
+    },
+  });
 
   return {
     reactFlowWrapper,

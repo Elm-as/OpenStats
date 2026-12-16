@@ -1,0 +1,83 @@
+# OpenStats en ligne sur un seul serveur (VPS).
+#   cp .env.exemple .env   puis remplir
+#   docker compose up -d --build
+#   docker compose exec web flask abonnement voir moi@exemple.com
+services:
+  web:
+    build: { context: .., dockerfile: deploiement/Dockerfile }
+    env_file: .env
+    environment:
+      PORT: "8000"
+      SAAS_MODE: "true"
+      FLASK_ENV: production
+      DATA_DIR: /data/datasets
+      UPLOAD_FOLDER: /data/uploads
+      REPORTS_DIR: /data/reports
+      DATABASE_URL: postgresql://openstats:${POSTGRES_PASSWORD}@postgres:5432/openstats
+      REDIS_URL: redis://redis:6379/0
+      RATELIMIT_STORAGE_URI: redis://redis:6379/1
+      CORS_ORIGINS: https://${APP_DOMAINE}
+      APP_URL: https://${APP_DOMAINE}
+      PROXY_RELAIS: "1"
+    volumes: [donnees:/data]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+    restart: unless-stopped
+
+  # Calculs lourds en file d'attente. Lit les mêmes fichiers que web.
+  worker:
+    build: { context: .., dockerfile: deploiement/Dockerfile }
+    command: celery -A app.tasks.worker.celery worker --loglevel=info --concurrency=${WORKER_CONCURRENCE:-2}
+    env_file: .env
+    environment:
+      SAAS_MODE: "true"
+      FLASK_ENV: production
+      DATA_DIR: /data/datasets
+      UPLOAD_FOLDER: /data/uploads
+      REPORTS_DIR: /data/reports
+      DATABASE_URL: postgresql://openstats:${POSTGRES_PASSWORD}@postgres:5432/openstats
+      REDIS_URL: redis://redis:6379/0
+      RATELIMIT_STORAGE_URI: redis://redis:6379/1
+      CORS_ORIGINS: https://${APP_DOMAINE}
+      APP_URL: https://${APP_DOMAINE}
+    volumes: [donnees:/data]
+    depends_on: [web]
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: openstats
+      POSTGRES_DB: openstats
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [base:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openstats"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --save "" --appendonly no
+    restart: unless-stopped
+
+  interface:
+    build:
+      context: ..
+      dockerfile: deploiement/Dockerfile.interface
+      args:
+        VITE_API_URL: https://${APP_DOMAINE}
+        VITE_SITE_URL: ${SITE_URL}
+    environment:
+      APP_DOMAINE: ${APP_DOMAINE}
+    ports: ["80:80", "443:443"]
+    volumes: [caddy:/data]
+    depends_on: [web]
+    restart: unless-stopped
+
+volumes:
+  donnees:
+  base:
+  caddy:

@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Network, Code2, Download, Loader2, Check, AlertTriangle, FileJson,
+  Network, Download, Loader2, Check, AlertTriangle,
 } from 'lucide-react';
+import { LogoLangage } from '../ui/LogoLangage';
 import { apiFetch } from '../../lib/apiBase';
 import { requestCanvasCodeExport } from '../canvas/canvasCodeExport';
 import type { MethodologyResult } from './methodologyTypes';
@@ -133,9 +134,7 @@ export default function ResultActions({ datasetId, datasetName, result }: Props)
             >
               {busy === language.key
                 ? <Loader2 className="w-3 h-3 animate-spin" />
-                : language.key === 'notebook'
-                  ? <FileJson className="w-3 h-3" />
-                  : <Code2 className="w-3 h-3" />}
+                : <LogoLangage langage={language.key} />}
               {language.label}
               <Download className="w-2.5 h-2.5" style={{ opacity: 0.6 }} />
             </button>

@@ -118,7 +118,11 @@ def get_job(job_id: str) -> dict | None:
 
 def list_jobs(dataset_id: str = None, status: str = None, page: int = 1, per_page: int = 20) -> dict:
     """Liste les jobs avec filtres optionnels et pagination."""
-    query = Job.query.order_by(Job.created_at.desc())
+    from app.core.isolation import datasets_visibles
+    from app.models.dataset import Dataset
+
+    visibles = datasets_visibles().with_entities(Dataset.id)
+    query = Job.query.filter(Job.dataset_id.in_(visibles)).order_by(Job.created_at.desc())
     if dataset_id:
         query = query.filter_by(dataset_id=dataset_id)
     if status:

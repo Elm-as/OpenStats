@@ -120,7 +120,7 @@ export default function Fonctionnalites() {
             n&apos;est pas un outil de tableau de bord temps réel, ne se connecte pas à des
             entrepôts de données distants, et ne remplace pas un statisticien : il exécute
             correctement ce que vous lui demandez, et vous avertit quand le résultat ne tient
-            pas — il ne décide pas à votre place de ce qu&apos;il faut analyser.
+            pas : il ne décide pas à votre place de ce qu&apos;il faut analyser.
           </p>
           <p className="mt-4 text-[14px] leading-relaxed text-surface-300">
             Il tourne aujourd&apos;hui sur Windows. Les versions macOS et Linux ne sont pas
