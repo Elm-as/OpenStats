@@ -325,3 +325,7 @@
 }
 .os-next-card-title { font-size: 14px; font-weight: 600; }
 .os-next-card-text { font-size: 12.5px; line-height: 1.45; color: var(--ui-text-secondary); }
+
+.os-table-delete { all: unset; cursor: pointer; display: inline-flex; padding: 4px; border-radius: 4px; color: var(--ui-text-faint); }
+.os-table-delete svg { width: 14px; height: 14px; }
+.os-table-delete:hover { color: var(--ui-danger); background: var(--ui-bg-hover); }

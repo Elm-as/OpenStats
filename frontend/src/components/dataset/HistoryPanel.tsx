@@ -10,6 +10,7 @@ import {
   useRestoreVersionMutation,
 } from '../../store/api';
 import type { DatasetVersion, AnalysisHistoryEntry, AuditLogEntry } from '../../types';
+import { PoigneeLargeur } from '../ui/PoigneeLargeur';
 
 interface Props {
   datasetId: string;
@@ -79,6 +80,7 @@ export default function HistoryPanel({ datasetId }: Props) {
             </span>
           </button>
         ))}
+        <PoigneeLargeur variable="--os-w-onglets" defaut={260} max={440} decalage={16} label="Régler la largeur du menu" />
       </nav>
 
       <div className="os-split-body">

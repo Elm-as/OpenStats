@@ -8,6 +8,7 @@ import {
   Shuffle, FlaskConical, Zap, Code2, FileBarChart, Radar, Search,
 } from 'lucide-react';
 import { CANVAS_CATEGORIES, type CanvasCategoryKey } from './canvasCategories';
+import { PoigneeLargeur } from '../ui/PoigneeLargeur';
 
 interface SidebarItem {
   type: string;
@@ -191,6 +192,7 @@ export default function Sidebar() {
         })}
         {groups.length === 0 && <p className="os-blocks-empty">Aucun bloc ne correspond.</p>}
       </div>
+      <PoigneeLargeur variable="--os-w-blocs" defaut={224} max={460} label="Régler la largeur de la palette de blocs" />
     </aside>
   );
 }

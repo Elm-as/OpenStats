@@ -8,7 +8,8 @@
 
 .os-side-panel {
   display: none;
-  width: var(--ui-panel-w);
+  position: relative;
+  width: var(--os-w-variables, var(--ui-panel-w));
   flex-shrink: 0;
   flex-direction: column;
   min-height: 0;
@@ -16,7 +17,7 @@
   border-right: 1px solid var(--ui-border);
 }
 @media (min-width: 768px) { .os-side-panel { display: flex; } }
-.os-side-panel-right { width: 300px; overflow-y: auto; border-right: none; border-left: 1px solid var(--ui-border); }
+.os-side-panel-right { width: var(--os-w-fiche, 300px); overflow-y: auto; border-right: none; border-left: 1px solid var(--ui-border); }
 
 .os-table-main { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
 
@@ -50,7 +51,7 @@
 .os-hint-dot { width: 7px; height: 7px; transform: rotate(45deg); background: currentColor; }
 
 /* ── Outil à gauche, contenu à droite (Nettoyer) ──────────────────── */
-.os-split { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; }
+.os-split { display: grid; grid-template-columns: var(--os-w-onglets, 260px) minmax(0, 1fr); gap: 32px; align-items: start; }
 .os-split-nav { position: sticky; top: 0; display: flex; flex-direction: column; gap: 4px; }
 
 .os-split-nav-item {
@@ -124,3 +125,47 @@
 .os-auto-more[open] > summary::before { content: '▾'; }
 .os-auto-more > summary > span { margin-left: auto; font-size: var(--ui-fs-sm); font-weight: 400; color: var(--ui-text-muted); }
 .os-auto-more > .os-auto-section { padding: 0 16px 16px; }
+
+/* ── Poignée de largeur des panneaux ─────────────────────────────── */
+.os-poignee { position: absolute; top: 0; bottom: 0; width: 8px; z-index: 20; cursor: col-resize; touch-action: none; }
+.os-poignee::after { content: ''; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; border-radius: 1px; background: transparent; transition: background 120ms; }
+.os-poignee:hover::after, .os-poignee:focus-visible::after { background: var(--ui-accent); }
+body.os-redim-en-cours { cursor: col-resize; user-select: none; }
+body.os-redim-en-cours .os-poignee::after { background: var(--ui-accent); }
+@media (max-width: 900px) { .os-poignee { display: none; } }
+
+/* ── Données › Nettoyer › Transformer ────────────────────────────── */
+.os-tf { display: flex; flex-direction: column; gap: 18px; padding-bottom: 64px; }
+.os-tf-intro { margin: 0; font-size: 13px; color: var(--ui-text-secondary); max-width: 640px; line-height: 1.5; }
+.os-tf-vide { display: flex; align-items: center; gap: 8px; padding: 16px; border: 1px solid var(--ui-border); border-radius: 6px; font-size: 13px; }
+.os-tf-vide svg { width: 18px; height: 18px; color: var(--ui-success); }
+.os-tf-vide p { margin: 0; }
+.os-tf-groupe { display: flex; flex-direction: column; gap: 8px; }
+.os-tf-titre { margin: 0; font-size: 13px; font-weight: 600; color: var(--ui-text); display: flex; gap: 6px; align-items: baseline; }
+.os-tf-titre .ui-num { font-weight: 400; color: var(--ui-text-faint); }
+.os-tf-liste { list-style: none; margin: 0; padding: 0; border: 1px solid var(--ui-border); border-radius: 6px; background: var(--ui-bg-panel); }
+.os-tf-ligne + .os-tf-ligne { border-top: 1px solid var(--ui-border); }
+.os-tf-ligne.is-coche { background: var(--ui-accent-soft); }
+.os-tf-rangee { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(220px, 320px) auto; align-items: center; gap: 12px; padding: 10px 12px; }
+.os-tf-case { width: 16px; height: 16px; accent-color: var(--ui-accent); cursor: pointer; }
+.os-tf-quoi { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.os-tf-col { font-size: 13px; font-weight: 600; color: var(--ui-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.os-tf-pb { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ui-text-secondary); }
+.os-tf-point { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.os-tf-detail { font-size: 11.5px; color: var(--ui-text-faint); }
+.os-tf-choix { width: 100%; }
+.os-tf-rangee .ui-btn svg, .os-tf-libre .ui-btn svg, .os-tf-barre .ui-btn svg { width: 14px; height: 14px; }
+.os-tf-apercu { padding: 0 12px 12px 40px; }
+.os-tf-lien { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ui-accent-text); }
+.os-tf-lien svg { width: 14px; height: 14px; }
+.os-tf-lien:hover { text-decoration: underline; }
+.os-tf-libre { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(160px, 1fr) auto auto; gap: 8px; align-items: center; }
+.os-tf-barre { position: sticky; bottom: 12px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--ui-accent); border-radius: 8px; background: var(--ui-bg-panel); box-shadow: 0 6px 20px rgb(0 0 0 / 0.12); font-size: 13px; }
+.os-tf-barre > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 900px) { .os-tf-rangee { grid-template-columns: auto minmax(0, 1fr); } .os-tf-libre { grid-template-columns: 1fr; } }
+
+/* ── Guide ────────────────────────────────────────────────────────── */
+.os-guide-groupe { padding: 10px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ui-text-faint); }
+.os-doc-formule { border: 1px solid var(--ui-border); border-radius: var(--ui-radius-sm); padding: 10px 14px; }
+.os-doc-formule > summary { cursor: pointer; }
+.os-doc-formule[open] > summary { margin-bottom: 10px; }

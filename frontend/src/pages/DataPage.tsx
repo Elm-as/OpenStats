@@ -31,7 +31,7 @@ const TABS: readonly ModuleTab[] = [
 export default function DataPage() {
   const { tab: rawTab } = useParams<{ tab?: string }>();
   const navigate = useNavigate();
-  const { datasets, active, isLoading, selectDataset } = useWorkspace();
+  const { active, isLoading } = useWorkspace();
   const [computeOpen, setComputeOpen] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const justImported = searchParams.get('nouveau') === '1';
@@ -73,7 +73,7 @@ export default function DataPage() {
       ) : (
         <>
           {tab === 'tableur' && (
-            <DataTableView datasets={datasets} active={active} isLoading={isLoading} onSelectDataset={selectDataset} />
+            <DataTableView active={active} />
           )}
           {justImported && tab !== 'tableur' && <NextSteps datasetId={active.id} onClose={closeNextSteps} />}
           {tab === 'dictionnaire' && <DictionaryTab datasetId={active.id} />}

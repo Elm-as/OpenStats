@@ -8,6 +8,7 @@ import {
   useRemoveReportFigureMutation,
   type ReportFormat,
 } from '../../store/endpoints/reportEndpoints';
+import { PoigneeLargeur } from '../ui/PoigneeLargeur';
 
 interface Props {
   datasetId: string;
@@ -130,6 +131,7 @@ export default function ReportWorkbench({ datasetId, datasetName }: Props) {
             );
           })}
         </div>
+        <PoigneeLargeur variable="--os-w-rapport" defaut={300} max={520} decalage={10} label="Régler la largeur des réglages du rapport" />
       </aside>
 
       <section className="os-ws-result os-report-preview" aria-label="Aperçu du rapport" aria-busy={preview.isFetching}>
