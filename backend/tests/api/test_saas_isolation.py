@@ -109,3 +109,24 @@ def test_a_ne_voit_pas_l_espace_de_b(c, deux_comptes):
     id_espace_b = liste[0]["id"]
     assert c.get(f"/api/v1/workspaces/{id_espace_b}", headers=a).status_code == 404
     assert c.delete(f"/api/v1/workspaces/{id_espace_b}", headers=a).status_code == 404
+
+
+def _flux(c, entetes, dataset_id, route):
+    noeuds = [
+        {"id": "n1", "type": "dataset", "data": {"file": dataset_id}},
+        {"id": "n2", "type": "descriptiveNumeric", "data": {}},
+    ]
+    aretes = [{"id": "e", "source": "n1", "target": "n2"}]
+    rep = c.post(f"/api/v1/canvas/{route}", json={"nodes": noeuds, "edges": aretes}, headers=entetes)
+    return rep.get_data(as_text=True)
+
+
+@pytest.mark.parametrize("route", ["run_pipeline", "stream_pipeline"])
+def test_le_flux_de_b_lit_bien_son_propre_jeu(c, deux_comptes, route):
+    """Les blocs tournent dans d'autres fils : ils doivent garder l'utilisateur."""
+    a, b, id_b = deux_comptes
+    texte_b = _flux(c, b, id_b, route)
+    assert "Aucun dataset disponible" not in texte_b
+    # A, lui, ne peut toujours pas viser le jeu de B.
+    texte_a = _flux(c, a, id_b, route)
+    assert "secret_b" not in texte_a
