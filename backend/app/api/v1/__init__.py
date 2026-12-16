@@ -16,3 +16,8 @@ from app.core.calcul import apres_calcul, avant_calcul, fin_de_requete  # noqa: 
 api_v1_bp.before_request(avant_calcul)
 api_v1_bp.after_request(apres_calcul)
 api_v1_bp.teardown_request(fin_de_requete)
+
+from app.tasks.differe import differer  # noqa: E402
+
+# Mode SaaS avec Celery : les calculs lourds partent dans un worker.
+api_v1_bp.before_request(differer)

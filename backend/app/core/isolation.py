@@ -130,8 +130,12 @@ def controler_acces():
         from app.models.job import Job
 
         job = db.session.get(Job, vues["job_id"])
-        if job is not None and not peut_voir_dataset(job.dataset_id):
-            return _introuvable()
+        if job is not None:
+            if job.user_id:
+                if job.user_id != user.id:
+                    return _introuvable()
+            elif not job.dataset_id or not peut_voir_dataset(job.dataset_id):
+                return _introuvable()
 
     if vues.get("script_id"):
         from app.models.extension import UserScript

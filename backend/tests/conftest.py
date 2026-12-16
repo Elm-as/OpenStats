@@ -7,6 +7,10 @@ _TEST_DB = os.environ.get("TEST_DATABASE_URL", "sqlite:///:memory:?cache=shared"
 if _TEST_DB.startswith("postgresql://"):
     _TEST_DB = _TEST_DB.replace("postgresql://", "postgresql+psycopg2://", 1)
 os.environ["DATABASE_URL"] = _TEST_DB
+# Les tests ne parlent jamais à un Redis local : Celery reste en mode synchrone,
+# les tests de requêtes différées simulent le worker.
+os.environ["REDIS_URL"] = "redis://127.0.0.1:1/0"
+os.environ["CELERY_BROKER_URL"] = "redis://127.0.0.1:1/0"
 os.environ["LOCAL_DEV_MODE"] = "false"
 os.environ["FLASK_ENV"] = "testing"
 os.environ["SECRET_KEY"] = "test-secret-key"

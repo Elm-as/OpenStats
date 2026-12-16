@@ -92,7 +92,7 @@ def login_required(f):
         if current_app.config.get("SAAS_MODE", False):
             # En ligne, X-Client-Id permettrait de se faire passer pour un autre :
             # seul un jeton JWT valide identifie l'utilisateur.
-            user = _get_jwt_user()
+            user = getattr(g, "current_user", None) or _get_jwt_user()
             if user is None:
                 return jsonify({"error": "Authentification requise", "code": "auth_required"}), 401
             g.current_user = user

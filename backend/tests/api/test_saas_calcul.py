@@ -106,4 +106,5 @@ def test_bureau_ne_compte_rien():
         from app.models.calcul import Calcul
         c.post("/api/v1/datasets/inconnu/analysis", json={"type": "descriptive"}).close()
         assert Calcul.query.count() == 0
+        db.session.remove()  # sinon PostgreSQL attend la fin de la lecture pour supprimer les tables
         db.drop_all()

@@ -71,6 +71,11 @@ function handleSseEvent(ctx: SseDispatchContext) {
     patchNodeData(setNodes, data.node_id, () => ({ runStatus: 'error', runError: data.error }));
     return;
   }
+  if (data.type === 'error') {
+    // Le calcul a échoué côté serveur (mode en ligne, worker).
+    addLog(`Erreur : ${data.error ?? 'le calcul a échoué'}`, 'error');
+    return;
+  }
   if (data.type === 'pipeline_complete') {
     addLog('Pipeline exécuté avec succès', 'success');
     setShowResults(true);
