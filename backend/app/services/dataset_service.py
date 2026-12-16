@@ -318,6 +318,8 @@ class DatasetManager(
             profile=source.profile,
             excluded_columns=source.excluded_columns,
             type_overrides=source.type_overrides,
+            information_contract=source.information_contract,
+            flux=source.flux,
         )
         db.session.add(new_ds)
         db.session.flush()

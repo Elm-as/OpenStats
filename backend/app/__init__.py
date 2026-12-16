@@ -47,6 +47,8 @@ def _ensure_legacy_schema_compatibility(app: Flask):
             statements.append("ALTER TABLE datasets ADD COLUMN uploaded_by VARCHAR(8)")
         if "information_contract" not in dataset_columns:
             statements.append("ALTER TABLE datasets ADD COLUMN information_contract JSON")
+        if "flux" not in dataset_columns:
+            statements.append("ALTER TABLE datasets ADD COLUMN flux JSON")
 
     if "jobs" in existing_tables:
         job_columns = {col["name"] for col in inspector.get_columns("jobs")}

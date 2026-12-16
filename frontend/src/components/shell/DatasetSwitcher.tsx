@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ChevronDown, Database, RefreshCw, Search, Upload } from 'lucide-react';
+import { Check, ChevronDown, Database, FolderOpen, RefreshCw, Search, Upload } from 'lucide-react';
 import type { DatasetSummary } from '../../types';
 import { Popover } from '../ui';
 
@@ -93,10 +93,16 @@ export default function DatasetSwitcher({ datasets, active, isFetching, onSelect
             );
           })}
         </ul>
-        <Link to="/import" onClick={close} className="ui-btn ui-btn-primary os-dataset-import ui-focusable">
-          <Upload className="w-3.5 h-3.5" aria-hidden="true" />
-          Importer un jeu de données
-        </Link>
+        <div className="os-dataset-foot">
+          <Link to="/projets" onClick={close} className="ui-btn ui-focusable">
+            <FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />
+            Tous mes projets
+          </Link>
+          <Link to="/import" onClick={close} className="ui-btn ui-btn-primary ui-focusable">
+            <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+            Importer
+          </Link>
+        </div>
       </Popover>
     </div>
   );

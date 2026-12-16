@@ -13,6 +13,7 @@ const FlowPage = lazy(() => import('./pages/FlowPage'));
 const ReportPage = lazy(() => import('./pages/ReportPage'));
 const GuidePage = lazy(() => import('./pages/GuidePage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const ProjetsPage = lazy(() => import('./pages/ProjetsPage'));
 const SharedCanvasPage = lazy(() => import('./pages/SharedCanvasPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const ConnexionPage = lazy(() => import('./pages/ConnexionPage'));
@@ -77,6 +78,7 @@ export default function App() {
           <Route index element={<DataPage />} />
           <Route path="data/:tab" element={<DataPage />} />
           <Route path="import" element={<ImportPage />} />
+          <Route path="projets" element={<ProjetsPage />} />
           <Route path="analyze" element={<AnalyzePage />} />
           <Route path="auto" element={<AutoPage />} />
           <Route path="auto/results" element={<AutoResultsPage />} />

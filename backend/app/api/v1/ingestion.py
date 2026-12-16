@@ -46,6 +46,10 @@ def upload_dataset():
                     "code": "quota_stockage",
                 }), 403
 
+        refus = _refus_quota_projets()
+        if refus:
+            return refus
+
         file = request.files["file"]
         if file.filename == "" or not _allowed_file(file.filename):
             return jsonify({"error": "Fichier invalide ou format non supporté"}), 400
@@ -134,12 +138,71 @@ def get_dataset(dataset_id):
     return jsonify(result)
 
 
+def _refus_quota_projets():
+    """En ligne : refuse un nouveau projet quand le compte a atteint sa limite."""
+    limite = int(current_app.config.get("PROJETS_MAX_PAR_COMPTE", 0) or 0)
+    if not current_app.config.get("SAAS_MODE", False) or not limite:
+        return None
+    if Dataset.query.filter_by(uploaded_by=g.current_user.id).count() >= limite:
+        return jsonify({
+            "error": f"Votre formule permet {limite} projets. Supprimez-en un pour en créer un autre.",
+            "code": "quota_projets",
+        }), 403
+    return None
+
+
+@api_v1_bp.route("/datasets/<dataset_id>", methods=["PATCH"])
+@login_required
+def rename_dataset(dataset_id):
+    """Renomme un projet (jeu de données)."""
+    nom = ((request.get_json(silent=True) or {}).get("name") or "").strip()
+    if not nom or len(nom) > 255:
+        return jsonify({"error": "Donnez un nom de 1 à 255 caractères."}), 400
+    ds = db.session.get(Dataset, dataset_id)
+    if ds is None:
+        return jsonify({"error": "Projet introuvable"}), 404
+    ds.name = nom
+    db.session.commit()
+    return jsonify({"dataset": ds.to_dict()})
+
+
+@api_v1_bp.route("/datasets/<dataset_id>/flux", methods=["GET"])
+@login_required
+def get_flux(dataset_id):
+    """Flux sauvegardé du projet (vide s'il n'y en a pas)."""
+    ds = db.session.get(Dataset, dataset_id)
+    if ds is None:
+        return jsonify({"error": "Projet introuvable"}), 404
+    return jsonify({"flux": ds.flux or None})
+
+
+@api_v1_bp.route("/datasets/<dataset_id>/flux", methods=["PUT"])
+@login_required
+def save_flux(dataset_id):
+    """Sauvegarde le graphe du Flux (blocs et liens, sans les résultats)."""
+    corps = request.get_json(silent=True) or {}
+    noeuds, liens = corps.get("nodes"), corps.get("edges")
+    if not isinstance(noeuds, list) or not isinstance(liens, list):
+        return jsonify({"error": "nodes et edges attendus"}), 400
+    if len(request.get_data()) > 2 * 1024 * 1024:
+        return jsonify({"error": "Flux trop volumineux"}), 413
+    ds = db.session.get(Dataset, dataset_id)
+    if ds is None:
+        return jsonify({"error": "Projet introuvable"}), 404
+    ds.flux = {"nodes": noeuds, "edges": liens}
+    db.session.commit()
+    return jsonify({"ok": True})
+
+
 @api_v1_bp.route("/datasets/<dataset_id>/copy", methods=["POST"])
 @login_required
 def copy_dataset(dataset_id):
     """Crée une copie du dataset."""
     data = request.get_json() or {}
     new_name = data.get("new_name")
+    refus = _refus_quota_projets()
+    if refus:
+        return refus
     
     try:
         new_id = dataset_manager.copy_dataset(dataset_id, new_name, user_id=g.current_user.id)
