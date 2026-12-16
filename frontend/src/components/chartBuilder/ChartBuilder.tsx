@@ -8,6 +8,7 @@ import { StatGlyph } from '../viz/StatGlyph';
 import { ChartRenderer } from './ChartRenderers';
 import { ChartSettings, type ChartOptions } from './ChartSettings';
 import { CHART_LOOK, UNIVARIATE, defaultTitle, missingRole, type ChartState } from './chartRoles';
+import { PoigneeLargeur } from '../ui/PoigneeLargeur';
 
 interface Props {
   datasetId: string;
@@ -102,6 +103,7 @@ export default function ChartBuilder({ datasetId, capabilities }: Props) {
             onOptions={patch => setOptions(prev => ({ ...prev, ...patch }))}
           />
         </div>
+        <PoigneeLargeur variable="--os-w-reglages" defaut={340} max={560} decalage={10} label="Régler la largeur des réglages" />
       </aside>
 
       <section className="os-ws-result os-chart-preview">

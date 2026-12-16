@@ -164,7 +164,7 @@ export function ComputeVariableNode({ id, data }: NodeProps<Node<CanvasNodeData>
       data={data}
       color="#a855f7"
       icon={Code2}
-      title="Variable calculee"
+      title="Variable calculée"
       hasInput
     >
       <div>

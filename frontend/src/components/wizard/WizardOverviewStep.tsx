@@ -4,6 +4,8 @@ import type { AnalysisCapability } from '../../types';
 import { FAMILY_META } from './WizardTypes';
 import { FamilyList } from './FamilyList';
 import { MethodCards, type CatalogFamily, type CatalogMethod } from './MethodCards';
+import { PoigneeLargeur } from '../ui/PoigneeLargeur';
+import { rangMethode } from './methodPresentation';
 
 interface CapabilitySummary {
   numeric_count: number;
@@ -53,7 +55,11 @@ export function WizardOverviewStep(props: WizardOverviewStepProps) {
         .filter(a => normalize(`${a.label} ${a.description}`).includes(needle))
         .map(analysis => ({ analysis, meta: family.meta })));
     }
-    return activeFamily ? activeFamily.analyses.map(analysis => ({ analysis, meta: activeFamily.meta })) : [];
+    return activeFamily
+      ? [...activeFamily.analyses]
+          .sort((a, b) => rangMethode(a.key) - rangMethode(b.key))
+          .map(analysis => ({ analysis, meta: activeFamily.meta }))
+      : [];
   }, [families, activeFamily, needle]);
 
   const selectFamily = (key: string) => {
@@ -81,6 +87,7 @@ export function WizardOverviewStep(props: WizardOverviewStepProps) {
             {props.showColumnFilter ? 'Masquer la liste' : 'Choisir les colonnes'}
           </button>
         </div>
+        <PoigneeLargeur variable="--os-w-familles" defaut={230} max={420} decalage={16} label="Régler la largeur des familles" />
       </aside>
 
       <div className="os-catalog">

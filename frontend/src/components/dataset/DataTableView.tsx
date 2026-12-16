@@ -1,21 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Trash2 } from 'lucide-react';
 import { useDeleteDatasetMutation, useGetDatasetQuery, usePreviewDatasetQuery } from '../../store/api';
 import type { DatasetSummary } from '../../types';
 import { useStatus } from '../shell/StatusBar';
 import { useToast } from '../ui/Toast';
 import { extractErrorMessage } from '../ui/errorMessage';
-import DatasetSessionList from './DatasetSessionList';
 import VariableDockList from './VariableDockList';
 import ColumnQuickSummary from './ColumnQuickSummary';
 import SpreadsheetWorkbench from './SpreadsheetWorkbench';
+import { PoigneeLargeur } from '../ui/PoigneeLargeur';
 
 interface Props {
-  datasets: DatasetSummary[];
   active: DatasetSummary;
-  isLoading: boolean;
-  onSelectDataset: (id: string) => void;
 }
 
 /**
@@ -23,7 +20,7 @@ interface Props {
  * observations au centre, la fiche de la variable choisie à droite.
  * La fiche n'apparaît que sur demande, pour laisser la place au tableur.
  */
-export default function DataTableView({ datasets, active, isLoading, onSelectDataset }: Props) {
+export default function DataTableView({ active }: Props) {
   const [deleteDataset, { isLoading: isDeleting }] = useDeleteDatasetMutation();
   const [selectedColumn, setSelectedColumn] = useState<string | null>(null);
   const { setStatus } = useStatus();
@@ -74,21 +71,15 @@ export default function DataTableView({ datasets, active, isLoading, onSelectDat
 
   return (
     <div className="os-table-view">
-      <aside className="os-side-panel" aria-label="Jeux de la session et variables">
-        <DatasetSessionList
-          datasets={datasets}
-          activeId={active.id}
-          isLoading={isLoading}
-          isDeleting={isDeleting}
-          onSelect={onSelectDataset}
-          onDelete={handleDelete}
-        />
-        <div className="flex-1 min-h-0 flex flex-col" style={{ borderTop: '1px solid var(--ui-border)' }}>
+      {/* Le choix du jeu se fait dans la barre du haut : ici, seulement ses variables. */}
+      <aside className="os-side-panel" aria-label="Variables">
+        <div className="flex-1 min-h-0 flex flex-col">
           <VariableDockList
             columns={dictionary}
             selectedColumn={selectedColumn}
             onSelectColumn={col => setSelectedColumn(col || null)}
           />
+          <PoigneeLargeur variable="--os-w-variables" defaut={260} label="Régler la largeur de la liste des variables" />
         </div>
       </aside>
 
@@ -96,6 +87,16 @@ export default function DataTableView({ datasets, active, isLoading, onSelectDat
         <div className="os-table-bar">
           <div className="flex items-baseline gap-3 min-w-0">
             <h2 className="os-table-name" title={active.name}>{active.name}</h2>
+            <button
+              type="button"
+              className="os-table-delete ui-focusable"
+              onClick={() => handleDelete(active.id, active.name)}
+              disabled={isDeleting}
+              title="Supprimer ce jeu de données"
+              aria-label="Supprimer ce jeu de données"
+            >
+              <Trash2 aria-hidden="true" />
+            </button>
             <span className="ui-num ui-t-muted shrink-0">
               {active.shape.rows.toLocaleString('fr-FR')} lignes · {active.shape.columns} variables
               {memoryMb != null ? ` · ${memoryMb.toFixed(1).replace('.', ',')} Mo` : ''}
@@ -125,6 +126,7 @@ export default function DataTableView({ datasets, active, isLoading, onSelectDat
             sampleValues={sampleValues}
             onClose={() => setSelectedColumn(null)}
           />
+          <PoigneeLargeur variable="--os-w-fiche" defaut={300} cote="gauche" label="Régler la largeur de la fiche" />
         </aside>
       )}
     </div>

@@ -3,12 +3,13 @@ import { Eraser, Layers, Wand2, Info } from 'lucide-react';
 import CleaningPanel from './CleaningPanel';
 import DataPrepPanel from './DataPrepPanel';
 import TransformPanel from './TransformPanel';
+import { PoigneeLargeur } from '../ui/PoigneeLargeur';
 
 type Tool = 'quick' | 'transform' | 'prep';
 
 const TOOLS: { key: Tool; label: string; hint: string; icon: typeof Eraser }[] = [
   { key: 'quick', label: 'Nettoyage rapide', hint: 'Manquants et valeurs extrêmes', icon: Eraser },
-  { key: 'transform', label: 'Transformer une variable', hint: 'Log, Box-Cox, standardisation, variable calculée', icon: Wand2 },
+  { key: 'transform', label: 'Transformer une variable', hint: 'Rééquilibrer ou mettre à l’échelle', icon: Wand2 },
   { key: 'prep', label: 'Préparation complète', hint: 'Doublons, normalisation, encodage, sur une copie', icon: Layers },
 ];
 
@@ -47,6 +48,7 @@ export default function CleanTools({ datasetId, onDone }: Props) {
           <Info aria-hidden="true" />
           Chaque traitement crée une nouvelle version du jeu. La version d’origine reste intacte.
         </p>
+        <PoigneeLargeur variable="--os-w-onglets" defaut={260} max={440} decalage={16} label="Régler la largeur du menu" />
       </nav>
 
       <div className="os-split-body">

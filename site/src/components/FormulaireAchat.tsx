@@ -7,7 +7,7 @@ import type { Offre } from '@/lib/tarifs';
  * Collecte le strict nécessaire, puis redirige vers la page de paiement SasPay.
  *
  * On ne demande que le nom et l'adresse : l'adresse sert à livrer la clé de
- * licence et figure dans la clé elle-même, ce qui dissuade le partage — la
+ * licence et figure dans la clé elle-même, ce qui dissuade le partage : la
  * personne qui diffuse sa clé diffuse aussi son adresse.
  */
 export default function FormulaireAchat({ offre }: { offre: Offre }) {

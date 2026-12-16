@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Eraser, History, ListTree, Sigma, Table2, Upload } from 'lucide-react';
 import { useGetDatasetQuery } from '../store/api';
 import { useWorkspace } from '../components/shell/useWorkspace';
@@ -12,6 +12,7 @@ import CleanTools from '../components/transform/CleanTools';
 import ComputedVariableDialog from '../components/transform/ComputedVariableDialog';
 import { ErrorState, SkeletonTable } from '../components/ui';
 import ImportPage from './ImportPage';
+import NextSteps from '../components/dataset/NextSteps';
 
 const TAB_KEYS = ['tableur', 'dictionnaire', 'nettoyer', 'historique'] as const;
 type DataTab = (typeof TAB_KEYS)[number];
@@ -30,8 +31,15 @@ const TABS: readonly ModuleTab[] = [
 export default function DataPage() {
   const { tab: rawTab } = useParams<{ tab?: string }>();
   const navigate = useNavigate();
-  const { datasets, active, isLoading, selectDataset } = useWorkspace();
+  const { active, isLoading } = useWorkspace();
   const [computeOpen, setComputeOpen] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const justImported = searchParams.get('nouveau') === '1';
+  const closeNextSteps = () => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('nouveau');
+    setSearchParams(next, { replace: true });
+  };
 
   const tab: DataTab | null = rawTab === undefined ? 'tableur'
     : (TAB_KEYS as readonly string[]).includes(rawTab) ? rawTab as DataTab : null;
@@ -65,8 +73,9 @@ export default function DataPage() {
       ) : (
         <>
           {tab === 'tableur' && (
-            <DataTableView datasets={datasets} active={active} isLoading={isLoading} onSelectDataset={selectDataset} />
+            <DataTableView active={active} />
           )}
+          {justImported && tab !== 'tableur' && <NextSteps datasetId={active.id} onClose={closeNextSteps} />}
           {tab === 'dictionnaire' && <DictionaryTab datasetId={active.id} />}
           {tab === 'nettoyer' && <CleanTools datasetId={active.id} onDone={() => navigate('/data/dictionnaire')} />}
           {tab === 'historique' && <HistoryPanel datasetId={active.id} />}

@@ -109,14 +109,6 @@ export default function FileUpload({ onUploaded }: Props) {
 
   return (
     <div className="space-y-5 animate-fade-in max-w-3xl mx-auto py-2">
-      <div className="space-y-1">
-        <h2 className="font-semibold ui-t" style={{ fontSize: 'var(--ui-fs-lg)' }}>
-          Ouvrir un jeu de données
-        </h2>
-        <p style={{ fontSize: 'var(--ui-fs-sm)', color: 'var(--ui-text-muted)' }}>
-          Traitement 100 % local avec détection automatique de l’encodage, des délimiteurs et des échelles statistiques.
-        </p>
-      </div>
 
       <div
         {...getRootProps()}

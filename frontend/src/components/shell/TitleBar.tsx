@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import logoOpenStats from '../../assets/logo/openstats-64.png';
 import { Bookmark, Moon, Rows3, Rows4, Search, Sun } from 'lucide-react';
 import type { DatasetSummary } from '../../types';
 import DesktopMenuBar from './DesktopMenuBar';
@@ -39,15 +40,11 @@ export default function TitleBar(props: Props) {
     <header className={`os-titlebar${isDesktop ? ' is-desktop' : ''}`}>
       <div className="os-titlebar-start">
         <Link to="/" className="os-brand ui-focusable" title="OpenStats">
-          <span className="os-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-              <path d="M4.5 16.5c3.4 0 4.1-9 7.5-9s4.1 6.75 7.5 6.75" />
-              <circle cx="19.5" cy="14.25" r="2" fill="var(--ui-accent)" stroke="none" />
-            </svg>
-          </span>
+          <img className="os-brand-mark" src={logoOpenStats} alt="" aria-hidden="true" width={24} height={24} draggable={false} />
           <span className="os-brand-name">OpenStats</span>
         </Link>
-        <DesktopMenuBar isDesktop={isDesktop} onAction={props.onMenuAction} />
+        {/* Dans le navigateur, la barre de gauche et Ctrl+K suffisent : pas de menus en double. */}
+        {isDesktop && <DesktopMenuBar isDesktop={isDesktop} onAction={props.onMenuAction} />}
       </div>
 
       <div className="os-titlebar-center">

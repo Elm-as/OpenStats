@@ -33,7 +33,7 @@ export const CANVAS_CATEGORIES: Record<CanvasCategoryKey, CanvasCategoryMeta> = 
   },
   stats: {
     key: 'stats',
-    label: 'Stats',
+    label: 'Décrire',
     color: 'var(--ui-accent)',
     outPortType: 'stats',
     outPortLabel: 'Sortie : table statistique',
@@ -41,7 +41,7 @@ export const CANVAS_CATEGORIES: Record<CanvasCategoryKey, CanvasCategoryMeta> = 
   },
   tests: {
     key: 'tests',
-    label: 'Tests',
+    label: 'Tests statistiques',
     color: 'var(--ui-type-temporal)',
     outPortType: 'report',
     outPortLabel: 'Sortie : résultat de test',
@@ -49,7 +49,7 @@ export const CANVAS_CATEGORIES: Record<CanvasCategoryKey, CanvasCategoryMeta> = 
   },
   ml: {
     key: 'ml',
-    label: 'ML',
+    label: 'Modèles',
     color: 'var(--ui-type-discrete)',
     outPortType: 'model',
     outPortLabel: 'Sortie : modèle & prévisions',

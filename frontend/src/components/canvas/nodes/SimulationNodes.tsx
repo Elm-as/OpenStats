@@ -86,7 +86,7 @@ export function SimulationNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
   const activeCount = featureRanges ? Object.keys(featureRanges).filter(f => !excludedFeatures.has(f)).length : 0;
   
   return (
-    <NodeShell id={id} data={data} color="#f97316" icon={PlayCircle} title="Simulation & Scénarios" hasInput>
+    <NodeShell id={id} data={data} color="#f97316" icon={PlayCircle} title="Scénarios" hasInput>
       <div>
         <NodeLabel>Type</NodeLabel>
         <NodeSelect name="simulationType" value={simType} onChange={handleChange}>

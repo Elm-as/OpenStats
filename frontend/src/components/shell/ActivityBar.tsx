@@ -21,6 +21,7 @@ export default function ActivityBar({ buildHref }: Props) {
         <Link
           to={buildHref(module.path)}
           className="os-activity-item ui-focusable"
+          data-module={module.key}
           aria-current={isActive ? 'page' : undefined}
           aria-label={module.label}
           title={`${module.label} : ${module.hint}${shortcut}`}

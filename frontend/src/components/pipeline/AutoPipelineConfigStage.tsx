@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import { StatGlyph } from '../viz/StatGlyph';
-import { TargetPicker, TypeLegend } from './TargetPicker';
+import { TargetPicker } from './TargetPicker';
 import { ModulePicker, type PipelineModule } from './ModulePicker';
 import { TASK_MODES, type TaskType } from './pipelinePresentation';
 
@@ -42,9 +42,7 @@ export function AutoPipelineConfigStage(props: AutoPipelineConfigStageProps) {
   return (
     <div className="os-auto-config">
       <section className="os-auto-section">
-        <SectionHead index={1} title="Que cherchez-vous à expliquer ?" tooltip={props.smartFeedback ?? undefined}>
-          <TypeLegend />
-        </SectionHead>
+        <SectionHead index={1} title="Que cherchez-vous à expliquer ?" tooltip={props.smartFeedback ?? undefined} />
         <TargetPicker
           profile={props.profile}
           columns={props.allColumns}

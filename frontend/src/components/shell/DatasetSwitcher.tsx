@@ -40,7 +40,7 @@ export default function DatasetSwitcher({ datasets, active, isFetching, onSelect
         title="Changer de jeu de données"
       >
         <Database className="os-dataset-icon" aria-hidden="true" />
-        <span className="os-dataset-name">{active?.name ?? 'Aucun dataset'}</span>
+        <span className="os-dataset-name">{active?.name ?? 'Aucun jeu de données'}</span>
         {active && <span className="os-dataset-shape ui-num">{formatShape(active)}</span>}
         <ChevronDown className="os-dataset-chevron" aria-hidden="true" />
       </button>
@@ -48,8 +48,8 @@ export default function DatasetSwitcher({ datasets, active, isFetching, onSelect
         type="button"
         className="os-titlebar-icon ui-focusable"
         onClick={onRefresh}
-        title="Rafraîchir les datasets"
-        aria-label="Rafraîchir les datasets"
+        title="Actualiser la liste"
+        aria-label="Actualiser la liste"
       >
         <RefreshCw className={isFetching ? 'animate-spin' : undefined} aria-hidden="true" />
       </button>

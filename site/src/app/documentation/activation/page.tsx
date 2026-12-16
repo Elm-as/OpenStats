@@ -13,7 +13,7 @@ export default function Activation() {
       <h2>Activer</h2>
       <ol>
         <li>Lancez OpenStats. L&apos;écran d&apos;activation apparaît tant qu&apos;aucune licence n&apos;est enregistrée.</li>
-        <li>Collez la clé reçue par courriel — elle commence par <code className="rounded bg-surface-800 px-1.5 py-0.5 font-mono text-[12px]">OS3-</code>.</li>
+        <li>Collez la clé reçue par courriel. Elle commence par <code className="rounded bg-surface-800 px-1.5 py-0.5 font-mono text-[12px]">OS3-</code>.</li>
         <li>Validez. L&apos;activation prend quelques secondes et ne se refait pas au démarrage suivant.</li>
       </ol>
 
@@ -47,7 +47,7 @@ export default function Activation() {
       <h2>Pourquoi cette vérification</h2>
       <p>
         Elle permet de vendre une licence perpétuelle à un prix bas plutôt qu&apos;un abonnement.
-        Elle ne transmet que votre clé et une empreinte de votre machine — une valeur calculée
+        Elle ne transmet que votre clé et une empreinte de votre machine, une valeur calculée
         à partir de votre matériel, sans que nous sachions de quel matériel il s&apos;agit.
         Aucune donnée d&apos;analyse ne sort de votre poste.
       </p>

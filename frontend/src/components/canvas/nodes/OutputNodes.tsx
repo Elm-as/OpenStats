@@ -31,7 +31,7 @@ export function ExtensionNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
 
 export function InsightsNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
   return (
-    <NodeShell id={id} data={data} color="#a855f7" icon={Zap} title="Insights narratifs" hasInput>
+    <NodeShell id={id} data={data} color="#a855f7" icon={Zap} title="Constats rédigés" hasInput>
       <div className="text-surface-400 text-[11px] leading-relaxed">
         Transforme les résultats numériques en interprétations actionnables hiérarchisées par sévérité.
       </div>
@@ -42,7 +42,7 @@ export function InsightsNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
 export function OutputNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
   const handleChange = useNodeUpdate(id, data);
   return (
-    <NodeShell id={id} data={data} color="#ef4444" icon={FileOutput} title="Rapport / Export" hasInput hasOutput={false}>
+    <NodeShell id={id} data={data} color="#ef4444" icon={FileOutput} title="Rapport et export" hasInput hasOutput={false}>
       <div>
         <NodeLabel>Format de sortie</NodeLabel>
         <NodeSelect name="format" value={(data.format as string) || 'pdf'} onChange={handleChange}>

@@ -5,6 +5,7 @@ import type { AnalysisCapability } from '../../../types';
 import { StatGlyph } from '../../viz/StatGlyph';
 import { CATEGORY_META } from '../WizardTypes';
 import { presentMethod } from '../methodPresentation';
+import { PoigneeLargeur } from '../../ui/PoigneeLargeur';
 
 interface Props {
   analysis: AnalysisCapability;
@@ -127,6 +128,7 @@ export function AnalysisWorkspace({ analysis, subtitle, onBack, settings, run, h
                   : <><Play className="w-4 h-4" aria-hidden="true" />{run.label}<kbd>Ctrl ↵</kbd></>}
               </button>
             )}
+            <PoigneeLargeur variable="--os-w-reglages" defaut={340} max={560} decalage={10} label="Régler la largeur des réglages" />
           </aside>
         )}
         <section className="os-ws-result" aria-live="polite">{children}</section>
