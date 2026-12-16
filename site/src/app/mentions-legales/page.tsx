@@ -35,11 +35,15 @@ export default function MentionsLegales() {
       </p>
       <p>
         <strong className="text-surface-100">
-          Aucune donnée analysée avec le logiciel ne nous est transmise.
+          Sur votre machine, aucune donnée analysée avec le logiciel ne nous est transmise.
         </strong>{' '}
-        Vos fichiers, vos résultats et vos rapports restent sur votre machine. C&apos;est une
-        propriété de l&apos;architecture : le logiciel n&apos;envoie rien d&apos;autre que la
-        vérification de licence.
+        Vos fichiers, vos résultats et vos rapports restent sur votre ordinateur : le logiciel
+        n&apos;envoie rien d&apos;autre que la vérification de licence.
+      </p>
+      <p>
+        En ligne, vos fichiers sont hébergés par nous pour que les calculs puissent se faire.
+        Ce que nous gardons, où et combien de temps est détaillé dans la{' '}
+        <a href="/confidentialite">politique de confidentialité</a>.
       </p>
       <p>
         Vous pouvez demander la suppression de vos données à tout moment ; elle entraîne la

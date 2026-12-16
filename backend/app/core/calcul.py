@@ -35,7 +35,7 @@ SANS_CALCUL = {
     "api_v1.save_extension", "api_v1.import_marketplace_item", "api_v1.share_canvas",
     "api_v1.export_canvas_code", "api_v1.add_report_figure",
     "api_v1.cancel_job_route", "api_v1.rename_dataset", "api_v1.save_flux",
-    "api_v1.creer_paiement", "api_v1.webhook_saspay",
+    "api_v1.creer_paiement", "api_v1.webhook_saspay", "api_v1.changer_mot_de_passe",
     "api_v1.submit_job_route",  # compté par le worker, au vrai temps de calcul
 }
 

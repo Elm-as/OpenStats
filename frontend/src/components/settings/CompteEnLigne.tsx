@@ -1,8 +1,62 @@
 import { useState } from 'react';
+import { Download } from 'lucide-react';
 import { buildApiHeaders, resolveApiV1Url } from '../../lib/apiBase';
 import { logout } from '../../lib/saas';
 import { useGetEspaceQuery } from '../../store/endpoints/compteEndpoints';
 import { enDuree } from '../compte/CompteurFormule';
+
+/** Adresse du site public (politique de confidentialité). */
+const SITE_URL = (import.meta.env.VITE_SITE_URL ?? '').replace(/\/+$/, '');
+
+function MotDePasse({ aMotDePasse }: { aMotDePasse: boolean }) {
+  const [ouvert, setOuvert] = useState(false);
+  const [actuel, setActuel] = useState('');
+  const [nouveau, setNouveau] = useState('');
+  const [message, setMessage] = useState<{ ok: boolean; texte: string } | null>(null);
+
+  const envoyer = async () => {
+    const rep = await fetch(resolveApiV1Url('/auth/me/mot-de-passe'), {
+      method: 'PUT',
+      headers: buildApiHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ actuel, nouveau }),
+    }).catch(() => null);
+    if (rep?.ok) {
+      setMessage({ ok: true, texte: 'Mot de passe enregistré.' });
+      setActuel(''); setNouveau(''); setOuvert(false);
+      return;
+    }
+    const erreur = rep ? (await rep.json().catch(() => null))?.error : null;
+    setMessage({ ok: false, texte: erreur ?? 'Le changement a échoué. Réessayez.' });
+  };
+
+  if (!ouvert) {
+    return (
+      <div className="flex items-center gap-3">
+        <button type="button" className="ui-btn ui-btn-ghost ui-focusable" onClick={() => { setOuvert(true); setMessage(null); }}>
+          {aMotDePasse ? 'Changer de mot de passe' : 'Créer un mot de passe'}
+        </button>
+        {message && <span style={{ fontSize: 'var(--ui-fs-sm)', color: message.ok ? 'var(--ui-success)' : 'var(--ui-danger)' }}>{message.texte}</span>}
+      </div>
+    );
+  }
+  return (
+    <form className="flex flex-wrap items-end gap-2" onSubmit={e => { e.preventDefault(); envoyer(); }}>
+      {aMotDePasse && (
+        <label className="space-y-1">
+          <span className="ui-label block">Mot de passe actuel</span>
+          <input className="ui-input" type="password" autoComplete="current-password" value={actuel} onChange={e => setActuel(e.target.value)} />
+        </label>
+      )}
+      <label className="space-y-1">
+        <span className="ui-label block">Nouveau (8 caractères au moins)</span>
+        <input className="ui-input" type="password" autoComplete="new-password" value={nouveau} onChange={e => setNouveau(e.target.value)} />
+      </label>
+      <button type="submit" className="ui-btn ui-btn-primary ui-focusable" disabled={nouveau.length < 8}>Enregistrer</button>
+      <button type="button" className="ui-btn ui-focusable" onClick={() => setOuvert(false)}>Annuler</button>
+      {message && !message.ok && <p role="alert" className="w-full" style={{ color: 'var(--ui-danger)', fontSize: 'var(--ui-fs-sm)' }}>{message.texte}</p>}
+    </form>
+  );
+}
 
 function Jauge({ label, valeur, part }: { label: string; valeur: string; part: number }) {
   const p = Math.min(100, Math.max(0, part * 100));
@@ -38,6 +92,24 @@ export function CompteEnLigne() {
   const [saisie, setSaisie] = useState('');
   const [erreur, setErreur] = useState<string | null>(null);
   const [envoi, setEnvoi] = useState(false);
+  const [exportEnCours, setExportEnCours] = useState(false);
+  const [erreurExport, setErreurExport] = useState<string | null>(null);
+
+  const telecharger = async () => {
+    setExportEnCours(true);
+    setErreurExport(null);
+    const rep = await fetch(resolveApiV1Url('/auth/me/export'), { headers: buildApiHeaders() }).catch(() => null);
+    setExportEnCours(false);
+    if (!rep?.ok) {
+      setErreurExport('L’export a échoué. Réessayez dans quelques minutes.');
+      return;
+    }
+    const lien = document.createElement('a');
+    lien.href = URL.createObjectURL(await rep.blob());
+    lien.download = `openstats-export-${new Date().toISOString().slice(0, 10)}.zip`;
+    lien.click();
+    URL.revokeObjectURL(lien.href);
+  };
 
   const supprimer = async () => {
     setEnvoi(true);
@@ -102,6 +174,21 @@ export function CompteEnLigne() {
           </p>
         </div>
       )}
+
+      <MotDePasse aMotDePasse={avecMotDePasse} />
+
+      <div className="flex flex-wrap items-center gap-2 pt-1" style={{ borderTop: '1px solid var(--ui-border)', paddingTop: 12 }}>
+        <button type="button" className="ui-btn ui-focusable" onClick={telecharger} disabled={exportEnCours}>
+          <Download className="w-3.5 h-3.5" aria-hidden="true" />
+          {exportEnCours ? 'Préparation de l’archive…' : 'Télécharger toutes mes données'}
+        </button>
+        {SITE_URL && (
+          <a className="ui-btn ui-btn-ghost ui-focusable" href={`${SITE_URL}/confidentialite`} target="_blank" rel="noreferrer">
+            Politique de confidentialité
+          </a>
+        )}
+      </div>
+      {erreurExport && <p role="alert" style={{ color: 'var(--ui-danger)', fontSize: 'var(--ui-fs-sm)' }}>{erreurExport}</p>}
 
       {!ouvert ? (
         <button

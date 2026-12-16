@@ -121,3 +121,94 @@ export function offreParType(type: string): Offre | undefined {
 export function formaterXOF(montant: number): string {
   return `${montant.toLocaleString('fr-FR')} FCFA`;
 }
+
+/* ── En ligne : abonnements prépayés ───────────────────────────────
+ *
+ * Les mêmes montants sont dans l'application (backend/app/core/formules.py,
+ * PASSES et FORMULES) : c'est elle qui encaisse. Toute modification se fait
+ * aux deux endroits.
+ *
+ * Règle 3 : **le prix par mois baisse quand la durée s'allonge.** Sinon, le
+ * client paierait moins cher en enchaînant des passes courts.
+ */
+
+export interface PassEnLigne {
+  mois: number;
+  prixXOF: number;
+}
+
+export interface FormuleEnLigne {
+  cle: 'decouverte' | 'etudiant' | 'pro';
+  nom: string;
+  pourQui: string;
+  inclus: string[];
+  /** Vide pour la formule gratuite. */
+  passes: PassEnLigne[];
+  miseEnAvant?: boolean;
+}
+
+export const FORMULES_EN_LIGNE: FormuleEnLigne[] = [
+  {
+    cle: 'decouverte',
+    nom: 'Découverte',
+    pourQui: 'Pour essayer, et pour les petits devoirs.',
+    inclus: [
+      '2 projets',
+      'Fichiers jusqu’à 5 Mo',
+      '30 minutes de calcul par mois',
+      'Analyse automatique en Express',
+      'Rapports avec mention OpenStats',
+    ],
+    passes: [],
+  },
+  {
+    cle: 'etudiant',
+    nom: 'Étudiant',
+    pourQui: 'Licence et Master, le temps du mémoire.',
+    inclus: [
+      '10 projets',
+      'Fichiers jusqu’à 50 Mo',
+      '5 heures de calcul par mois',
+      'Tous les modules, analyse automatique complète',
+      'Exports sans mention',
+    ],
+    passes: [
+      { mois: 1, prixXOF: 2500 },
+      { mois: 3, prixXOF: 6000 },
+      { mois: 6, prixXOF: 10000 },
+    ],
+    miseEnAvant: true,
+  },
+  {
+    cle: 'pro',
+    nom: 'Pro',
+    pourQui: 'Chercheurs, consultants, bureaux d’études.',
+    inclus: [
+      'Projets illimités',
+      'Fichiers jusqu’à 200 Mo',
+      '20 heures de calcul par mois',
+      '2 calculs en même temps',
+      'Support sous 48 h',
+    ],
+    passes: [
+      { mois: 1, prixXOF: 6000 },
+      { mois: 3, prixXOF: 15000 },
+      { mois: 12, prixXOF: 50000 },
+    ],
+  },
+];
+
+export function prixParMois(pass: PassEnLigne): number {
+  return Math.round(pass.prixXOF / pass.mois);
+}
+
+/** Règle 3 : le prix par mois décroît strictement avec la durée. */
+export function passesCoherents(formules: FormuleEnLigne[] = FORMULES_EN_LIGNE): boolean {
+  return formules.every(f =>
+    f.passes.every((p, i) => i === 0 || (p.mois > f.passes[i - 1].mois && p.prixXOF / p.mois < f.passes[i - 1].prixXOF / f.passes[i - 1].mois)),
+  );
+}
+
+export function dureePass(mois: number): string {
+  return mois === 12 ? '1 an' : mois === 1 ? '1 mois' : `${mois} mois`;
+}

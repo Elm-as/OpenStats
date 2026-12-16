@@ -42,10 +42,10 @@ const CAPACITES = [
 
 const GARANTIES = [
   {
-    titre: 'Vos données restent chez vous',
+    titre: 'Vos données restent les vôtres',
     texte:
-      "Le logiciel s'exécute sur votre machine. Aucun jeu de données n'est transmis, " +
-      "à nous ou à qui que ce soit. C'est une propriété de l'architecture, pas une promesse.",
+      "Sur votre machine, aucun jeu de données n'est transmis. En ligne, chaque compte est " +
+      "isolé, et vous pouvez tout télécharger ou tout effacer en un clic.",
   },
   {
     titre: 'Licence perpétuelle',

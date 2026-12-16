@@ -208,6 +208,36 @@ def espace_disque():
     })
 
 
+@api_v1_bp.route("/auth/me/mot-de-passe", methods=["PUT"])
+@login_required
+@limiter.limit("10 per hour")
+def changer_mot_de_passe():
+    """Change le mot de passe (ou en crée un pour un compte ouvert par code e-mail)."""
+    user = g.current_user
+    data = request.get_json(silent=True) or {}
+    actuel = str(data.get("actuel") or "")
+    nouveau = str(data.get("nouveau") or "")
+    if user.password_hash and not check_password_hash(user.password_hash, actuel):
+        return jsonify({"error": "Mot de passe actuel incorrect."}), 403
+    if len(nouveau) < MOT_DE_PASSE_MIN:
+        return jsonify({"error": f"Le nouveau mot de passe doit compter au moins {MOT_DE_PASSE_MIN} caractères."}), 400
+    user.password_hash = generate_password_hash(nouveau)
+    db.session.commit()
+    return jsonify({"ok": True})
+
+
+@api_v1_bp.route("/auth/me/export", methods=["GET"])
+@login_required
+@limiter.limit("5 per hour")
+def exporter_compte():
+    """Toutes les données du compte dans une archive ZIP."""
+    from flask import send_file
+    from app.services.export_compte import construire_export
+    archive = construire_export(g.current_user)
+    nom = f"openstats-export-{datetime.now(timezone.utc):%Y-%m-%d}.zip"
+    return send_file(archive, mimetype="application/zip", as_attachment=True, download_name=nom)
+
+
 @api_v1_bp.route("/auth/me", methods=["DELETE"])
 @login_required
 def supprimer_compte():

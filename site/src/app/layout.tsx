@@ -88,8 +88,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <span className="font-bold tracking-tight text-white">OpenStats</span>
               </div>
               <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-surface-400">
-                Analyse statistique, économétrie et apprentissage automatique, sur votre
-                machine. Aucune donnée transmise, aucun abonnement obligatoire.
+                Analyse statistique, économétrie et apprentissage automatique, en ligne ou
+                sur votre machine. Vos données restent les vôtres.
               </p>
             </div>
 
@@ -112,6 +112,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <li><Link href="/compte" className="hover:text-white">Gérer mes licences</Link></li>
                 <li><Link href="/documentation/installation" className="hover:text-white">Installation</Link></li>
                 <li><Link href="/mentions-legales" className="hover:text-white">Mentions légales</Link></li>
+                <li><Link href="/confidentialite" className="hover:text-white">Confidentialité</Link></li>
               </ul>
             </div>
           </div>

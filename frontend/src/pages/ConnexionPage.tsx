@@ -5,6 +5,8 @@ import { Field, Input } from '../components/ui/Field';
 import { resolveApiV1Url, setAuthToken } from '../lib/apiBase';
 import { isLoggedIn } from '../lib/saas';
 
+const SITE_URL = (import.meta.env.VITE_SITE_URL ?? '').replace(/\/+$/, '');
+
 type Etape = 'connexion' | 'inscription' | 'code-email' | 'code-saisie';
 
 const TITRES: Record<Etape, string> = {
@@ -159,6 +161,12 @@ export default function ConnexionPage() {
             <>Pas encore de compte ? <button type="button" className="ui-t underline" onClick={() => aller('inscription')}>Créer un compte gratuit</button></>
           ) : (
             <button type="button" className="ui-t underline" onClick={() => aller('connexion')}>Retour à la connexion</button>
+          )}
+        </p>
+        <p className="text-center ui-t-muted" style={{ fontSize: 'var(--ui-fs-xs)' }}>
+          Vos projets ne sont visibles que par vous.
+          {SITE_URL && (
+            <> <a className="underline" href={`${SITE_URL}/confidentialite`} target="_blank" rel="noreferrer">Confidentialité</a></>
           )}
         </p>
       </div>
