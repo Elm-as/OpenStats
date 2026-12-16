@@ -6,6 +6,19 @@
     <meta name="color-scheme" content="light dark" />
     <title>OpenStats — Data. Analyse. Insight.</title>
     <link rel="icon" type="image/png" href="/src/assets/logoOS.png" />
+    <script>
+      // Thème appliqué avant l'affichage, pour toutes les pages (connexion comprise) :
+      // le choix enregistré, sinon le réglage clair ou sombre de l'appareil.
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.dataset.theme = t;
+        } catch (e) { /* stockage indisponible : thème par défaut */ }
+      })();
+    </script>
   </head>
   <body class="bg-ui-app text-ui-text antialiased">
     <div id="root"></div>
