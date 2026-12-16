@@ -58,6 +58,9 @@ class Config:
     SAAS_MODE = os.getenv("SAAS_MODE", "false").lower() == "true"
     # Espace disque par compte en ligne (fichiers d'origine et versions).
     STOCKAGE_MAX_MO_PAR_COMPTE = int(os.getenv("STOCKAGE_MAX_MO_PAR_COMPTE", "500"))
+    # Minutes de calcul par compte et par mois (0 = sans limite). Les offres
+    # d'abonnement fixeront leur propre valeur.
+    CALCUL_MAX_MINUTES_PAR_MOIS = int(os.getenv("CALCUL_MAX_MINUTES_PAR_MOIS", "0"))
     JWT_DUREE_HEURES = int(os.getenv("JWT_DUREE_HEURES", "168"))  # 7 jours
 
     # E-mails (codes de connexion). Sans SMTP_HOST, les e-mails vont dans les logs.

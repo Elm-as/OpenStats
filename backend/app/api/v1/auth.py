@@ -183,10 +183,13 @@ def espace_disque():
     """Place occupée par le compte, pour l'afficher dans les réglages."""
     from app.services.storage_service import storage
     quota = current_app.config["STOCKAGE_MAX_MO_PAR_COMPTE"] * 1024 * 1024
+    from app.core.calcul import secondes_du_mois
     return jsonify({
         "utilise": storage.taille_compte(g.current_user.id),
         "quota": quota,
         "a_mot_de_passe": bool(g.current_user.password_hash),
+        "calcul_minutes_mois": round(secondes_du_mois(g.current_user.id) / 60, 1),
+        "calcul_max_minutes_mois": current_app.config.get("CALCUL_MAX_MINUTES_PAR_MOIS", 0),
     })
 
 
@@ -220,6 +223,8 @@ def supprimer_compte():
     for ds in a_supprimer:
         dataset_manager.delete_dataset(ds.id)
     UserScript.query.filter_by(user_id=user.id).delete()
+    from app.models.calcul import Calcul
+    Calcul.query.filter_by(user_id=user.id).delete()
     LoginCode.query.filter_by(email=user.email).delete()
     for espace in Workspace.query.filter_by(owner_id=user.id).all():
         db.session.delete(espace)

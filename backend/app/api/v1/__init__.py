@@ -9,3 +9,10 @@ from app.core.isolation import controler_acces  # noqa: E402
 
 # Mode SaaS : connexion obligatoire et données limitées au compte, pour toute l'API.
 api_v1_bp.before_request(controler_acces)
+
+from app.core.calcul import apres_calcul, avant_calcul, fin_de_requete  # noqa: E402
+
+# Mode SaaS : minutes de calcul comptées par compte, un calcul lourd à la fois.
+api_v1_bp.before_request(avant_calcul)
+api_v1_bp.after_request(apres_calcul)
+api_v1_bp.teardown_request(fin_de_requete)

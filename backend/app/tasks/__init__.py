@@ -73,3 +73,18 @@ def is_async_available() -> bool:
     if _celery_app is None:
         _make_celery()
     return _celery_available
+
+
+_redis_client = None
+
+
+def get_redis():
+    """Client Redis partagé (verrous, compteurs), ou None si Redis est absent."""
+    global _redis_client
+    if not is_async_available():
+        return None
+    if _redis_client is None:
+        import redis
+        url = os.getenv("REDIS_URL") or os.getenv("CELERY_BROKER_URL") or "redis://localhost:6379/0"
+        _redis_client = redis.from_url(url, socket_connect_timeout=2)
+    return _redis_client
