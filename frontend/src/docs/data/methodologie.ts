@@ -13,7 +13,7 @@ export const METHODOLOGIE_ANALYSES: AnalysisDoc[] = [
     id: 'fdr-benjamini-hochberg',
     title: 'Contrôle des fausses découvertes (Benjamini-Hochberg)',
     category: 'methodologie',
-    categoryLabel: 'Méthodologie & Fiabilité',
+    categoryLabel: 'Méthodologie et fiabilité',
     summary:
       'Corrige le seuil de significativité quand de nombreuses hypothèses sont testées dans une même session. Contrôle la proportion attendue de faux positifs parmi les découvertes retenues, plutôt que la probabilité d\'en commettre un seul.',
     useCase:
@@ -72,7 +72,7 @@ export const METHODOLOGIE_ANALYSES: AnalysisDoc[] = [
     id: 'validation-origine-glissante',
     title: 'Validation par origine glissante (séries temporelles)',
     category: 'methodologie',
-    categoryLabel: 'Méthodologie & Fiabilité',
+    categoryLabel: 'Méthodologie et fiabilité',
     summary:
       'Évalue une prévision en respectant l\'ordre du temps : le modèle est entraîné sur le début de la série, prédit l\'horizon suivant, puis l\'origine avance. Seule méthode honnête pour juger un prévisionniste.',
     useCase:
@@ -126,7 +126,7 @@ export const METHODOLOGIE_ANALYSES: AnalysisDoc[] = [
     id: 'reference-naive',
     title: 'Référence naïve et gain d\'un modèle',
     category: 'methodologie',
-    categoryLabel: 'Méthodologie & Fiabilité',
+    categoryLabel: 'Méthodologie et fiabilité',
     summary:
       'Point de comparaison minimal auquel tout modèle est confronté : la moyenne en régression, la classe majoritaire en classification, la dernière valeur observée en prévision. Sans elle, un score n\'est pas interprétable.',
     useCase:
@@ -175,7 +175,7 @@ export const METHODOLOGIE_ANALYSES: AnalysisDoc[] = [
     id: 'boucle-correction-gravite',
     title: 'Boucle de correction et gravité cumulée',
     category: 'methodologie',
-    categoryLabel: 'Méthodologie & Fiabilité',
+    categoryLabel: 'Méthodologie et fiabilité',
     summary:
       'Diagnostique les problèmes statistiques, applique des transformations correctrices, re-diagnostique, et recommence tant que la qualité progresse. La gravité cumulée mesure ce qui reste à corriger.',
     useCase:
@@ -230,7 +230,7 @@ export const METHODOLOGIE_ANALYSES: AnalysisDoc[] = [
     id: 'information-mutuelle',
     title: 'Information mutuelle (sélection de variables)',
     category: 'methodologie',
-    categoryLabel: 'Méthodologie & Fiabilité',
+    categoryLabel: 'Méthodologie et fiabilité',
     summary:
       'Mesure la dépendance entre deux variables sans supposer de forme fonctionnelle. Détecte les liaisons non linéaires que la corrélation de Pearson manque complètement.',
     useCase:

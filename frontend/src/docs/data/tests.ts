@@ -3,9 +3,9 @@ import { AnalysisDoc } from '../types';
 export const TESTS_ANALYSES: AnalysisDoc[] = [
   {
     id: 'mean-comparison-suite',
-    title: 'Comparaison de Moyennes (T-Test / Welch / Mann-Whitney / ANOVA / Kruskal-Wallis)',
+    title: 'Comparaison de moyennes (t de Student, Welch, Mann-Whitney, ANOVA, Kruskal-Wallis)',
     category: 'tests',
-    categoryLabel: 'Tests d\'Hypothèses',
+    categoryLabel: 'Tests d\'hypothèses',
     summary: 'Compare la moyenne ou la distribution d\'une variable numérique entre plusieurs groupes avec sélection automatique du test statistique adapté. Nécessite : 1 variable de groupement ET 1 variable numérique.',
     useCase: 'Comparer l\'efficacité d\'un traitement ou les ventes moyennes entre 2 ou N agences.',
     assumptions: [
@@ -51,9 +51,9 @@ export const TESTS_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'correlation-significance-test',
-    title: 'Test de Corrélation (Significativité de Pearson / Spearman)',
+    title: 'Test de corrélation (significativité de Pearson et Spearman)',
     category: 'tests',
-    categoryLabel: 'Tests d\'Hypothèses',
+    categoryLabel: 'Tests d\'hypothèses',
     summary: 'Teste si la corrélation r (Pearson) ou ρ (Spearman) observée entre deux variables numériques est statistiquement différente de zéro. Prérequis : 2 variables numériques.',
     useCase: 'Prouver scientifiquement qu\'un lien de corrélation r = 0.35 n\'est pas dû à un simple hasard d\'échantillonnage.',
     assumptions: ['2 variables numériques continues ou ordinales', 'Observations indépendantes'],
@@ -82,9 +82,9 @@ export const TESTS_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'independence-chi2-fisher',
-    title: 'Test d\'Indépendance (Chi-Carré / Fisher Exact)',
+    title: 'Test d\'indépendance (khi-deux, test exact de Fisher)',
     category: 'tests',
-    categoryLabel: 'Tests d\'Hypothèses',
+    categoryLabel: 'Tests d\'hypothèses',
     summary: 'Teste l\'existence d\'une association statistique entre deux variables catégorielles ou discrètes à partir d\'une table de contingence. Prérequis : >= 2 variables catégorielles.',
     useCase: 'Vérifier si le taux de résiliation (Oui/Non) dépend du type d\'abonnement (Mensuel/Annuel).',
     assumptions: [
@@ -125,9 +125,9 @@ export const TESTS_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'stationarity-adf-kpss',
-    title: 'Tests de Stationnarité Combinés (ADF & KPSS)',
+    title: 'Tests de stationnarité combinés (ADF et KPSS)',
     category: 'tests',
-    categoryLabel: 'Tests d\'Hypothèses',
+    categoryLabel: 'Tests d\'hypothèses',
     summary: 'Combine le test Augmented Dickey-Fuller (ADF) et le test KPSS pour une conclusion robuste sur la stationnarité et le degré d\'intégration I(d). Prérequis : 1 variable numérique.',
     useCase: 'Diagnostiquer la stationnarité d\'une série temporelle avant d\'estimer un modèle ARIMA ou econométrique.',
     assumptions: ['Série temporelle ordonnée sans trous dans les dates'],

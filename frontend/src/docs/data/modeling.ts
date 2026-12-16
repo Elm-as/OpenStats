@@ -3,9 +3,9 @@ import { AnalysisDoc } from '../types';
 export const MODELING_ANALYSES: AnalysisDoc[] = [
   {
     id: 'predictive-regression-suite',
-    title: 'Modélisation Prédictive — Régression (Linéaire, Ridge, Lasso, RF, XGBoost)',
+    title: 'Modélisation prédictive : régression (linéaire, Ridge, Lasso, RF, XGBoost)',
     category: 'modeling',
-    categoryLabel: 'Modélisation & ML',
+    categoryLabel: 'Modélisation et apprentissage automatique',
     summary: 'Prédiction d\'une variable cible numérique continue. Sélection et comparaison multi-algorithmes (OLS, Ridge, Lasso, Random Forest, XGBoost). Prérequis : Variable cible continue + >= 1 variable explicative.',
     useCase: 'Prédire les prix de biens immobiliers, les volumes de consommation électrique ou le chiffre d\'affaires futur.',
     assumptions: [
@@ -47,9 +47,9 @@ export const MODELING_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'predictive-classification-suite',
-    title: 'Modélisation Prédictive — Classification (Logistique, RF, XGBoost, SVM)',
+    title: 'Modélisation prédictive : classification (logistique, RF, XGBoost, SVM)',
     category: 'modeling',
-    categoryLabel: 'Modélisation & ML',
+    categoryLabel: 'Modélisation et apprentissage automatique',
     summary: 'Prédiction d\'une variable cible catégorielle ou binaire. Sélection automatique et évaluation multi-modèles (Logistique, Random Forest, XGBoost, SVM). Prérequis : Variable cible catégorielle + >= 1 variable explicative.',
     useCase: 'Prédire le risque de défaut de paiement (Oui/Non), le churn client ou le type de pathologie.',
     assumptions: [
@@ -88,7 +88,7 @@ export const MODELING_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'shap-explainability',
-    title: 'Valeurs SHAP (Shapley Additive exPlanations)',
+    title: 'Valeurs SHAP (Shapley additive explanations)',
     category: 'modeling',
     categoryLabel: 'Explicabilité IA',
     summary: 'Mesure l\'impact exact de chaque variable sur la prédiction individuelle d\'un modèle complexe de Machine Learning (XGBoost, Random Forest). Prérequis : Modèle entraîné.',

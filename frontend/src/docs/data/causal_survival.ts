@@ -3,9 +3,9 @@ import { AnalysisDoc } from '../types';
 export const CAUSAL_SURVIVAL_ANALYSES: AnalysisDoc[] = [
   {
     id: 'cox-proportional-hazards',
-    title: 'Modèle de Cox à Risques Proportionnels',
+    title: 'Modèle de Cox à risques proportionnels',
     category: 'modeling',
-    categoryLabel: 'Inférence Causale & Survie',
+    categoryLabel: 'Inférence causale et survie',
     summary: 'Estime l\'effet de plusieurs covariables sur la durée avant la survenance d\'un événement (attrition client, panne, décès).',
     useCase: 'Identifier les facteurs de risque accélérant l\'attrition des abonnés (Churn) dans les télécoms.',
     assumptions: ['Hypothèse de risques proportionnels (le ratio des risques entre deux individus est constant dans le temps)', 'Censure indépendante'],
@@ -35,9 +35,9 @@ export const CAUSAL_SURVIVAL_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'difference-in-differences',
-    title: 'Inférence Causale par Difference-in-Differences (DiD)',
+    title: 'Inférence causale par différence de différences (DiD)',
     category: 'modeling',
-    categoryLabel: 'Inférence Causale & Survie',
+    categoryLabel: 'Inférence causale et survie',
     summary: 'Mesure l\'effet causal d\'un traitement ou d\'une réforme en comparant l\'évolution temporelle du groupe traité à celle d\'un groupe de contrôle.',
     useCase: 'Évaluer l\'impact de l\'introduction d\'une nouvelle prime commerciale sur la performance des vendeurs.',
     assumptions: ['Hypothèse de tendances parallèles (Parallel Trends Assumption)', 'Absence d\'effets de débordement entre groupes (SUTVA)'],
@@ -69,9 +69,9 @@ export const CAUSAL_SURVIVAL_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'two-stage-least-squares',
-    title: 'Variables Instrumentales & Moindres Carrés en Deux Étapes (2SLS)',
+    title: 'Variables instrumentales et doubles moindres carrés (2SLS)',
     category: 'modeling',
-    categoryLabel: 'Inférence Causale & Survie',
+    categoryLabel: 'Inférence causale et survie',
     summary: 'Corrige le biais d\'endogénéité (variables omises, causalité inverse, erreur de mesure) en utilisant des instruments exogènes Z.',
     useCase: 'Estimer l\'effet réel de l\'éducation sur les salaires en utilisant la distance à l\'université comme variable instrumentale.',
     assumptions: ['Pertinence de l\'instrument (Cov(Z, X) ≠ 0 et F-stat 1ère étape > 10)', 'Exclusion de l\'instrument (Cov(Z, ε) = 0, l\'instrument n\'affecte Y que via X)'],
