@@ -26,14 +26,13 @@ class _SafeJSONProvider(DefaultJSONProvider):
 
 def _ensure_legacy_schema_compatibility(app: Flask):
     """Met a niveau une base SQLite existante avec les colonnes/tables recentes."""
+    engine = db.engine
+    if engine.dialect.name != "sqlite":
+        return
     try:
         db.create_all()
     except Exception as e:
         app.logger.warning("Erreur db.create_all() dans compatibilité: %s", e)
-
-    engine = db.engine
-    if engine.dialect.name != "sqlite":
-        return
 
     inspector = inspect(engine)
     existing_tables = set(inspector.get_table_names())
@@ -184,13 +183,12 @@ def create_app(config_class=Config):
             db.create_all()
             app.logger.info("SQLite: tables créées/vérifiées via create_all()")
         else:
+            # PostgreSQL : le schéma vient uniquement des migrations Alembic.
+            # Un échec arrête le démarrage : compléter en silence avec
+            # create_all() cacherait un schéma faux en production.
             from flask_migrate import upgrade as _migrate_upgrade
-            try:
-                _migrate_upgrade()
-                app.logger.info("Migrations appliquées via flask db upgrade")
-            except Exception as exc:
-                app.logger.warning("flask db upgrade a échoué: %s. Fallback sur create_all().", exc)
-                db.create_all()
+            _migrate_upgrade()
+            app.logger.info("Migrations appliquées via flask db upgrade")
 
         _ensure_legacy_schema_compatibility(app)
 

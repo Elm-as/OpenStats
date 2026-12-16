@@ -45,7 +45,7 @@ def test_e2e_pipeline_with_duckdb_and_ml(app):
         # Création d'un "dataset" factice
         from app.extensions import db
         ds = Dataset(
-            id="test-e2e-id",
+            id="teste2e",
             name="Test E2E",
             original_filename="test_e2e.csv",
             rows=n_samples,
@@ -57,25 +57,25 @@ def test_e2e_pipeline_with_duckdb_and_ml(app):
         
         # Enregistrer via le service
         from app.services.storage_service import storage
-        storage.save_dataframe(df, "test-e2e-id", version=2) # dataset_manager.get_parquet_path cherche v=2 par defaut
+        storage.save_dataframe(df, "teste2e", version=2) # dataset_manager.get_parquet_path cherche v=2 par defaut
         
         # 3. Test des noeuds Descriptifs (qui va utiliser DuckDB car > 5000 lignes)
         print("\n--- Test Descriptif Numérique (DuckDB) ---")
-        res_num = execute_descriptive_numeric({}, "test-e2e-id")
+        res_num = execute_descriptive_numeric({}, "teste2e")
         assert res_num["status"] == "success"
         print("Résultat partiel num:", list(res_num["result"].keys()))
         assert "col1_num" in res_num["result"]
         assert "target" in res_num["result"]
         
         print("\n--- Test Descriptif Catégoriel (DuckDB) ---")
-        res_cat = execute_descriptive_categorical({}, "test-e2e-id")
+        res_cat = execute_descriptive_categorical({}, "teste2e")
         assert res_cat["status"] == "success"
         print("Résultat partiel cat:", list(res_cat["result"].keys()))
         assert "col4_cat" in res_cat["result"]
         
         # 4. Test de Modélisation (qui va utiliser ColumnTransformer, gérer les NaNs et les Cats)
         print("\n--- Test Modélisation (Régression Linéaire avec VIF) ---")
-        res_model = execute_regression({"targetCol": "target", "models": "linear_regression"}, "test-e2e-id")
+        res_model = execute_regression({"targetCol": "target", "models": "linear_regression"}, "teste2e")
         assert res_model["status"] == "success"
         
         ranking = res_model["result"]["ranking"]
