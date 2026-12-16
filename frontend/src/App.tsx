@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import Layout from './components/Layout';
+import { SAAS_MODE, isLoggedIn } from './lib/saas';
 
 // Chargement différé des modules pour découper le bundle.
 const DataPage = lazy(() => import('./pages/DataPage'));
@@ -14,6 +15,16 @@ const GuidePage = lazy(() => import('./pages/GuidePage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const SharedCanvasPage = lazy(() => import('./pages/SharedCanvasPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const ConnexionPage = lazy(() => import('./pages/ConnexionPage'));
+
+/** En ligne, l'espace de travail exige un compte ; ailleurs, rien ne change. */
+function AccesCompte({ children }: { children: JSX.Element }) {
+  const location = useLocation();
+  if (SAAS_MODE && !isLoggedIn()) {
+    return <Navigate to="/connexion" replace state={{ from: location.pathname + location.search }} />;
+  }
+  return children;
+}
 
 function PageLoader() {
   return (
@@ -60,7 +71,9 @@ export default function App() {
         {/* Lien public de partage d'un flux, hors du châssis */}
         <Route path="/share/:shareId" element={<SharedCanvasPage />} />
 
-        <Route path="/" element={<Layout />}>
+        {SAAS_MODE && <Route path="/connexion" element={<ConnexionPage />} />}
+
+        <Route path="/" element={<AccesCompte><Layout /></AccesCompte>}>
           <Route index element={<DataPage />} />
           <Route path="data/:tab" element={<DataPage />} />
           <Route path="import" element={<ImportPage />} />
