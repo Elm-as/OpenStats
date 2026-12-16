@@ -109,7 +109,7 @@ async function verifyCanvasNodal(page: Page, theme: ThemeMode): Promise<void> {
   await initSnapSession(page, { theme, density: 'compact', datasetId: '74d95f9f' });
   await page.goto('/canvas?dataset=74d95f9f');
 
-  await page.getByRole('button', { name: /Modèles prédéfinis/i }).click();
+  await page.getByRole('button', { name: /Partir d’un gabarit/i }).click();
   await page.getByText('Analyse des Ventes').first().click();
   await expect
     .poll(async () => page.locator('.react-flow__node').count(), { timeout: 15_000 })
@@ -121,7 +121,7 @@ async function verifyCanvasNodal(page: Page, theme: ThemeMode): Promise<void> {
   const rawCategories = await page.locator('main aside h3').allInnerTexts();
   const normalized = rawCategories.map((c) => c.trim().toLowerCase());
   expect(normalized.length, `Expected 5 canvas categories, got ${JSON.stringify(rawCategories)}`).toBe(5);
-  for (const expected of ['source', 'préparation', 'stats', 'tests', 'ml']) {
+  for (const expected of ['source', 'préparation', 'décrire', 'tests', 'modèles']) {
     expect(normalized.some((c) => c.includes(expected)), `Missing canvas category "${expected}"`).toBe(true);
   }
 

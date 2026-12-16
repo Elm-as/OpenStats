@@ -13,7 +13,7 @@ export function TimeSeriesNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
   const isAdvanced = mode === 'advanced';
   
   return (
-    <NodeShell id={id} data={data} color="#f59e0b" icon={LineChart} title="Séries temporelles" hasInput>
+    <NodeShell id={id} data={data} color="#f59e0b" icon={LineChart} title="Prévision (ARIMA)" hasInput>
       <div>
         <NodeLabel>Colonne date</NodeLabel>
         <NodeColumnSelect name="dateCol" placeholder="-- Variable Date --" value={(data.dateCol as string) || ''} onChange={handleChange} columns={columns} />
@@ -88,7 +88,7 @@ export function MultivariateTimeSeriesNode({ id, data }: NodeProps<Node<CanvasNo
   const isAdvanced = mode === 'advanced';
   
   return (
-    <NodeShell id={id} data={data} color="#f59e0b" icon={Shuffle} title="Séries temporelles multivariées" hasInput>
+    <NodeShell id={id} data={data} color="#f59e0b" icon={Shuffle} title="Plusieurs séries (VAR)" hasInput>
       <div className="text-surface-400 text-[11px] leading-relaxed mb-2">
         VAR / VECM / BVAR, causalité de Granger, cointégration, IRF, FEVD.
       </div>
@@ -210,7 +210,7 @@ export function CointegrationNode({ id, data }: NodeProps<Node<CanvasNodeData>>)
   const { columns } = useConnectedColumns(id);
 
   return (
-    <NodeShell id={id} data={data} color="#f59e0b" icon={Shuffle} title="Test de Cointégration (Johansen)" hasInput>
+    <NodeShell id={id} data={data} color="#f59e0b" icon={Shuffle} title="Cointégration" hasInput>
       <div className="text-surface-400 text-[11px] leading-relaxed mb-2">
         Détecte l'existence d'une relation d'équilibre à long terme entre plusieurs séries I(1).
       </div>
@@ -227,7 +227,7 @@ export function TSDecompositionNode({ id, data }: NodeProps<Node<CanvasNodeData>
   const { columns } = useConnectedColumns(id);
 
   return (
-    <NodeShell id={id} data={data} color="#f59e0b" icon={LineChart} title="Décomposition STL / Saisonnière" hasInput>
+    <NodeShell id={id} data={data} color="#f59e0b" icon={LineChart} title="Saisonnalité (STL)" hasInput>
       <div className="text-surface-400 text-[11px] leading-relaxed mb-2">
         Isoler la tendance, la saisonnalité et le bruit résiduel d'une série temporelle.
       </div>
@@ -248,7 +248,7 @@ export function ChowTestNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
   const { columns } = useConnectedColumns(id);
 
   return (
-    <NodeShell id={id} data={data} color="#f59e0b" icon={Shuffle} title="Test de Rupture (Chow)" hasInput>
+    <NodeShell id={id} data={data} color="#f59e0b" icon={Shuffle} title="Rupture (Chow)" hasInput>
       <div className="text-surface-400 text-[11px] leading-relaxed mb-2">
         Test d'instabilité structurelle des coefficients avant/après un choc ou une date clé.
       </div>

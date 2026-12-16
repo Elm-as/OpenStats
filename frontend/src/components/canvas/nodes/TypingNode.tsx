@@ -62,7 +62,7 @@ export function TypingNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
       data={data}
       color="#0284c7"
       icon={Type}
-      title="Detection de types"
+      title="Types des variables"
       hasInput
     >
       <div className="text-surface-400 text-[11px] leading-relaxed">
@@ -114,7 +114,7 @@ export function TypingNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
                   <div className="text-xs text-amber-400 bg-amber-400/10 p-4 rounded-xl border border-amber-400/20 flex items-center gap-3">
                     <AlertTriangle size={16} className="shrink-0" />
                     <span>
-                      Connectez ce bloc a une <strong>Source de donnees</strong> (via
+                      Connectez ce bloc à une <strong>Source de données</strong> (via
                       une arete) pour voir les colonnes disponibles.
                     </span>
                   </div>

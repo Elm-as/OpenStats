@@ -15,7 +15,7 @@ for (const theme of THEMES) {
       await initSnapSession(page, { theme, density: 'compact', datasetId: '74d95f9f' });
       await page.goto('/canvas?dataset=74d95f9f');
 
-      await page.getByRole('button', { name: /Modèles prédéfinis/i }).click();
+      await page.getByRole('button', { name: /Partir d’un gabarit/i }).click();
       await page.getByText('Analyse des Ventes').first().click();
 
       await expect

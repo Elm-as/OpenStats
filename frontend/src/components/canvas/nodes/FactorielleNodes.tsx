@@ -59,7 +59,7 @@ export function MCANode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
 export function ClusteringNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
   const handleChange = useNodeUpdate(id, data);
   return (
-    <NodeShell id={id} data={data} color="#4e96e3" icon={Radar} title="Clustering" hasInput>
+    <NodeShell id={id} data={data} color="#4e96e3" icon={Radar} title="Groupes (k-means)" hasInput>
       <div>
         <NodeLabel>Algorithme</NodeLabel>
         <NodeSelect name="method" value={(data.method as string) || 'kmeans'} onChange={handleChange}>
@@ -77,7 +77,7 @@ export function HierarchicalClusteringNode({ id, data }: NodeProps<Node<CanvasNo
   const method = (data.method as string) || 'ward';
 
   return (
-    <NodeShell id={id} data={data} color="#0ea5e9" icon={Radar} title="Clustering Hiérarchique (CAH)" hasInput>
+    <NodeShell id={id} data={data} color="#0ea5e9" icon={Radar} title="Groupes (CAH)" hasInput>
       <div className="text-surface-400 text-[11px] leading-relaxed mb-2">
         Construction de la matrice de liaison, tracé du dendrogramme et découpage en clusters.
       </div>

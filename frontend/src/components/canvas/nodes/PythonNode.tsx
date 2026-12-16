@@ -95,7 +95,7 @@ export function PythonNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
         data={data}
         color="#f59e0b"
         icon={TerminalSquare}
-        title="Script Python (Pandas)"
+        title="Script Python"
         hasInput
         hasOutput
       >
