@@ -86,11 +86,15 @@ def emit_timeseries(params: dict[str, Any]) -> CodeBlock:
         )
     body = ["# Prevision temporelle (ARIMA)"]
     if date_col:
+        col = py_literal(str(date_col))
         body += [
-            (
-                f"_serie = df.set_index(pd.to_datetime(df[{py_literal(str(date_col))}]))"
-                f"[{py_literal(value)}].dropna().sort_index()"
-            )
+            # Années sur 4 chiffres lues comme des années (comme l'application),
+            # pas comme des nanosecondes après 1970.
+            f"_dates = df[{col}].astype(str).str.strip()",
+            "_dates = pd.to_datetime(_dates, format='%Y', errors='coerce') if _dates.str.fullmatch(r'\\d{4}').mean() > 0.9 else pd.to_datetime(df[" + col + "], errors='coerce')",
+            f"_serie = pd.to_numeric(df[{py_literal(value)}], errors='coerce').set_axis(_dates).dropna().sort_index()",
+            "_freq = pd.infer_freq(_serie.index) if len(_serie) > 2 else None",
+            "_serie = _serie.asfreq(_freq) if _freq else _serie.reset_index(drop=True)  # trous : index numéroté",
         ]
     else:
         body += [

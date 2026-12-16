@@ -97,3 +97,12 @@ def test_scripts_python_libres_refuses_en_ligne(app_saas):
                   lambda: run_sandboxed_custom("def analyze_custom(df, params): return {}", df)):
         with pytest.raises(ValueError, match="desktop"):
             appel()
+
+
+def test_rapport_apres_analyse_auto_avec_transformations():
+    """Le journal des transformations de l'analyse automatique ({"logs": [...]})
+    faisait échouer le rapport (liste + dictionnaire)."""
+    from app.core.report.assemble import _cleaning_lines
+    bundle = {"cleaning_log": [{"action": "remove_duplicates"}],
+              "transform_logs": {"logs": [{"column": "prix", "label": "Standardisation (Z-score)"}]}}
+    assert _cleaning_lines(bundle) == ["remove_duplicates", "prix : Standardisation (Z-score)"]

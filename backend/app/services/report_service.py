@@ -121,6 +121,28 @@ def dataset_report(dataset_id: str, fmt: str, title: str | None = None,
     return path, filename, mime
 
 
+# Étapes de l'analyse automatique dont le résultat a la même forme qu'un nœud
+# du Canvas (mêmes fonctions de calcul).
+_ETAPES_AUTO = {"model": "regression", "timeseries": "timeseries",
+                "timeseries_multivariate": "multivariateTimeseries", "pca": "pca"}
+
+
+def auto_bundle(dataset_id: str, steps: dict) -> dict:
+    """Export du jeu de données complété par les résultats d'une analyse automatique."""
+    nodes = {}
+    for cle, etape in (steps or {}).items():
+        if not isinstance(etape, dict):
+            continue
+        op = etape.get("op") or etape.get("type") or cle
+        if op in _ETAPES_AUTO:
+            nodes[cle] = {"status": etape.get("status"), "result": etape.get("result"), "type": _ETAPES_AUTO[op]}
+    bundle = dict(dataset_manager.get_export_bundle(dataset_id))
+    for cle, valeur in canvas_bundle(nodes).items():
+        if valeur:
+            bundle[cle] = valeur
+    return bundle
+
+
 def canvas_bundle(nodes: dict) -> dict:
     """Résultats des nœuds d'un Canvas exécuté, rangés comme un export de jeu de données."""
     bundle: dict = {"analysis": {}, "modeling": {}, "tests": [], "timeseries": {}, "multivariate_timeseries": {},

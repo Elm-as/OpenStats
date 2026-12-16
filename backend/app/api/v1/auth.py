@@ -22,6 +22,12 @@ from app.models.workspace import Workspace
 from app.services.mailer import envoyer_email
 
 MOT_DE_PASSE_MIN = 8
+
+
+def par_compte() -> str:
+    """Limite par compte connecté : une salle de cours derrière une seule
+    adresse IP ne doit pas partager le même compteur."""
+    return f"compte:{g.current_user.id}"
 CODE_DUREE_MINUTES = 10
 CODE_ESSAIS_MAX = 5
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -210,7 +216,7 @@ def espace_disque():
 
 @api_v1_bp.route("/auth/me/mot-de-passe", methods=["PUT"])
 @login_required
-@limiter.limit("10 per hour")
+@limiter.limit("10 per hour", key_func=par_compte)
 def changer_mot_de_passe():
     """Change le mot de passe (ou en crée un pour un compte ouvert par code e-mail)."""
     user = g.current_user
@@ -228,7 +234,7 @@ def changer_mot_de_passe():
 
 @api_v1_bp.route("/auth/me/export", methods=["GET"])
 @login_required
-@limiter.limit("5 per hour")
+@limiter.limit("5 per hour", key_func=par_compte)
 def exporter_compte():
     """Toutes les données du compte dans une archive ZIP."""
     from flask import send_file

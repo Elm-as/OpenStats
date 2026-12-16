@@ -1,0 +1,14 @@
+# Construit l'interface, puis la sert avec Caddy (https automatique).
+FROM node:20-slim AS construction
+WORKDIR /src
+COPY frontend/package*.json ./
+RUN npm ci --legacy-peer-deps
+COPY frontend/ .
+ARG VITE_API_URL
+ARG VITE_SITE_URL
+ENV VITE_SAAS_MODE=true VITE_API_URL=$VITE_API_URL VITE_SITE_URL=$VITE_SITE_URL
+RUN npm run build
+
+FROM caddy:2-alpine
+COPY --from=construction /src/dist /srv
+COPY deploiement/Caddyfile /etc/caddy/Caddyfile

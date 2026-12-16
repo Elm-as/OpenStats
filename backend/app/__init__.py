@@ -147,6 +147,16 @@ def create_app(config_class=Config):
     if app.config.get("LOCAL_DEV_MODE", False) and os.getenv("FLASK_ENV") == "production":
         raise RuntimeError("LOCAL_DEV_MODE=true est interdit avec FLASK_ENV=production.")
 
+    from app.core.production import brancher_suivi_erreurs, verifier_config_en_ligne
+    verifier_config_en_ligne(app.config)
+    # Derrière l'hébergeur, l'adresse vue est celle du relais : sans cela, tous les
+    # clients partageraient les mêmes limites (10 inscriptions par heure pour tout le site).
+    relais = int(os.getenv("PROXY_RELAIS", "1" if app.config.get("SAAS_MODE") else "0"))
+    if relais > 0:
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=relais, x_proto=relais, x_host=relais)
+    brancher_suivi_erreurs(app)
+
     # Configuration Flask-CORS globale
     origins = app.config.get("CORS_ORIGINS", "*")
     if app.config.get("SAAS_MODE", False):
