@@ -22,9 +22,11 @@ corriger (`docker compose logs web`).
 
 - Essai de charge depuis un autre ordinateur :
   `python scripts/essai_charge.py https://<domaine> --comptes 10 --tours 3`
-- Sauvegarde : lancer `scripts/sauvegarde.sh` une fois à la main, puis
-  restaurer l'archive sur une base vide pour vérifier qu'elle est bonne.
-  Enfin l'ajouter à cron (voir l'en-tête du script).
+- Sauvegarde : lancer `scripts/sauvegarde_docker.sh` une fois à la main, puis
+  vérifier qu'elle se restaure avec `scripts/restauration_docker.sh <dossier>`
+  (de préférence sur un second serveur, car la restauration remplace les données).
+  Enfin l'ajouter à cron (voir l'en-tête du script) et copier les archives hors
+  du serveur.
 - Rappels de fin de pass (7 jours puis 1 jour avant) : une ligne cron par jour,
   par exemple à 9 h :
   `0 9 * * * cd /opt/openstats/deploiement && docker compose exec -T web flask --app run abonnement rappels`
@@ -41,8 +43,7 @@ Les migrations de la base s'appliquent au démarrage du serveur web.
 
 ## À savoir
 
-- `scripts/sauvegarde.sh` a été écrit pour une installation sans Docker. Avec
-  ce kit, la base est dans le conteneur `postgres` et les fichiers dans le
-  volume `donnees` : il faudra l'adapter et le tester sur le serveur.
+- `scripts/sauvegarde.sh` sert à une installation sans Docker ; avec ce kit,
+  utiliser `scripts/sauvegarde_docker.sh`.
 - Ce kit n'a pas encore été lancé sur un vrai serveur : à faire pendant la
   préproduction.
