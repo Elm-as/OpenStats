@@ -14,152 +14,197 @@ PLT = "import matplotlib.pyplot as plt"
 SM = "import statsmodels.api as sm"
 
 
+AIDES_TEMPORELLES = """RESULTATS = globals().setdefault('RESULTATS', {})
+
+
+def lire_dates(brut):
+    \"\"\"Dates lues comme l'application : une annee seule (1995) est une annee.\"\"\"
+    num = pd.to_numeric(brut, errors='coerce')
+    if num.notna().mean() > 0.9 and ((num.dropna() % 1 == 0) & num.dropna().between(1000, 3000)).all():
+        return pd.to_datetime(num.astype('Int64').astype(str), format='%Y', errors='coerce')
+    txt = brut.astype(str).str.strip()
+    if txt[brut.notna()].str.fullmatch(r'\\d{4}').mean() > 0.9:
+        return pd.to_datetime(txt, format='%Y', errors='coerce')
+    return pd.to_datetime(brut, errors='coerce')
+
+
+def series_temporelles(df, date_col, colonnes):
+    \"\"\"Meme preparation que l'application : tri par date, une ligne par date,
+    valeur manquante remplacee par la precedente (puis la suivante au debut).\"\"\"
+    if not date_col:
+        return df[colonnes].apply(pd.to_numeric, errors='coerce')
+    dates = lire_dates(df[date_col])
+    t = df[colonnes].astype(float).set_axis(dates.values)
+    t = t[dates.notna().values].sort_index()
+    t = t[~t.index.duplicated(keep='last')]
+    freq = pd.infer_freq(t.index) if len(t) > 2 else None
+    if freq:
+        t = t.asfreq(freq)
+    return t.ffill().bfill()
+
+
+def stationnarite(s):
+    \"\"\"ADF avec constante, ou constante + tendance si seule celle-ci rejette la
+    racine unitaire ; KPSS avec la meme specification (regle de l'application).\"\"\"
+    s = s.dropna()
+    adf_c = adfuller(s, autolag='AIC', regression='c')
+    adf_ct = adfuller(s, autolag='AIC', regression='ct')
+    tendance = adf_ct[1] < 0.05 and adf_c[1] >= 0.05
+    adf = adf_ct if tendance else adf_c
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        kp = kpss(s, regression='ct' if tendance else 'c', nlags='auto')
+    return {'specification': 'constante + tendance' if tendance else 'constante',
+            'adf_p': float(adf[1]), 'kpss_p': float(kp[1]),
+            'stationnaire': bool(adf[1] < 0.05)}"""
+
+IMPORTS_TEMPORELS = [
+    PANDAS,
+    "import warnings",
+    "from statsmodels.tsa.stattools import adfuller, kpss",
+    AIDES_TEMPORELLES,
+]
+
+
+def _date(params: dict[str, Any]) -> str:
+    d = params.get("date_col") or params.get("dateCol")
+    return py_literal(str(d)) if d else "None"
+
+
+def _sans_date(cols: list[str], params: dict[str, Any]) -> list[str]:
+    d = params.get("date_col") or params.get("dateCol")
+    return [c for c in cols if c != d]
+
+
 def emit_stationarity(params: dict[str, Any]) -> CodeBlock:
-    cols = columns_helper(params, "columns")
-    subset = (
-        py_cols(cols)
-        if cols
-        else "list(df.select_dtypes(include='number').columns)[:10]"
-    )
+    cols = _sans_date(columns_helper(params, "columns"), params)
+    subset = py_cols(cols) if cols else "[c for c in df.select_dtypes(include='number').columns if c != " + _date(params) + "]"
     return CodeBlock(
-        imports=[PANDAS, "from statsmodels.tsa.stattools import adfuller, kpss"],
+        imports=IMPORTS_TEMPORELS,
         body=[
             "# Tests de stationnarite (ADF et KPSS)",
-            f"for col in {subset}:",
-            "    _s = pd.to_numeric(df[col], errors='coerce').dropna()",
-            "    if len(_s) < 12:",
-            "        continue",
-            "    _adf = adfuller(_s, autolag='AIC')[1]",
-            "    _kpss = kpss(_s, regression='ct', nlags='auto')[1]",
-            (
-                "    _verdict = 'stationnaire' if (_adf < 0.05 and _kpss > 0.05)"
-                " else 'non stationnaire'"
-            ),
-            (
-                "    print(f'{col:20s} ADF p={_adf:.4f}  KPSS p={_kpss:.4f}  ->"
-                " {_verdict}')"
-            ),
+            f"_ts = series_temporelles(df, {_date(params)}, {subset})",
+            "RESULTATS['stationnarite'] = {}",
+            "for col in list(_ts.columns)[:10]:",
+            "    _r = stationnarite(_ts[col])",
+            "    RESULTATS['stationnarite'][col] = _r",
+            "    print(f\"{col:20s} ADF p={_r['adf_p']:.4f} ({_r['specification']})  KPSS p={_r['kpss_p']:.4f}\")",
         ],
     )
 
 
 def emit_cointegration(params: dict[str, Any]) -> CodeBlock:
-    cols = columns_helper(params, "columns")
-    subset = (
-        py_cols(cols)
-        if cols
-        else "list(df.select_dtypes(include='number').columns)[:5]"
-    )
+    cols = _sans_date(columns_helper(params, "columns"), params)
+    subset = py_cols(cols) if cols else "[c for c in df.select_dtypes(include='number').columns if c != " + _date(params) + "][:5]"
     return CodeBlock(
-        imports=[
-            PANDAS,
-            "from statsmodels.tsa.vector_ar.vecm import coint_johansen",
-        ],
+        imports=IMPORTS_TEMPORELS + ["from statsmodels.tsa.vector_ar.vecm import coint_johansen"],
         body=[
-            "# Test de cointegration de Johansen",
-            f"_cols = {subset}",
-            "_data = df[_cols].apply(pd.to_numeric, errors='coerce').dropna()",
-            "if _data.shape[1] >= 2 and len(_data) > 20:",
-            "    _res = coint_johansen(_data, det_order=0, k_ar_diff=1)",
-            "    for i, stat in enumerate(_res.lr1):",
-            (
-                "        print(f'r <= {i} : trace={stat:.3f}  seuil"
-                " 5%={_res.cvt[i, 1]:.3f}')"
-            ),
-            "else:",
-            (
-                "    print('Cointegration : au moins 2 series et 20 observations"
-                " requises.')"
-            ),
+            "# Test de cointegration de Johansen (constante, 1 retard en differences)",
+            f"_data = series_temporelles(df, {_date(params)}, {subset}).dropna()",
+            "_res = coint_johansen(_data, det_order=0, k_ar_diff=1)",
+            "_rang = 0",
+            "for i, stat in enumerate(_res.lr1):",
+            "    print(f'r <= {i} : trace={stat:.3f}  seuil 5%={_res.cvt[i, 1]:.3f}')",
+            "    if stat > _res.cvt[i, 1] and _rang == i:",
+            "        _rang = i + 1",
+            "print('Relations de cointegration retenues :', _rang)",
+            "RESULTATS['johansen'] = {'rang': _rang, 'trace': [float(x) for x in _res.lr1]}",
         ],
     )
 
 
 def emit_timeseries(params: dict[str, Any]) -> CodeBlock:
-    value = target_helper(params)
-    date_col = params.get("date_col") or params.get("dateCol")
+    value = target_helper(params) or params.get("value_col")
     steps = int(params.get("forecast_steps", 10) or 10)
     if not value:
         return CodeBlock(
             body=["# Prevision : aucune variable a prevoir configuree."],
             note="serie manquante",
         )
-    body = ["# Prevision temporelle (ARIMA)"]
-    if date_col:
-        col = py_literal(str(date_col))
-        body += [
-            # Années sur 4 chiffres lues comme des années (comme l'application),
-            # pas comme des nanosecondes après 1970.
-            f"_dates = df[{col}].astype(str).str.strip()",
-            "_dates = pd.to_datetime(_dates, format='%Y', errors='coerce') if _dates.str.fullmatch(r'\\d{4}').mean() > 0.9 else pd.to_datetime(df[" + col + "], errors='coerce')",
-            f"_serie = pd.to_numeric(df[{py_literal(value)}], errors='coerce').set_axis(_dates).dropna().sort_index()",
-            "_freq = pd.infer_freq(_serie.index) if len(_serie) > 2 else None",
-            "_serie = _serie.asfreq(_freq) if _freq else _serie.reset_index(drop=True)  # trous : index numéroté",
-        ]
+    body = [
+        "# Prevision temporelle (ARIMA)",
+        f"_serie = series_temporelles(df, {_date(params)}, [{py_literal(value)}])[{py_literal(value)}].dropna()",
+    ]
+    ordre = params.get("_ordre_arima")
+    if ordre:
+        body += [f"_best = {tuple(int(x) for x in ordre)}  # ordre retenu par l'application"]
     else:
         body += [
-            f"_serie = pd.to_numeric(df[{py_literal(value)}], errors='coerce').dropna()"
+            "# d fixe par stationnarite, (p, q) par AIC, comme l'application",
+            "_d, _test = 0, _serie.copy()",
+            "while _d < 2 and len(_test) >= 10 and not (stationnarite(_test)['stationnaire']):",
+            "    _test = _test.diff().dropna(); _d += 1",
+            "_best, _best_aic = (1, _d, 1), float('inf')",
+            "for _p in range(3):",
+            "    for _q in range(3):",
+            "        if _p == 0 and _q == 0:",
+            "            continue",
+            "        try:",
+            "            with warnings.catch_warnings():",
+            "                warnings.simplefilter('ignore')",
+            "                _fit = ARIMA(_serie, order=(_p, _d, _q)).fit()",
+            "        except Exception:",
+            "            continue",
+            "        if _fit.aic < _best_aic:",
+            "            _best_aic, _best = _fit.aic, (_p, _d, _q)",
         ]
     body += [
-        (
-            "# Ordre choisi par AIC, a d fixe par test de racine unitaire (cf."
-            " moteur de l'application)"
-        ),
-        "_d = 0",
-        "_test = _serie.copy()",
-        "while _d < 2 and adfuller(_test, autolag='AIC')[1] >= 0.05:",
-        "    _test = _test.diff().dropna(); _d += 1",
-        "_best, _best_aic = (1, _d, 1), float('inf')",
-        "_cap = max(1, min(3, (len(_serie) - _d) // 10))",
-        "for _p in range(_cap + 1):",
-        "    for _q in range(_cap + 1):",
-        "        if _p == 0 and _q == 0:",
-        "            continue",
-        "        try:",
-        "            _fit = ARIMA(_serie, order=(_p, _d, _q)).fit()",
-        "        except Exception:",
-        "            continue",
-        "        if _fit.aic < _best_aic:",
-        "            _best_aic, _best = _fit.aic, (_p, _d, _q)",
-        "print('Ordre retenu :', _best)",
-        "_model = ARIMA(_serie, order=_best).fit()",
-        f"_prev = _model.get_forecast(steps={steps})",
-        "print(_prev.summary_frame())",
+        "with warnings.catch_warnings():",
+        "    warnings.simplefilter('ignore')",
+        "    _model = ARIMA(_serie, order=_best).fit()",
+        "print('Ordre ARIMA :', _best, ' AIC :', round(_model.aic, 3))",
+        "RESULTATS['arima'] = {'ordre': list(_best), 'aic': float(_model.aic)}",
+        f"print(_model.get_forecast(steps={steps}).summary_frame())",
     ]
     return CodeBlock(
-        imports=[
-            PANDAS,
-            "from statsmodels.tsa.arima.model import ARIMA",
-            "from statsmodels.tsa.stattools import adfuller",
-        ],
+        imports=IMPORTS_TEMPORELS + ["from statsmodels.tsa.arima.model import ARIMA"],
         body=body,
     )
 
 
 def emit_multivariate_timeseries(params: dict[str, Any]) -> CodeBlock:
-    cols = columns_helper(params, "value_cols", "columns")
-    steps = int(params.get("forecast_steps", 10) or 10)
-    subset = (
-        py_cols(cols)
-        if cols
-        else "list(df.select_dtypes(include='number').columns)[:5]"
-    )
+    cols = _sans_date(columns_helper(params, "value_cols", "columns"), params)
+    subset = py_cols(cols) if cols else "[c for c in df.select_dtypes(include='number').columns if c != " + _date(params) + "][:5]"
+    regime = params.get("_regime_granger")
+    body = [
+        "# Causalite de Granger par paires (retard choisi par le BIC, 4 au plus)",
+        f"_data = series_temporelles(df, {_date(params)}, {subset})",
+        "_diff = pd.DataFrame(index=_data.index)",
+        "for col in _data.columns:",
+        "    _s, _o = _data[col], 0",
+        "    while _o < 2 and not stationnarite(_s)['stationnaire']:",
+        "        _s, _o = _s.diff().dropna(), _o + 1",
+        "    _diff[col] = _s.reindex(_data.index)",
+        "_diff = _diff.dropna()",
+        "_tous_stationnaires = all(stationnarite(_data[c])['stationnaire'] and stationnarite(_data[c])['kpss_p'] > 0.05 for c in _data.columns)",
+    ]
+    if regime:
+        body.append(f"_g = _data if {py_literal(regime)} == 'levels' else _diff  # regime retenu par l'application")
+    else:
+        body.append("_g = _data if _tous_stationnaires else _diff")
+    body += [
+        "RESULTATS['granger'] = {}",
+        "for _cause in _g.columns:",
+        "    for _effet in _g.columns:",
+        "        if _cause == _effet:",
+        "            continue",
+        "        _paire = _g[[_effet, _cause]].dropna()",
+        "        if len(_paire) < 9:",
+        "            continue",
+        "        _lag = max(1, int(VAR(_paire.to_numpy()).select_order(4).selected_orders['bic']))",
+        "        with warnings.catch_warnings():",
+        "            warnings.simplefilter('ignore')",
+        "            _p = grangercausalitytests(_paire, maxlag=[_lag])[_lag][0]['ssr_ftest'][1]",
+        "        RESULTATS['granger'][f'{_cause}->{_effet}'] = float(_p)",
+        "        if _p < 0.05:",
+        "            print(f'{_cause} precede {_effet} (retard {_lag}, p={_p:.4f})')",
+    ]
     return CodeBlock(
-        imports=[PANDAS, "from statsmodels.tsa.api import VAR"],
-        body=[
-            "# Modele vectoriel autoregressif (VAR)",
-            f"_data = df[{subset}].apply(pd.to_numeric, errors='coerce').dropna()",
-            "_stat = _data.diff().dropna()  # differenciation prealable",
-            (
-                "_model = VAR(_stat).fit(maxlags=min(4, len(_stat) // 10 or 1),"
-                " ic='aic')"
-            ),
-            "print(_model.summary())",
-            (
-                "print(_model.forecast(_stat.values[-_model.k_ar:],"
-                f" steps={steps}))"
-            ),
+        imports=IMPORTS_TEMPORELS + [
+            "from statsmodels.tsa.api import VAR",
+            "from statsmodels.tsa.stattools import grangercausalitytests",
         ],
+        body=body,
     )
 
 

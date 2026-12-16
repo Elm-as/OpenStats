@@ -105,10 +105,10 @@ def test_python_node_is_declared_unsupported_not_silently_dropped():
     assert "df['z']" in result.code   # le code d'origine reste consultable
 
 
-def test_unknown_node_stops_the_script():
+def test_unknown_node_warns_without_stopping():
     result = _script("noeud_inexistant")
     assert result.unsupported == ["noeud_inexistant"]
-    assert "stop(" in result.code
+    assert "warning(" in result.code
 
 
 @pytest.mark.parametrize("filename,expected", [

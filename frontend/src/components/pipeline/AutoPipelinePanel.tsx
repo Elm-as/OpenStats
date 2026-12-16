@@ -81,6 +81,7 @@ export default function AutoPipelinePanel({ datasetId, datasetName, preset = 're
         })),
         edges: [],
         dataset_name: datasetName || 'dataset.csv',
+        results: execution?.steps as Record<string, unknown> | undefined,
       });
       if (pythonCode) setPyCode(pythonCode);
       if (generatedR) setRCode(generatedR);

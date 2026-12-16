@@ -119,6 +119,8 @@ def multivariate_section(ctx: ReportContext) -> SectionResult | None:
     joh = mv.get("johansen_cointegration") or {}
     if joh:
         rank = joh.get("cointegration_rank", 0)
+        if joh.get("columns"):
+            text.append(f"Le test de Johansen porte sur {join_fr(joh['columns'])}.")
         text.append("Le test de Johansen ne met en évidence aucune relation de long terme." if not joh.get("has_cointegration")
                     else f"Le test de Johansen retient {rank} relation{'s' if rank > 1 else ''} de cointégration.")
     granger = [d for d in ((mv.get("granger_causality") or {}).get("details") or []) if d.get("significant")]
