@@ -67,21 +67,23 @@ def test_un_calcul_est_compte_pas_un_import(c):
 def test_un_seul_calcul_lourd_a_la_fois(c):
     h, uid = _compte(c)
     ds = _importer(c, h)
-    assert calcul.prendre_verrou(uid)  # un calcul lourd est déjà en cours
+    cle = calcul.prendre_verrou(uid)  # un calcul lourd est déjà en cours
+    assert cle
     rep = c.post(f"/api/v1/datasets/{ds}/model/train", json={"target": "y"}, headers=h)
     assert rep.status_code == 429
     assert rep.get_json()["code"] == "calcul_en_cours"
     # Un petit calcul passe quand même.
     assert c.post(f"/api/v1/datasets/{ds}/analysis", json={"type": "descriptive"}, headers=h).status_code != 429
-    calcul.rendre_verrou(uid)
+    calcul.rendre_verrou(cle)
 
 
 def test_le_verrou_est_rendu_apres_le_calcul(c):
     h, uid = _compte(c)
     ds = _importer(c, h)
     c.post(f"/api/v1/datasets/{ds}/model/train", json={"target": "y"}, headers=h).close()
-    assert calcul.prendre_verrou(uid)  # libre à nouveau
-    calcul.rendre_verrou(uid)
+    cle = calcul.prendre_verrou(uid)  # libre à nouveau
+    assert cle
+    calcul.rendre_verrou(cle)
 
 
 def test_limite_mensuelle(c, app_saas):

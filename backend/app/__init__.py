@@ -285,4 +285,7 @@ def create_app(config_class=Config):
         from app.core.preload import start_background_preload
         start_background_preload(app.logger)
 
+    from app.cli import abonnement_cli
+    app.cli.add_command(abonnement_cli)
+
     return app

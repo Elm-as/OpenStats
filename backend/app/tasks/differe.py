@@ -87,15 +87,17 @@ def differer():
     # Le worker compte le temps et rend le verrou : le serveur web ne le fait pas.
     g.pop("calcul_debut", None)
     g.pop("calcul_user", None)
-    g.pop("calcul_verrou", None)
+    verrou = g.pop("calcul_verrou", None)
+    if verrou:
+        job.parameters = {**job.parameters, "verrou": verrou}
+        db.session.commit()
 
     try:
         tache = executer_requete.delay(job.id)
     except Exception:
         logger.exception("Envoi au worker impossible pour %s", job.id)
-        from app.core.calcul import LOURDS, rendre_verrou
-        if request.endpoint in LOURDS:
-            rendre_verrou(user.id)
+        from app.core.calcul import rendre_verrou
+        rendre_verrou(verrou)
         job.status = "failed"
         job.error_message = "Envoi au worker impossible"
         db.session.commit()
@@ -137,7 +139,6 @@ def _relayer_flux(job_id: str) -> Response:
 def executer(job_id: str) -> None:
     """Corps de la tâche Celery : rejoue la route dans le worker."""
     from app.core.calcul import enregistrer, rendre_verrou
-    from app.core.calcul import LOURDS
     from app.models.job import Job
     from app.models.user import User
 
@@ -194,5 +195,4 @@ def executer(job_id: str) -> None:
         job.completed_at = datetime.now(timezone.utc)
         db.session.commit()
         enregistrer(job.user_id, job.task_type, time.perf_counter() - debut)
-        if p.get("endpoint") in LOURDS:
-            rendre_verrou(job.user_id)
+        rendre_verrou(p.get("verrou"))

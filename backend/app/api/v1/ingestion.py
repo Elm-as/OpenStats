@@ -32,14 +32,22 @@ def upload_dataset():
 
         user_id = g.current_user.id
 
-        # En ligne : quota de stockage par compte, mesuré sur le disque.
+        # En ligne : taille de fichier selon la formule, puis espace total du compte.
         if current_app.config.get("SAAS_MODE", False):
+            from app.core.formules import limites
             from app.services.storage_service import storage
+            lim = limites(user_id)
             quota_mo = current_app.config["STOCKAGE_MAX_MO_PAR_COMPTE"]
             envoye = request.files["file"]
             envoye.seek(0, os.SEEK_END)
             taille_envoi = envoye.tell()
             envoye.seek(0)
+            if taille_envoi > lim["fichier_mo"] * 1024 * 1024:
+                return jsonify({
+                    "error": f"Fichier trop lourd : la formule {lim['nom']} accepte des fichiers jusqu'à {lim['fichier_mo']} Mo. "
+                             "Passez à une formule supérieure pour importer celui-ci.",
+                    "code": "quota_fichier",
+                }), 403
             if storage.taille_compte(user_id) + taille_envoi > quota_mo * 1024 * 1024:
                 return jsonify({
                     "error": f"Espace plein : votre compte dispose de {quota_mo} Mo. Supprimez un jeu de données pour en importer un autre.",
@@ -140,12 +148,16 @@ def get_dataset(dataset_id):
 
 def _refus_quota_projets():
     """En ligne : refuse un nouveau projet quand le compte a atteint sa limite."""
-    limite = int(current_app.config.get("PROJETS_MAX_PAR_COMPTE", 0) or 0)
-    if not current_app.config.get("SAAS_MODE", False) or not limite:
+    if not current_app.config.get("SAAS_MODE", False):
+        return None
+    from app.core.formules import limites
+    lim = limites(g.current_user.id)
+    limite = lim["projets"]
+    if not limite:
         return None
     if Dataset.query.filter_by(uploaded_by=g.current_user.id).count() >= limite:
         return jsonify({
-            "error": f"Votre formule permet {limite} projets. Supprimez-en un pour en créer un autre.",
+            "error": f"La formule {lim['nom']} permet {limite} projets. Supprimez-en un, ou passez à une formule supérieure.",
             "code": "quota_projets",
         }), 403
     return None

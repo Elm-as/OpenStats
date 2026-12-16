@@ -29,6 +29,7 @@ ROUTES_PUBLIQUES = {
     "api_v1.get_marketplace_item",
     "api_v1.export_marketplace_item",
     "api_v1.get_extension_templates",
+    "api_v1.webhook_saspay",  # signé par SasPay, vérifié dans la route
 }
 
 CLES_DATASET = ("dataset_id", "datasetId", "dataset")

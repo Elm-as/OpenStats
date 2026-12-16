@@ -75,8 +75,9 @@ def test_entrainement_differe_de_bout_en_bout(c):
 
     from app.models.calcul import Calcul
     assert [k.nature for k in Calcul.query.filter_by(user_id=uid)] == ["train_models"]
-    assert calcul.prendre_verrou(uid)  # le worker a rendu le verrou
-    calcul.rendre_verrou(uid)
+    cle = calcul.prendre_verrou(uid)  # le worker a rendu le verrou
+    assert cle
+    calcul.rendre_verrou(cle)
 
 
 def test_un_autre_compte_ne_voit_pas_la_tache(c):
@@ -96,8 +97,9 @@ def test_erreur_du_calcul_rendue_proprement(c):
     tache = c.get(f"/api/v1/jobs/{job}", headers=h).get_json()
     assert tache["status"] == "failed"
     assert tache["resultat_statut"] >= 400
-    assert calcul.prendre_verrou(uid)
-    calcul.rendre_verrou(uid)
+    cle = calcul.prendre_verrou(uid)
+    assert cle
+    calcul.rendre_verrou(cle)
 
 
 def test_worker_absent_repond_503_et_libere(c, monkeypatch):
@@ -111,5 +113,6 @@ def test_worker_absent_repond_503_et_libere(c, monkeypatch):
     ds = _importer(c, h)
     rep = c.post(f"/api/v1/datasets/{ds}/model/train", json={"target_column": "y", "test_size": 0.2}, headers=h)
     assert rep.status_code == 503
-    assert calcul.prendre_verrou(uid)
-    calcul.rendre_verrou(uid)
+    cle = calcul.prendre_verrou(uid)
+    assert cle
+    calcul.rendre_verrou(cle)

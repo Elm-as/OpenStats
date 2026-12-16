@@ -7,6 +7,8 @@ import { setCurrentDataset } from '../../store/slices/datasetSlice';
 import { extractErrorMessage } from '../ui/errorMessage';
 import { ErrorState, SuccessState } from '../ui';
 import { getApiOrigin } from '../../lib/apiBase';
+import { SAAS_MODE } from '../../lib/saas';
+import { useGetEspaceQuery } from '../../store/endpoints/compteEndpoints';
 
 interface Props {
   onUploaded: (datasetId: string) => void;
@@ -26,10 +28,14 @@ function resolveUploadErrorMessage(err: unknown): string {
   return extractErrorMessage(err, 'Échec de l’importation. Vérifiez le format ou la disponibilité du backend.');
 }
 
-function resolveRejectionMessage(rejections: FileRejection[]): string {
+function resolveRejectionMessage(rejections: FileRejection[], maxMo: number, formule?: string): string {
   const firstError = rejections[0]?.errors?.[0];
   if (!firstError) return 'Fichier refusé avant l’envoi.';
-  if (firstError.code === 'file-too-large') return 'Fichier trop volumineux (limite maximale : 200 Mo).';
+  if (firstError.code === 'file-too-large') {
+    return formule
+      ? `Fichier trop lourd : la formule ${formule} accepte des fichiers jusqu’à ${maxMo} Mo. Passez à une formule supérieure pour importer celui-ci.`
+      : `Fichier trop volumineux (limite maximale : ${maxMo} Mo).`;
+  }
   if (firstError.code === 'too-many-files') return 'Veuillez importer un seul fichier à la fois.';
   if (firstError.code === 'file-invalid-type') {
     return 'Extension non prise en charge. Formats acceptés : CSV, XLSX, XLS, JSON, JSONL, Parquet.';
@@ -47,6 +53,10 @@ export default function FileUpload({ onUploaded }: Props) {
   const dispatch = useAppDispatch();
   const [uploadErrorMessage, setUploadErrorMessage] = useState<string | null>(null);
   const [uploadSuccess, setUploadSuccess] = useState(false);
+  // En ligne, la taille maximale dépend de la formule ; sur le bureau, 200 Mo.
+  const { data: espace } = useGetEspaceQuery(undefined, { skip: !SAAS_MODE });
+  const maxMo = espace?.formule.fichier_max_mo ?? 200;
+  const formule = SAAS_MODE ? espace?.formule.nom : undefined;
 
   const quickDatasets = (sessionData?.datasets ?? []).slice(0, 6);
 
@@ -72,8 +82,8 @@ export default function FileUpload({ onUploaded }: Props) {
 
   const onDropRejected = useCallback((rejections: FileRejection[]) => {
     setUploadSuccess(false);
-    setUploadErrorMessage(resolveRejectionMessage(rejections));
-  }, []);
+    setUploadErrorMessage(resolveRejectionMessage(rejections, maxMo, formule));
+  }, [maxMo, formule]);
 
   const handleOpenSample = (datasetId: string) => {
     dispatch(setCurrentDataset(datasetId));
@@ -94,7 +104,7 @@ export default function FileUpload({ onUploaded }: Props) {
       'application/octet-stream': ['.parquet', '.csv', '.xlsx'],
     },
     maxFiles: 1,
-    maxSize: 200 * 1024 * 1024,
+    maxSize: maxMo * 1024 * 1024,
   });
 
   return (
@@ -157,7 +167,7 @@ export default function FileUpload({ onUploaded }: Props) {
                 style={{ fontSize: 'var(--ui-fs-xs)', color: 'var(--ui-text-muted)' }}
               >
                 <FileSpreadsheet className="w-3.5 h-3.5 ui-t-faint" />
-                <span>Jusqu’à 200 Mo · sélection multi-feuilles Excel</span>
+                <span>Jusqu’à {maxMo} Mo{formule ? ` (formule ${formule})` : ''} · sélection multi-feuilles Excel</span>
               </p>
             </div>
             <p className="ui-mono" style={{ color: 'var(--ui-text-faint)' }}>

@@ -4,10 +4,11 @@ Compteur de calcul par compte (mode SaaS).
 - Chaque requête qui lance un calcul est chronométrée et enregistrée
   (table `calculs`), y compris les réponses en flux : le chrono s'arrête
   quand le flux se termine.
-- Un compte ne lance qu'un calcul lourd à la fois. Le verrou vit dans Redis
-  quand il est là (plusieurs processus serveur), sinon en mémoire.
-- Une limite mensuelle optionnelle (CALCUL_MAX_MINUTES_PAR_MOIS, 0 = sans
-  limite) refuse un nouveau calcul une fois le crédit épuisé.
+- Un compte lance autant de calculs lourds à la fois que sa formule le
+  permet (1, ou 2 en Pro). Les places vivent dans Redis quand il est là
+  (plusieurs processus serveur), sinon en mémoire.
+- Les minutes du mois sont limitées par la formule (app/core/formules.py) :
+  une fois le crédit épuisé, un nouveau calcul est refusé.
 
 Hors mode SaaS, rien n'est compté.
 """
@@ -34,6 +35,7 @@ SANS_CALCUL = {
     "api_v1.save_extension", "api_v1.import_marketplace_item", "api_v1.share_canvas",
     "api_v1.export_canvas_code", "api_v1.add_report_figure",
     "api_v1.cancel_job_route", "api_v1.rename_dataset", "api_v1.save_flux",
+    "api_v1.creer_paiement", "api_v1.webhook_saspay",
     "api_v1.submit_job_route",  # compté par le worker, au vrai temps de calcul
 }
 
@@ -47,6 +49,9 @@ LOURDS = {
     "api_v1.generate_report", "api_v1.professional_report",
     "api_v1.run_timeseries", "api_v1.run_multivariate_timeseries", "api_v1.run_panel_analysis",
 }
+
+# Démarche « Rigoureuse » d'Auto : réservée aux formules payantes.
+RESERVES_AUTO_COMPLET = {"api_v1.run_methodology", "api_v1.stream_methodology"}
 
 DUREE_MAX_VERROU = 30 * 60  # secondes : un verrou oublié expire seul
 
@@ -72,22 +77,28 @@ def _redis():
         return None
 
 
-def prendre_verrou(user_id: str) -> bool:
-    cle = f"openstats:calcul:{user_id}"
+def prendre_verrou(user_id: str, places: int = 1) -> str | None:
+    """Prend une des `places` du compte. Renvoie la clé prise, ou None si tout est occupé."""
     client = _redis()
-    if client is not None:
-        return bool(client.set(cle, "1", nx=True, ex=DUREE_MAX_VERROU))
-    maintenant = time.monotonic()
-    with _verrous_lock:
-        echeance = _verrous_locaux.get(cle)
-        if echeance and echeance > maintenant:
-            return False
-        _verrous_locaux[cle] = maintenant + DUREE_MAX_VERROU
-        return True
+    for i in range(max(1, places)):
+        cle = f"openstats:calcul:{user_id}:{i}"
+        if client is not None:
+            if client.set(cle, "1", nx=True, ex=DUREE_MAX_VERROU):
+                return cle
+            continue
+        maintenant = time.monotonic()
+        with _verrous_lock:
+            echeance = _verrous_locaux.get(cle)
+            if echeance and echeance > maintenant:
+                continue
+            _verrous_locaux[cle] = maintenant + DUREE_MAX_VERROU
+            return cle
+    return None
 
 
-def rendre_verrou(user_id: str) -> None:
-    cle = f"openstats:calcul:{user_id}"
+def rendre_verrou(cle: str | None) -> None:
+    if not cle:
+        return
     client = _redis()
     if client is not None:
         client.delete(cle)
@@ -101,6 +112,10 @@ def rendre_verrou(user_id: str) -> None:
 def debut_du_mois(maintenant: datetime | None = None) -> datetime:
     maintenant = maintenant or datetime.now(timezone.utc)
     return maintenant.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+
+
+def _duree(minutes: int) -> str:
+    return f"{minutes // 60} h" if minutes >= 60 and minutes % 60 == 0 else f"{minutes} minutes"
 
 
 def secondes_du_mois(user_id: str) -> float:
@@ -135,31 +150,43 @@ def avant_calcul():
     if user is None:
         return None
 
-    limite = int(current_app.config.get("CALCUL_MAX_MINUTES_PAR_MOIS", 0) or 0)
+    from app.core.formules import limites
+    lim = limites(user.id)
+
+    if request.endpoint in RESERVES_AUTO_COMPLET and not lim["auto_complet"]:
+        return jsonify({
+            "error": f"La démarche Rigoureuse n'est pas dans la formule {lim['nom']}. Passez à Étudiant ou Pro pour l'utiliser.",
+            "code": "formule_requise",
+        }), 403
+
+    limite = lim["minutes_mois"]
     if limite and secondes_du_mois(user.id) >= limite * 60:
         return jsonify({
-            "error": f"Vous avez utilisé vos {limite} minutes de calcul de ce mois-ci.",
+            "error": f"Vous avez utilisé vos {_duree(limite)} de calcul de ce mois-ci (formule {lim['nom']}). "
+                     "Le compteur repart à zéro le 1er du mois, ou passez à une formule supérieure.",
             "code": "quota_calcul",
         }), 403
 
     if request.endpoint in LOURDS:
-        if not prendre_verrou(user.id):
+        cle = prendre_verrou(user.id, lim["calculs_simultanes"])
+        if cle is None:
+            n = lim["calculs_simultanes"]
+            deja = "Un calcul est déjà en cours" if n == 1 else f"{n} calculs sont déjà en cours"
             return jsonify({
-                "error": "Un calcul est déjà en cours sur votre compte. Attendez qu'il se termine.",
+                "error": f"{deja} sur votre compte. Attendez qu'il se termine.",
                 "code": "calcul_en_cours",
             }), 429
-        g.calcul_verrou = True
+        g.calcul_verrou = cle
 
     g.calcul_debut = time.perf_counter()
     g.calcul_user = user.id
     return None
 
 
-def _terminer(app, user_id: str, nature: str, debut: float, verrou: bool) -> None:
+def _terminer(app, user_id: str, nature: str, debut: float, verrou: str | None) -> None:
     secondes = time.perf_counter() - debut
     with app.app_context():
-        if verrou:
-            rendre_verrou(user_id)
+        rendre_verrou(verrou)
         enregistrer(user_id, nature, secondes)
 
 
@@ -169,7 +196,7 @@ def apres_calcul(response):
     if debut is None:
         return response
     user_id = g.pop("calcul_user")
-    verrou = g.pop("calcul_verrou", False)
+    verrou = g.pop("calcul_verrou", None)
     nature = request.endpoint.replace("api_v1.", "")
     app = current_app._get_current_object()
     fait = {"ok": False}
@@ -185,5 +212,4 @@ def apres_calcul(response):
 
 def fin_de_requete(_exc=None):
     """`teardown_request` : si la réponse n'a jamais été produite, on libère le verrou."""
-    if g.pop("calcul_verrou", False) and g.get("calcul_user"):
-        rendre_verrou(g.calcul_user)
+    rendre_verrou(g.pop("calcul_verrou", None))

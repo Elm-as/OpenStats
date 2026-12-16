@@ -58,11 +58,18 @@ class Config:
     SAAS_MODE = os.getenv("SAAS_MODE", "false").lower() == "true"
     # Espace disque par compte en ligne (fichiers d'origine et versions).
     STOCKAGE_MAX_MO_PAR_COMPTE = int(os.getenv("STOCKAGE_MAX_MO_PAR_COMPTE", "500"))
-    # Minutes de calcul par compte et par mois (0 = sans limite). Les offres
-    # d'abonnement fixeront leur propre valeur.
+    # Les limites viennent de la formule du compte (app/core/formules.py).
+    # Une valeur non nulle ici les remplace pour tous les comptes (essai, incident).
     CALCUL_MAX_MINUTES_PAR_MOIS = int(os.getenv("CALCUL_MAX_MINUTES_PAR_MOIS", "0"))
-    # Projets (jeux de données) par compte en ligne (0 = sans limite).
     PROJETS_MAX_PAR_COMPTE = int(os.getenv("PROJETS_MAX_PAR_COMPTE", "0"))
+
+    # Paiement des abonnements en ligne (SasPay, francs CFA). Sans clé, le
+    # bouton de paiement répond que le paiement n'est pas encore ouvert.
+    SASPAY_API_URL = os.getenv("SASPAY_API_URL", "https://api.saspay.me/api/v1")
+    SASPAY_SECRET_KEY = os.getenv("SASPAY_SECRET_KEY", "")
+    SASPAY_WEBHOOK_SECRET = os.getenv("SASPAY_WEBHOOK_SECRET", "")
+    # Adresse publique de l'application, pour le retour après paiement.
+    APP_URL = os.getenv("APP_URL", "http://localhost:5173")
     JWT_DUREE_HEURES = int(os.getenv("JWT_DUREE_HEURES", "168"))  # 7 jours
 
     # E-mails (codes de connexion). Sans SMTP_HOST, les e-mails vont dans les logs.

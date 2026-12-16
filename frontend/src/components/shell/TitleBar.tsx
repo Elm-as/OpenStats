@@ -3,6 +3,7 @@ import { Bookmark, Moon, Rows3, Rows4, Search, Sun } from 'lucide-react';
 import type { DatasetSummary } from '../../types';
 import DesktopMenuBar from './DesktopMenuBar';
 import DatasetSwitcher from './DatasetSwitcher';
+import { CompteurFormule } from '../compte/CompteurFormule';
 
 interface Props {
   datasets: DatasetSummary[];
@@ -88,6 +89,7 @@ export default function TitleBar(props: Props) {
         >
           {props.theme === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
         </button>
+        <CompteurFormule />
         <button
           type="button"
           className={`os-notes ui-focusable${props.pinnedCount > 0 ? ' has-items' : ''}`}

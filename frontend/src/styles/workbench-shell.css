@@ -297,3 +297,40 @@
 .os-projet-actions { display: flex; align-items: center; gap: 4px; }
 .os-projet-confirmer { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ui-text); }
 .os-projet-danger { background: var(--ui-danger); border-color: var(--ui-danger); color: #fff; }
+
+/* ── Compteur de formule (en ligne) ─────────────────────── */
+.os-compteur { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid var(--ui-border); border-radius: 6px; font-size: 12.5px; color: var(--ui-text-secondary); text-decoration: none; white-space: nowrap; }
+.os-compteur:hover { background: var(--ui-bg-hover); color: var(--ui-text); }
+.os-compteur svg { width: 14px; height: 14px; }
+.os-compteur-formule { font-weight: 600; color: var(--ui-text); }
+.os-compteur.is-presque { border-color: var(--ui-warning); }
+.os-compteur.is-presque svg { color: var(--ui-warning); }
+.os-compteur.is-plein { border-color: var(--ui-danger); }
+.os-compteur.is-plein svg, .os-compteur.is-plein .os-compteur-val { color: var(--ui-danger); }
+@media (max-width: 1100px) { .os-compteur-val { display: none; } }
+
+/* ── Formules et paiement (réglages, en ligne) ──────────── */
+.os-formules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.os-formule { display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 1px solid var(--ui-border); border-radius: 8px; }
+.os-formule.is-actuelle { border-color: var(--ui-accent); }
+.os-formule-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.os-formule-tete h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ui-text); }
+.os-formule-atouts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ui-text-secondary); }
+.os-formule-atouts li { display: flex; align-items: center; gap: 6px; }
+.os-formule-atouts svg { width: 13px; height: 13px; color: var(--ui-success); flex-shrink: 0; }
+.os-formule-passes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: auto; }
+.os-pass { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px; border: 1px solid var(--ui-border); border-radius: 6px; text-align: center; }
+.os-pass:hover:not(:disabled) { border-color: var(--ui-accent); background: var(--ui-accent-soft); }
+.os-pass:disabled { opacity: 0.5; cursor: not-allowed; }
+.os-pass svg { width: 14px; height: 14px; }
+.os-pass-duree { font-size: 12px; color: var(--ui-text-muted); }
+.os-pass-prix { font-size: 13.5px; font-weight: 600; color: var(--ui-text); }
+.os-pass-mois { font-size: 11px; color: var(--ui-text-faint); }
+.os-retour-paiement { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid var(--ui-accent); border-radius: 8px; font-size: 13px; }
+.os-retour-paiement > div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.os-retour-paiement p { margin: 0; }
+.os-retour-paiement > svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--ui-accent); }
+.os-retour-paiement > svg.is-ok { color: var(--ui-success); }
+.os-recus { list-style: none; margin: 0; padding: 0; border: 1px solid var(--ui-border); border-radius: 6px; font-size: 12.5px; }
+.os-recus li { display: grid; grid-template-columns: 130px 1fr auto auto auto; align-items: center; gap: 10px; padding: 8px 10px; }
+.os-recus li + li { border-top: 1px solid var(--ui-border); }

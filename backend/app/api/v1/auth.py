@@ -184,12 +184,27 @@ def espace_disque():
     from app.services.storage_service import storage
     quota = current_app.config["STOCKAGE_MAX_MO_PAR_COMPTE"] * 1024 * 1024
     from app.core.calcul import secondes_du_mois
+    from app.core.formules import abonnement_en_cours, limites
+    from app.models.dataset import Dataset
+    uid = g.current_user.id
+    lim = limites(uid)
+    abo = abonnement_en_cours(uid)
     return jsonify({
-        "utilise": storage.taille_compte(g.current_user.id),
+        "utilise": storage.taille_compte(uid),
         "quota": quota,
         "a_mot_de_passe": bool(g.current_user.password_hash),
-        "calcul_minutes_mois": round(secondes_du_mois(g.current_user.id) / 60, 1),
-        "calcul_max_minutes_mois": current_app.config.get("CALCUL_MAX_MINUTES_PAR_MOIS", 0),
+        "calcul_minutes_mois": round(secondes_du_mois(uid) / 60, 1),
+        "calcul_max_minutes_mois": lim["minutes_mois"],
+        "formule": {
+            "cle": lim["formule"],
+            "nom": lim["nom"],
+            "fin": abo.fin.isoformat() if abo else None,
+            "projets": Dataset.query.filter_by(uploaded_by=uid).count(),
+            "projets_max": lim["projets"],
+            "fichier_max_mo": lim["fichier_mo"],
+            "calculs_simultanes": lim["calculs_simultanes"],
+            "auto_complet": lim["auto_complet"],
+        },
     })
 
 
@@ -225,6 +240,10 @@ def supprimer_compte():
     UserScript.query.filter_by(user_id=user.id).delete()
     from app.models.calcul import Calcul
     Calcul.query.filter_by(user_id=user.id).delete()
+    from app.models.abonnement import Abonnement
+    Abonnement.query.filter_by(user_id=user.id).delete()
+    from app.models.paiement import Paiement
+    Paiement.query.filter_by(user_id=user.id).delete()
     LoginCode.query.filter_by(email=user.email).delete()
     for espace in Workspace.query.filter_by(owner_id=user.id).all():
         db.session.delete(espace)

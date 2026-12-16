@@ -9,3 +9,5 @@ from app.models.extension import UserScript
 from app.models.marketplace import MarketplaceItem
 from app.models.login_code import LoginCode
 from app.models.calcul import Calcul
+from app.models.abonnement import Abonnement
+from app.models.paiement import Paiement
