@@ -33,11 +33,25 @@ const PRESENTATION: Record<string, { glyph: GlyphName; name?: string; detail?: s
   timeseries_multivariate: { glyph: 'forecast', name: 'Séries multivariées' },
   simulation: { glyph: 'regression', name: 'Simulation / prédiction' },
   scenarios: { glyph: 'tornado', name: 'Scénarios' },
+  bootstrap: { glyph: 'histogram', name: 'Intervalle (bootstrap)' },
+  outliers: { glyph: 'boxplots', name: 'Valeurs atypiques' },
+  testNormality: { glyph: 'histogram', name: 'Normalité' },
+  granger: { glyph: 'forecast', name: 'Causalité de Granger' },
+  cointegration: { glyph: 'forecast', name: 'Cointégration' },
+  chowTest: { glyph: 'forecast', name: 'Rupture (Chow)' },
+  tsDecomposition: { glyph: 'forecast', name: 'Saisonnalité (STL)' },
+  garch: { glyph: 'forecast', name: 'Volatilité (GARCH)' },
+  regressionDiagnostics: { glyph: 'regression', name: 'Diagnostics de régression' },
+  explainability: { glyph: 'regression', name: 'Explication (SHAP)' },
+  countModel: { glyph: 'regression', name: 'Comptage (Poisson)' },
+  clustering: { glyph: 'biplot', name: 'Groupes (k-means)' },
+  hierarchicalClustering: { glyph: 'biplot', name: 'Groupes (CAH)' },
+  manifold: { glyph: 'biplot', name: 'Projection (t-SNE)' },
 };
 
 /** « Nom (variantes) » ou « Nom — précision » → nom et sous-titre. */
 function splitLabel(label: string): { name: string; detail: string | null } {
-  const match = label.match(/^(.*?)\s*[(—]\s*(.*?)\)?$/);
+  const match = label.match(/^(.*?)\s*[(—:]\s*(.*?)\)?$/);
   return match ? { name: match[1], detail: match[2] || null } : { name: label, detail: null };
 }
 

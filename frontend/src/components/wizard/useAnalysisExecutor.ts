@@ -25,6 +25,10 @@ const ADVANCED_KEYS = new Set([
   'quantileRegression',
   'powerAnalysis',
   'equivalenceTest',
+  // Analyses de l'Atelier, avec les mêmes exécuteurs
+  'bootstrap', 'outliers', 'testNormality', 'chowTest', 'granger', 'cointegration',
+  'clustering', 'hierarchicalClustering', 'explainability', 'regressionDiagnostics',
+  'tsDecomposition', 'garch', 'countModel', 'manifold',
 ]);
 
 export interface ExecuteAnalysisOptions {
