@@ -31,6 +31,10 @@ def loader(dataset_name: str) -> CodeBlock:
     return CodeBlock(
         imports=[TIDY, package],
         body=[
+            "# Les paquets charges apres le tidyverse (MASS, randomForest...) masquent",
+            "# certaines fonctions de dplyr : on les retablit.",
+            "select <- dplyr::select; filter <- dplyr::filter; combine <- dplyr::combine",
+            "",
             "# Chargement du jeu de donnees",
             f"df <- {call}",
             'cat(sprintf("Dataset : %d lignes, %d colonnes\\n", nrow(df), ncol(df)))',
