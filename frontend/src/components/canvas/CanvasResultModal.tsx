@@ -312,7 +312,7 @@ export default function CanvasResultModal(props: CanvasResultModalProps) {
       <CodeViewerModal
         isOpen={showCodeModal}
         onClose={() => setShowCodeModal(false)}
-        title={`Code Source Reproductible — ${nodeTitle}`}
+        title={`Code source reproductible — ${nodeTitle}`}
         pythonCode={pyCode}
         rCode={rCode}
       />

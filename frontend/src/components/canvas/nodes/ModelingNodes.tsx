@@ -15,24 +15,24 @@ export function RegressionNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
     <NodeShell id={id} data={data} color="#8b5cf6" icon={TrendingUp} title="Régression" hasInput>
       <div>
         <NodeLabel>Cible (variable numérique)</NodeLabel>
-        <NodeColumnSelect name="targetCol" placeholder="-- Variable Cible --" value={(data.targetCol as string) || ''} onChange={handleChange} columns={columns} />
+        <NodeColumnSelect name="targetCol" placeholder="-- Variable cible --" value={(data.targetCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
       <div>
         <NodeLabel>Algorithmes</NodeLabel>
         <NodeSelect name="models" value={(data.models as string) || 'auto'} onChange={handleChange}>
           <option value="auto">Compétitif (tous les 12 modèles)</option>
-          <option value="linear_regression">Régression Linéaire (OLS)</option>
+          <option value="linear_regression">Régression linéaire (OLS)</option>
           <option value="ridge">Ridge (L2)</option>
           <option value="lasso">Lasso (L1)</option>
           <option value="elasticnet">ElasticNet</option>
-          <option value="polynomial_regression">Régression Polynomiale</option>
-          <option value="decision_tree">Arbre de Décision</option>
+          <option value="polynomial_regression">Régression polynomiale</option>
+          <option value="decision_tree">Arbre de décision</option>
           <option value="random_forest">Random Forest</option>
           <option value="gradient_boosting">Gradient Boosting</option>
           <option value="xgboost">XGBoost</option>
           <option value="lightgbm">LightGBM</option>
           <option value="svr">SVR (SVM Régression)</option>
-          <option value="knn">K-Plus Proches Voisins (KNN)</option>
+          <option value="knn">K-Plus proches voisins (KNN)</option>
         </NodeSelect>
       </div>
       <div className="flex items-center justify-between pt-1">
@@ -60,11 +60,11 @@ export function RegressionNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
         <NodeCollapsible title="Hyperparamètres">
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <NodeLabel>Max Depth</NodeLabel>
+              <NodeLabel>Max depth</NodeLabel>
               <NodeNumberInput name="maxDepth" placeholder="auto" value={(data.maxDepth as string) || ''} onChange={handleChange} min={1} max={50} />
             </div>
             <div>
-              <NodeLabel>Min Split</NodeLabel>
+              <NodeLabel>Min split</NodeLabel>
               <NodeNumberInput name="minSamplesSplit" placeholder="2" value={(data.minSamplesSplit as string) || ''} onChange={handleChange} min={2} max={100} />
             </div>
           </div>
@@ -92,23 +92,23 @@ export function ClassificationNode({ id, data }: NodeProps<Node<CanvasNodeData>>
     <NodeShell id={id} data={data} color="#8b5cf6" icon={Target} title="Classification" hasInput>
       <div>
         <NodeLabel>Cible (variable catégorielle)</NodeLabel>
-        <NodeColumnSelect name="targetCol" placeholder="-- Variable Cible --" value={(data.targetCol as string) || ''} onChange={handleChange} columns={columns} />
+        <NodeColumnSelect name="targetCol" placeholder="-- Variable cible --" value={(data.targetCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
       <div>
         <NodeLabel>Algorithmes</NodeLabel>
         <NodeSelect name="models" value={(data.models as string) || 'auto'} onChange={handleChange}>
           <option value="auto">Compétitif (tous les 11 modèles)</option>
-          <option value="logistic_regression">Régression Logistique</option>
-          <option value="decision_tree">Arbre de Décision</option>
+          <option value="logistic_regression">Régression logistique</option>
+          <option value="decision_tree">Arbre de décision</option>
           <option value="random_forest">Random Forest</option>
           <option value="gradient_boosting">Gradient Boosting</option>
           <option value="adaboost">AdaBoost</option>
           <option value="xgboost">XGBoost</option>
           <option value="lightgbm">LightGBM</option>
           <option value="svm">Support Vector Machine (SVM)</option>
-          <option value="knn">K-Plus Proches Voisins (KNN)</option>
-          <option value="lda">Analyse Discriminante Linéaire (LDA)</option>
-          <option value="qda">Analyse Discriminante Quadratique (QDA)</option>
+          <option value="knn">K-Plus proches voisins (KNN)</option>
+          <option value="lda">Analyse discriminante linéaire (LDA)</option>
+          <option value="qda">Analyse discriminante quadratique (QDA)</option>
         </NodeSelect>
       </div>
       <div className="flex items-center justify-between pt-1">
@@ -146,11 +146,11 @@ export function ClassificationNode({ id, data }: NodeProps<Node<CanvasNodeData>>
         <NodeCollapsible title="Hyperparamètres">
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <NodeLabel>Max Depth</NodeLabel>
+              <NodeLabel>Max depth</NodeLabel>
               <NodeNumberInput name="maxDepth" placeholder="auto" value={(data.maxDepth as string) || ''} onChange={handleChange} min={1} max={50} />
             </div>
             <div>
-              <NodeLabel>Min Split</NodeLabel>
+              <NodeLabel>Min split</NodeLabel>
               <NodeNumberInput name="minSamplesSplit" placeholder="2" value={(data.minSamplesSplit as string) || ''} onChange={handleChange} min={2} max={100} />
             </div>
           </div>
@@ -178,8 +178,8 @@ export function ExplainabilityNode({ id, data }: NodeProps<Node<CanvasNodeData>>
         Calcul des valeurs SHAP (Tree/Kernel Explainer) pour l'importance et l'impact local des variables.
       </div>
       <div>
-        <NodeLabel>Variable Cible</NodeLabel>
-        <NodeColumnSelect name="targetCol" placeholder="-- Variable Cible --" value={(data.targetCol as string) || ''} onChange={handleChange} columns={columns} />
+        <NodeLabel>Variable cible</NodeLabel>
+        <NodeColumnSelect name="targetCol" placeholder="-- Variable cible --" value={(data.targetCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
     </NodeShell>
   );

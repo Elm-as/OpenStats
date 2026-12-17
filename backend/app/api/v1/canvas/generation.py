@@ -120,8 +120,8 @@ def generate_canvas_from_recipe(dataset_id=None):
     ]
 
     STEP_NODE_MAP = {
-        "clean": {"type": "cleaning", "label": "Nettoyage Automatique", "layer": 1, "y": 250},
-        "descriptive": {"type": "descriptiveNumeric", "label": "Statistiques Descriptives", "layer": 2, "y": 80},
+        "clean": {"type": "cleaning", "label": "Nettoyage automatique", "layer": 1, "y": 250},
+        "descriptive": {"type": "descriptiveNumeric", "label": "Statistiques descriptives", "layer": 2, "y": 80},
         "correlations": {"type": "correlation", "label": "Matrice de Corrélation", "layer": 2, "y": 180},
         "vif": {"type": "vif", "label": "VIF & Multicolinéarité", "layer": 2, "y": 280},
         "timeseries_stationarity": {"type": "testStationarity", "label": "Tests de Stationnarité (ADF/KPSS)", "layer": 2, "y": 200},

@@ -141,11 +141,11 @@ export function TestAnovaNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
       </div>
       <div>
         <NodeLabel>Variable de groupement</NodeLabel>
-        <NodeColumnSelect name="groupCol" placeholder="-- Variable Groupe --" value={(data.groupCol as string) || ''} onChange={handleChange} columns={columns} columnTypes={columnTypes} />
+        <NodeColumnSelect name="groupCol" placeholder="-- Variable groupe --" value={(data.groupCol as string) || ''} onChange={handleChange} columns={columns} columnTypes={columnTypes} />
       </div>
       <div>
         <NodeLabel>Variable numérique</NodeLabel>
-        <NodeColumnSelect name="valueCol" placeholder="-- Variable Valeur --" value={(data.valueCol as string) || ''} onChange={handleChange} columns={numericCols} columnTypes={columnTypes} />
+        <NodeColumnSelect name="valueCol" placeholder="-- Variable valeur --" value={(data.valueCol as string) || ''} onChange={handleChange} columns={numericCols} columnTypes={columnTypes} />
       </div>
     </NodeShell>
   );

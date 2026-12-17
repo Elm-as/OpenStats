@@ -19,7 +19,7 @@ export function SqlFullscreenModal(props: SqlFullscreenModalProps) {
           <div className="flex items-center gap-2">
             <Database size={18} className="text-blue-400" />
             <h3 className="text-base font-bold text-surface-100">
-              Éditeur SQL Plein Écran
+              Éditeur SQL Plein écran
             </h3>
           </div>
           <button

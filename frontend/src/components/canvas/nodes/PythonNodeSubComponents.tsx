@@ -19,7 +19,7 @@ export function PythonFullscreenModal(props: PythonFullscreenModalProps) {
           <div className="flex items-center gap-2">
             <TerminalSquare size={18} className="text-amber-400" />
             <h3 className="text-base font-bold text-surface-100">
-              Éditeur Python Plein Écran
+              Éditeur Python plein écran
             </h3>
           </div>
           <button
@@ -87,7 +87,7 @@ export function getDynamicPythonSnippets(
       category: 'Agrégation',
     },
     {
-      title: `Normalisation Min-Max (${num1})`,
+      title: `Normalisation min-Max (${num1})`,
       description: `Met à l'échelle la variable entre 0 et 1`,
       code: `min_val = df['${num1}'].min()\nmax_val = df['${num1}'].max()\ndf['${num1}_norm'] = (df['${num1}'] - min_val) / (max_val - min_val)`,
       category: 'Transformation',

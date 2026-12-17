@@ -79,7 +79,7 @@ export function usePipelineSelection(profile: any) {
         new Set(['clean', 'descriptive', 'correlations', 'pca', 'manifold', 'insights', 'report'])
       );
       setSmartFeedback(
-        "Mode Exploration activé : focalisé sur les statistiques descriptives, corrélations et l'analyse factorielle (ACP)."
+        "Mode exploration activé : focalisé sur les statistiques descriptives, corrélations et l'analyse factorielle (ACP)."
       );
       return;
     }
@@ -110,7 +110,7 @@ export function usePipelineSelection(profile: any) {
         ])
       );
       setSmartFeedback(
-        `Cible catégorielle détectée ('${col}'). Activation automatique du pipeline de Classification Supervisée.`
+        `Cible catégorielle détectée ('${col}'). Activation automatique du pipeline de Classification supervisée.`
       );
     } else if (isPanel) {
       // Empiler les entites sur les memes dates pour un ARIMA n'a pas de sens :
@@ -155,7 +155,7 @@ export function usePipelineSelection(profile: any) {
         ])
       );
       setSmartFeedback(
-        `Structure temporelle détectée avec '${profile?.temporal_cols?.[0]}'. Intégration de Stationnarité, Cointégration, ARIMA et VAR/VECM.`
+        `Structure temporelle détectée avec '${profile?.temporal_cols?.[0]}'. Intégration de stationnarité, Cointégration, ARIMA et VAR/VECM.`
       );
     } else {
       setSelectedTaskType('regression');
@@ -201,7 +201,7 @@ export function usePipelineSelection(profile: any) {
           'report',
         ])
       );
-      setSmartFeedback('Mode Séries Temporelles sélectionné : stationnarité, cointégration et prévisions activées.');
+      setSmartFeedback('Mode séries temporelles sélectionné : stationnarité, cointégration et prévisions activées.');
     } else if (mode === 'classification') {
       setSelectedAnalyses(
         new Set([
@@ -215,7 +215,7 @@ export function usePipelineSelection(profile: any) {
           'report',
         ])
       );
-      setSmartFeedback('Mode Classification sélectionné : modèles logistiques, arbres et ROC/AUC.');
+      setSmartFeedback('Mode classification sélectionné : modèles logistiques, arbres et ROC/AUC.');
     } else if (mode === 'regression') {
       setSelectedAnalyses(
         new Set([
@@ -231,12 +231,12 @@ export function usePipelineSelection(profile: any) {
           'report',
         ])
       );
-      setSmartFeedback('Mode Régression sélectionné : régularisation Ridge/Lasso, Random Forest, VIF et résidus.');
+      setSmartFeedback('Mode régression sélectionné : régularisation Ridge/Lasso, Random Forest, VIF et résidus.');
     } else if (mode === 'exploration') {
       setSelectedAnalyses(
         new Set(['clean', 'descriptive', 'correlations', 'pca', 'manifold', 'insights', 'report'])
       );
-      setSmartFeedback('Mode Exploration sans cible : réduction de dimensions (ACP) et clustering.');
+      setSmartFeedback('Mode exploration sans cible : réduction de dimensions (ACP) et clustering.');
     }
   };
 

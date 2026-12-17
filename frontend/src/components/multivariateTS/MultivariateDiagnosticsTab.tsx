@@ -81,7 +81,7 @@ export function MultivariateDiagnosticsTab(props: MultivariateDiagnosticsTabProp
       <div className="ui-panel p-4">
         <h4 className="font-semibold text-[var(--ui-text)] mb-3 flex items-center gap-2 text-sm">
           <CheckCircle2 className="w-4 h-4 text-accent-400" />
-          Diagnostics des Résidus
+          Diagnostics des résidus
         </h4>
 
         {!currentModel.diagnostics ? (
@@ -108,8 +108,8 @@ export function MultivariateDiagnosticsTab(props: MultivariateDiagnosticsTabProp
               >
                 Verdict :{' '}
                 {currentModel.diagnostics.summary.model_adequate
-                  ? 'Modèle Adéquat'
-                  : 'Modèle Inadéquat'}
+                  ? 'Modèle adéquat'
+                  : 'Modèle inadéquat'}
               </h5>
               <p className="ui-t-secondary mb-2">
                 {currentModel.diagnostics.summary.interpretation}

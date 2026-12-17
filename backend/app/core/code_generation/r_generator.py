@@ -233,7 +233,7 @@ def generate_node_r_code(
         if include_imports:
             lines.extend(["library(vars)", ""])
         lines.extend([
-            "# Séries Temporelles Multivariées (VAR)",
+            "# Séries temporelles multivariées (VAR)",
             "num_data <- df %>% select(where(is.numeric)) %>% drop_na()",
             "if (ncol(num_data) >= 2) {",
             "  var_fit <- vars::VAR(num_data, p = 2, type = 'const')",

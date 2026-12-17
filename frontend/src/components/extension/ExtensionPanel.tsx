@@ -47,7 +47,7 @@ export default function ExtensionPanel({ datasetId }: Props) {
   const toast = useToast();
 
   const [code, setCode] = useState(DEFAULT_SCRIPT);
-  const [name, setName] = useState('Nouvelle Analyse');
+  const [name, setName] = useState('Nouvelle analyse');
   const [description, setDescription] = useState('');
   const [output, setOutput] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);

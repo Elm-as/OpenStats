@@ -273,7 +273,7 @@ function DnDFlow() {
             setSelectedResultNode({
               id: 'global_report',
               type: 'global',
-              title: 'Rapport Global du Pipeline',
+              title: 'Rapport global du pipeline',
               result: pipeline.pipelineResults,
             })
           }
@@ -307,7 +307,7 @@ function DnDFlow() {
         <CodeViewerModal
           isOpen={exporter.showGlobalCodeModal}
           onClose={() => exporter.setShowGlobalCodeModal(false)}
-          title="Script Pipeline Canvas Complet (Python & R)"
+          title="Script pipeline Canvas complet (Python & R)"
           pythonCode={exporter.pythonCode}
           rCode={exporter.rCode}
           onExportNotebook={exporter.handleExportNotebook}

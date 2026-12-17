@@ -19,7 +19,7 @@ export const StatisticalTestsResultView = ({
 }) => {
   if (nodeType === 'testNormality' && resultData.tests) {
     return (
-      <Section title="Test de Normalité (Shapiro-Wilk)" icon={Activity} color="#ef4444">
+      <Section title="Test de normalité (Shapiro-Wilk)" icon={Activity} color="#ef4444">
         <DataTable
           headers={['Colonne', 'Statistique W', 'p-value', 'Conclusion']}
           rows={resultData.tests.map((t: any) => [
@@ -215,9 +215,9 @@ export const BootstrapResultView = ({ resultData }: { resultData: any }) => {
         <SummaryStrip
           items={[
             { label: 'Estimation', value: resultData.point_estimate },
-            { label: 'Borne Inf (2.5%)', value: resultData.ci_lower },
-            { label: 'Borne Sup (97.5%)', value: resultData.ci_upper },
-            { label: 'Erreur Type (SE)', value: resultData.se },
+            { label: 'Borne inf (2.5%)', value: resultData.ci_lower },
+            { label: 'Borne sup (97.5%)', value: resultData.ci_upper },
+            { label: 'Erreur type (SE)', value: resultData.se },
           ]}
         />
       </Section>
@@ -238,12 +238,12 @@ export const CausalResultView = ({ resultData }: { resultData: any }) => {
 
   return (
     <div className="space-y-4">
-      <Section title={`Inférence Causale (${resultData.method})`} icon={GitCompare} color="#0284c7">
+      <Section title={`Inférence causale (${resultData.method})`} icon={GitCompare} color="#0284c7">
         <SummaryStrip
           items={[
             { label: 'Traitement (X)', value: resultData.treatment_column },
             { label: 'Résultat (Y)', value: resultData.outcome_column },
-            { label: isPsm ? 'Effet Traitement (ATT)' : 'Effet Causal / Coef', value: effect !== undefined ? Number(effect).toFixed(4) : '—' },
+            { label: isPsm ? 'Effet traitement (ATT)' : 'Effet causal / Coef', value: effect !== undefined ? Number(effect).toFixed(4) : '—' },
             {
               label: 'p-value',
               value: resultData.p_value,
@@ -256,15 +256,15 @@ export const CausalResultView = ({ resultData }: { resultData: any }) => {
       {isPsm && (
         <SummaryStrip
           items={[
-            { label: 'Paires Appariées (1:1)', value: resultData.n_matched_pairs },
-            { label: 'Traités Totaux', value: resultData.n_treated_total },
-            { label: 'Témoins Totaux', value: resultData.n_control_total },
+            { label: 'Paires appariées (1:1)', value: resultData.n_matched_pairs },
+            { label: 'Traités totaux', value: resultData.n_treated_total },
+            { label: 'Témoins totaux', value: resultData.n_control_total },
           ]}
         />
       )}
 
       {lovePlot.length > 0 && (
-        <Section title="Diagnostic de Balance des Covariables (Love Plot)" icon={GitCompare} color="#0284c7">
+        <Section title="Diagnostic de balance des covariables (Love Plot)" icon={GitCompare} color="#0284c7">
           <div className="mb-4">
             <PlotlyChart
               data={[

@@ -90,31 +90,31 @@ export function fmtMetric(val: number | undefined | null): string {
 
 export function getModelsForType(analysisKey: string) {
   const regression = [
-    { key: 'linear_regression', label: 'Régression Linéaire (OLS)' },
+    { key: 'linear_regression', label: 'Régression linéaire (OLS)' },
     { key: 'ridge', label: 'Ridge (L2)' },
     { key: 'lasso', label: 'Lasso (L1)' },
     { key: 'elasticnet', label: 'ElasticNet' },
-    { key: 'polynomial_regression', label: 'Régression Polynomiale' },
-    { key: 'decision_tree', label: 'Arbre de Décision' },
+    { key: 'polynomial_regression', label: 'Régression polynomiale' },
+    { key: 'decision_tree', label: 'Arbre de décision' },
     { key: 'random_forest', label: 'Random Forest' },
     { key: 'gradient_boosting', label: 'Gradient Boosting' },
     { key: 'xgboost', label: 'XGBoost' },
     { key: 'lightgbm', label: 'LightGBM' },
     { key: 'svr', label: 'SVR (SVM Régression)' },
-    { key: 'knn', label: 'K-Plus Proches Voisins' },
+    { key: 'knn', label: 'K-Plus proches voisins' },
   ];
   const classification = [
-    { key: 'logistic_regression', label: 'Régression Logistique' },
-    { key: 'decision_tree', label: 'Arbre de Décision' },
+    { key: 'logistic_regression', label: 'Régression logistique' },
+    { key: 'decision_tree', label: 'Arbre de décision' },
     { key: 'random_forest', label: 'Random Forest' },
     { key: 'gradient_boosting', label: 'Gradient Boosting' },
     { key: 'adaboost', label: 'AdaBoost' },
     { key: 'xgboost', label: 'XGBoost' },
     { key: 'lightgbm', label: 'LightGBM' },
     { key: 'svm', label: 'Support Vector Machine (SVM)' },
-    { key: 'knn', label: 'K-Plus Proches Voisins' },
-    { key: 'lda', label: 'Analyse Discriminante Linéaire (LDA)' },
-    { key: 'qda', label: 'Analyse Discriminante Quadratique (QDA)' },
+    { key: 'knn', label: 'K-Plus proches voisins' },
+    { key: 'lda', label: 'Analyse discriminante linéaire (LDA)' },
+    { key: 'qda', label: 'Analyse discriminante quadratique (QDA)' },
   ];
   return analysisKey === 'modeling_regression' ? regression : classification;
 }

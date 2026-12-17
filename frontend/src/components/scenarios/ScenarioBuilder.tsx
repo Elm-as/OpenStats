@@ -201,7 +201,7 @@ export default function ScenarioBuilder({ datasetId, onBack }: Props) {
       {activeTab === 'tornado' && (
         <Card>
           <div className="mb-3">
-            <h4 className="text-strong text-sm font-semibold">Diagramme Tornado (±1σ)</h4>
+            <h4 className="text-strong text-sm font-semibold">Diagramme tornado (±1σ)</h4>
           </div>
           <Button
             onClick={handleTornado}

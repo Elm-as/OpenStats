@@ -28,7 +28,7 @@ export function PipelineStepOptions({
             </label>
             <div className="flex flex-wrap gap-2">
               {[
-                { key: 'linear_regression', label: 'Régression Linéaire' },
+                { key: 'linear_regression', label: 'Régression linéaire' },
                 { key: 'ridge', label: 'Ridge (L2)' },
                 { key: 'lasso', label: 'Lasso (L1)' },
                 { key: 'random_forest', label: 'Random Forest' },
@@ -64,7 +64,7 @@ export function PipelineStepOptions({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
               <label className="text-[10px] font-bold text-surface-400 block mb-1">
-                Stratégie de Validation
+                Stratégie de validation
               </label>
               <div className="flex gap-2">
                 <button
@@ -94,7 +94,7 @@ export function PipelineStepOptions({
 
             <div>
               <label className="text-[10px] font-bold text-surface-400 block mb-1">
-                Nombre de Folds
+                Nombre de folds
               </label>
               <div className="flex gap-2">
                 {[3, 5, 10].map(f => (
@@ -154,7 +154,7 @@ export function PipelineStepOptions({
                 { key: 'auto', label: 'Auto-sélection' },
                 { key: 'var', label: 'VAR (Vecteur Auto-régressif)' },
                 { key: 'vecm', label: 'VECM (Cointégration)' },
-                { key: 'ardl', label: 'ARDL (Ordres Mixtes)' },
+                { key: 'ardl', label: 'ARDL (Ordres mixtes)' },
               ].map(m => (
                 <button
                   key={m.key}

@@ -88,7 +88,7 @@ export function ExtensionSidebar(props: ExtensionSidebarProps) {
         <div className="p-3.5 border-b border-white/10 flex items-center gap-2">
           <History className="w-4 h-4 text-surface-400" />
           <h3 className="font-bold text-surface-100 text-xs">
-            Mes Sauvegardes
+            Mes sauvegardes
           </h3>
         </div>
         <div className="p-2 space-y-1">

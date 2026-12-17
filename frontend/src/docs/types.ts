@@ -30,8 +30,8 @@ export const ANALYSES_CATEGORIES = [
   { id: 'tests', label: 'Tests d\'Hypothèses' },
   { id: 'modeling', label: 'Régression & ML' },
   { id: 'clustering', label: 'Clustering & Segmentation' },
-  { id: 'timeseries', label: 'Séries Temporelles' },
-  { id: 'factorielle', label: 'Réduction de Dimension (ACP)' },
+  { id: 'timeseries', label: 'Séries temporelles' },
+  { id: 'factorielle', label: 'Réduction de dimension (ACP)' },
   { id: 'simulation', label: 'Simulation & Risque' },
   { id: 'methodologie', label: 'Méthodologie & Fiabilité' },
 ];

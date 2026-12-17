@@ -23,8 +23,8 @@ const DEFAULT_STEPS: PipelineStep[] = [
 
 const AVAILABLE_STEPS = [
   { value: 'deduplication', label: 'Déduplication' },
-  { value: 'missing_values', label: 'Valeurs Manquantes' },
-  { value: 'outliers', label: 'Valeurs Aberrantes' },
+  { value: 'missing_values', label: 'Valeurs manquantes' },
+  { value: 'outliers', label: 'Valeurs aberrantes' },
   { value: 'normalization', label: 'Normalisation' },
   { value: 'encoding', label: 'Encodage (One-Hot)' },
 ];
@@ -208,7 +208,7 @@ export default function DataPrepPanel({ datasetId }: Props) {
               ) : (
                 <>
                   <Wand2 className="w-4 h-4" />
-                  Créer et Appliquer
+                  Créer et appliquer
                 </>
               )}
             </button>
