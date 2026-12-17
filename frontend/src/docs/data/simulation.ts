@@ -3,9 +3,9 @@ import { AnalysisDoc } from '../types';
 export const SIMULATION_ANALYSES: AnalysisDoc[] = [
   {
     id: 'single-prediction-simulation',
-    title: 'Simulation / Prédiction de Modèle',
+    title: 'Simulation et prédiction d\'un modèle',
     category: 'simulation',
-    categoryLabel: 'Simulation & Prédiction',
+    categoryLabel: 'Simulation et prédiction',
     summary: 'Prédisez les valeurs de la variable cible en saisissant manuellement ou de manière dynamique les valeurs des variables explicatives. Prérequis : Modèle préalablement entraîné.',
     useCase: 'Calculer instantanément l\'estimation du prix d\'un bien ou le risque d\'impayé pour un nouveau dossier client.',
     assumptions: ['Les valeurs d\'entrée saisies doivent respecter la plage de validité des données d\'entraînement'],
@@ -33,9 +33,9 @@ export const SIMULATION_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'advanced-scenarios-simulation',
-    title: 'Scénarios & Simulation Avancée (Tornado Chart, Sensibilité, Monte Carlo, Stress Test)',
+    title: 'Scénarios et simulation avancée (tornado, sensibilité, Monte Carlo, stress test)',
     category: 'simulation',
-    categoryLabel: 'Simulation & Risque',
+    categoryLabel: 'Simulation et risque',
     summary: 'Analyse d\'impact globale par Tornado chart, analyse de sensibilité uni/bivariée, tirages stochastiques Monte Carlo et Stress-Testing de scénarios de crise. Prérequis : Modèle entraîné.',
     useCase: 'Identifier les variables prédictives les plus critiques et évaluer la résistance du business plan face à un choc macroéconomique majeur.',
     assumptions: ['Définition correcte des lois de probabilité a priori (Normale, Uniforme, PERT, Triangulaire) pour Monte Carlo'],

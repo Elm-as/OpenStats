@@ -3,9 +3,9 @@ import { AnalysisDoc } from '../types';
 export const TIMESERIES_ANALYSES: AnalysisDoc[] = [
   {
     id: 'univariate-timeseries-suite',
-    title: 'Séries Temporelles Univariées (ARIMA / SARIMA / Holt-Winters & Décomposition)',
+    title: 'Séries temporelles univariées (ARIMA, SARIMA, Holt-Winters, décomposition)',
     category: 'timeseries',
-    categoryLabel: 'Séries Temporelles',
+    categoryLabel: 'Séries temporelles',
     summary: 'Décomposition STL (tendance, saisonnalité, résidus), tests de stationnarité, modélisation ARIMA / SARIMA / Holt-Winters et prévisions. Nécessite : 1 variable temporelle ET 1 variable numérique.',
     useCase: 'Décomposer et prédire les ventes mensuelles, la demande d\'électricité ou le nombre de passagers aériens.',
     assumptions: [
@@ -47,9 +47,9 @@ export const TIMESERIES_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'multivariate-timeseries-suite',
-    title: 'Séries Temporelles Multivariées (VAR / VECM / Johansen / Granger / IRF / FEVD)',
+    title: 'Séries temporelles multivariées (VAR, VECM, Johansen, Granger, IRF, FEVD)',
     category: 'timeseries',
-    categoryLabel: 'Économétrie & Séries Temporelles',
+    categoryLabel: 'Économétrie et séries temporelles',
     summary: 'Modélisation VAR/VECM, test de causalité au sens de Granger, cointégration de Johansen, Fonctions de Réponse Impulsionnelle (IRF) et Décomposition de Variance (FEVD). Nécessite : 1 variable temporelle ET >= 2 variables numériques.',
     useCase: 'Analyser les interactions complexes entre masse monétaire, inflation, taux d\'intérêt et croissance du PIB.',
     assumptions: [
@@ -90,9 +90,9 @@ export const TIMESERIES_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'garch-volatility',
-    title: 'Modèle GARCH(1,1) de Volatilité',
+    title: 'Modèle GARCH(1,1) de volatilité',
     category: 'timeseries',
-    categoryLabel: 'Économétrie & Séries Temporelles',
+    categoryLabel: 'Économétrie et séries temporelles',
     summary: 'Modélise le phénomène d\'agrégation de volatilité (volatility clustering) où les périodes de forte variance succèdent aux périodes stables.',
     useCase: 'Estimer la variance conditionnelle quotidienne des rendements boursiers ou des cours du cacao.',
     assumptions: ['Rendements stationnaires à moyenne nulle ou constante', 'Absence d\'autocorrélation dans les rendements mais présence dans les carrés des rendements'],

@@ -3,9 +3,9 @@ import { AnalysisDoc } from '../types';
 export const DESCRIPTIVE_ANALYSES: AnalysisDoc[] = [
   {
     id: 'mean-std-skewness',
-    title: 'Statistiques Descriptives (Numériques)',
+    title: 'Statistiques descriptives (variables numériques)',
     category: 'descriptive',
-    categoryLabel: 'Statistiques Descriptives',
+    categoryLabel: 'Statistiques descriptives',
     summary: 'Synthétise la tendance centrale (moyenne, médiane), la dispersion (écart-type, variance, IQR) et la forme (asymétrie/skewness, aplatissement/kurtosis) d\'une variable numérique.',
     useCase: 'Comprendre le profil de distribution de données financières, de ventes ou de mesures physiques avant tout traitement. Prérequis : >= 1 variable numérique.',
     assumptions: ['Données quantitatives continues ou discrètes', 'Pas de valeurs manquantes non traitées'],
@@ -126,7 +126,7 @@ export const DESCRIPTIVE_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'vif-multicollinearity',
-    title: 'Facteur d\'Inflation de la Variance (VIF)',
+    title: 'Facteur d\'inflation de la variance (VIF)',
     category: 'descriptive',
     categoryLabel: 'Diagnostics',
     summary: 'Détecte la redondance et la colinéarité excessive entre les variables explicatives. Prérequis : >= 2 variables numériques.',
@@ -157,7 +157,7 @@ export const DESCRIPTIVE_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'data-transformations',
-    title: 'Transformations de Données (Log, Z-Score, Box-Cox, Winsorisation)',
+    title: 'Transformations de données (log, z-score, Box-Cox, winsorisation)',
     category: 'descriptive',
     categoryLabel: 'Transformations',
     summary: 'Corrige l\'asymétrie, réduit l\'impact des outliers et normalise les échelles de variables numériques. Prérequis : >= 1 variable numérique.',

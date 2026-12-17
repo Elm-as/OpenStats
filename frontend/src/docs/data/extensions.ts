@@ -3,7 +3,7 @@ import { AnalysisDoc } from '../types';
 export const EXTENSIONS_ANALYSES: AnalysisDoc[] = [
   {
     id: 'chart-builder-custom',
-    title: 'Constructeur de Graphiques Personnalisés',
+    title: 'Constructeur de graphiques personnalisés',
     category: 'descriptive',
     categoryLabel: 'Visualisation',
     summary: 'Générez des graphiques haute définition entièrement configurables : courbes, histogrammes, boxplots, nuages de points (scatter), barres et heatmaps. Prérequis : >= 1 variable.',
@@ -33,7 +33,7 @@ export const EXTENSIONS_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'ai-python-script-extensions',
-    title: 'Extensions & Scripts IA (Python & R)',
+    title: 'Extensions et scripts IA (Python et R)',
     category: 'simulation',
     categoryLabel: 'Extensions IA',
     summary: 'Concevez et exécutez vos propres méthodes d\'analyse personnalisées en Python ou R. Idéal pour répondre à des besoins métier spécifiques non couvers par défaut. Prérequis : Compte actif.',

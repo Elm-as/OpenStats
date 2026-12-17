@@ -3,9 +3,9 @@ import { AnalysisDoc } from '../types';
 export const FACTORIELLE_CLUSTERING_ANALYSES: AnalysisDoc[] = [
   {
     id: 'pca-principal-component-analysis',
-    title: 'ACP — Analyse en Composantes Principales',
+    title: 'ACP : analyse en composantes principales',
     category: 'factorielle',
-    categoryLabel: 'Analyse Factorielle',
+    categoryLabel: 'Analyse factorielle',
     summary: 'Réduction de dimension pour variables numériques continues. Analyse des valeurs propres, cercle des corrélations et biplot. Prérequis : >= 2 variables numériques.',
     useCase: 'Synthétiser un ensemble de 15 ratios financiers en 2 ou 3 axes synthétiques expliquant la majeure partie de la variance.',
     assumptions: ['Variables quantitatives continues', 'Données centrées-réduites (Moyenne 0, Variance 1)'],
@@ -41,9 +41,9 @@ export const FACTORIELLE_CLUSTERING_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'ca-correspondence-analysis',
-    title: 'AFC — Analyse Factorielle des Correspondances',
+    title: 'AFC : analyse factorielle des correspondances',
     category: 'factorielle',
-    categoryLabel: 'Analyse Factorielle',
+    categoryLabel: 'Analyse factorielle',
     summary: 'Étudie les associations entre deux variables catégorielles via la décomposition d\'une table de contingence en profil-lignes et profil-colonnes. Prérequis : 2 variables catégorielles.',
     useCase: 'Visualiser les affinités entre catégories de métiers et modes de transport préférés.',
     assumptions: ['Deux variables qualitatives catégorielles', 'Table de contingence avec effectifs positifs'],
@@ -73,9 +73,9 @@ export const FACTORIELLE_CLUSTERING_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'mca-multiple-correspondence-analysis',
-    title: 'ACM — Analyse des Correspondances Multiples',
+    title: 'ACM : analyse des correspondances multiples',
     category: 'factorielle',
-    categoryLabel: 'Analyse Factorielle',
+    categoryLabel: 'Analyse factorielle',
     summary: 'Analyse factorielle pour plusieurs variables catégorielles. Analyse du nuage des modalités, ratios de corrélation η² et contributions. Prérequis : >= 2 variables catégorielles.',
     useCase: 'Découvrir la structure sous-jacente des réponses à un sondage d\'opinion composé de 20 questions à choix multiples.',
     assumptions: ['Variables exclusivement qualitatives/catégorielles', 'Données encodées sous forme de Tableau Disjonctif Complet (TDC)'],
@@ -104,9 +104,9 @@ export const FACTORIELLE_CLUSTERING_ANALYSES: AnalysisDoc[] = [
 
   {
     id: 'tsne-dbscan',
-    title: 'Projection t-SNE & Clustering DBSCAN',
+    title: 'Projection t-SNE et regroupement DBSCAN',
     category: 'clustering',
-    categoryLabel: 'Clustering Non-Linéaire',
+    categoryLabel: 'Regroupement non linéaire',
     summary: 'Combine la réduction non-linéaire de dimension t-SNE pour la visualisation 2D et le clustering fondé sur la densité DBSCAN. Prérequis : >= 2 variables numériques.',
     useCase: 'Découvrir des formes complexes de clusters non-sphériques (ex: détection de communautés ou cartographie de gènes).',
     assumptions: ['Nécessite le réglage des hyperparamètres Perplexité (t-SNE) et Epsilon / MinSamples (DBSCAN)'],
