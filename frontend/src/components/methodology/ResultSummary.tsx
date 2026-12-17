@@ -91,7 +91,7 @@ export default function ResultSummary({ stages, elapsed }: Props) {
           <span style={{ fontSize: 'var(--ui-fs-sm)', lineHeight: 1.45 }}>
             {healthy
               ? 'Aucun problème bloquant : les résultats sont interprétables.'
-              : 'Des problèmes subsistent — interpréter avec prudence.'}
+              : 'Des problèmes subsistent, interpréter avec prudence.'}
           </span>
         </div>
       </div>

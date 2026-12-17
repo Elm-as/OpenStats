@@ -57,7 +57,7 @@ export function MultivariateDiagnosticsTab(props: MultivariateDiagnosticsTabProp
         <div className="ui-panel p-4">
           <h4 className="font-semibold text-[var(--ui-text)] mb-3 flex items-center gap-2 text-sm ui-num">
             <TrendingUp className="w-4 h-4 text-accent-400" />
-            Réponses impulsionnelles (IRF) — {currentModel.irf.periods} périodes
+            Réponses impulsionnelles (IRF): {currentModel.irf.periods} périodes
           </h4>
           <IRFGrid cells={cells} title="" />
         </div>

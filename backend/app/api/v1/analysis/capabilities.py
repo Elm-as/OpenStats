@@ -136,7 +136,7 @@ def get_capabilities(dataset_id):
     })
 
     analyses.append({
-        "key": "vif", "label": "Facteur d'Inflation de la Variance (VIF)",
+        "key": "vif", "label": "Facteur d'inflation de la variance (VIF)",
         "description": "Détection de la multicolinéarité entre variables explicatives",
         "category": "diagnostic", "icon": "alert_triangle", "available": has_multi_numeric,
         "requires": "≥2 variables numériques", "applicable_columns": numeric_cols,
@@ -195,7 +195,7 @@ def get_capabilities(dataset_id):
     classification_targets = list(dict.fromkeys(grouping_cols + categorical_cols + binary_cols + all_active_cols))
 
     analyses.append({
-        "key": "modeling_regression", "label": "Modélisation prédictive — Régression",
+        "key": "modeling_regression", "label": "Modélisation prédictive : régression",
         "description": "Prédiction d'une variable numérique continue. Algorithmes : Linéaire, Ridge, Lasso, RF, XGBoost…",
         "category": "modeling", "icon": "trending_up",
         "available": len(regression_targets) >= 1 and len(all_active_cols) >= 2,
@@ -205,7 +205,7 @@ def get_capabilities(dataset_id):
     })
 
     analyses.append({
-        "key": "modeling_classification", "label": "Modélisation prédictive — Classification",
+        "key": "modeling_classification", "label": "Modélisation prédictive : classification",
         "description": "Prédiction d'une variable catégorielle ou discrète. Algorithmes : Logistique, RF, XGBoost, SVM…",
         "category": "modeling", "icon": "layers",
         "available": len(classification_targets) >= 1 and len(all_active_cols) >= 2,
@@ -251,7 +251,7 @@ def get_capabilities(dataset_id):
     })
 
     analyses.append({
-        "key": "pca", "label": "ACP — Analyse en Composantes Principales",
+        "key": "pca", "label": "ACP : analyse en composantes principales",
         "description": "Réduction de dimensions : valeurs propres, cercle des corrélations, biplot",
         "category": "factorielle", "icon": "layers", "available": has_multi_numeric,
         "requires": "≥2 variables numériques", "applicable_columns": numeric_cols,
@@ -259,7 +259,7 @@ def get_capabilities(dataset_id):
     })
 
     analyses.append({
-        "key": "ca", "label": "AFC — Analyse Factorielle des Correspondances",
+        "key": "ca", "label": "AFC : analyse factorielle des correspondances",
         "description": "Associations entre deux variables catégorielles via tableau de contingence",
         "category": "factorielle", "icon": "grid", "available": has_multi_categorical,
         "requires": "≥2 variables catégorielles",
@@ -271,7 +271,7 @@ def get_capabilities(dataset_id):
     })
 
     analyses.append({
-        "key": "mca", "label": "ACM — Analyse des Correspondances Multiples",
+        "key": "mca", "label": "ACM : analyse des correspondances multiples",
         "description": "Analyse factorielle de plusieurs variables catégorielles : nuage des modalités, η², contributions",
         "category": "factorielle", "icon": "layers", "available": has_multi_categorical,
         "requires": "≥2 variables catégorielles", "applicable_columns": categorical_cols,
@@ -287,7 +287,7 @@ def get_capabilities(dataset_id):
         pass
 
     analyses.append({
-        "key": "simulation", "label": "Simulation / Prédiction",
+        "key": "simulation", "label": "Simulation et prédiction",
         "description": "Prédisez les valeurs de la variable cible en saisissant les valeurs des variables explicatives",
         "category": "simulation", "icon": "trending_up", "available": has_model,
         "requires": "Un modèle entraîné",
@@ -313,7 +313,7 @@ def get_capabilities(dataset_id):
     })
 
     analyses.append({
-        "key": "user_extension", "label": "Extensions & Scripts",
+        "key": "user_extension", "label": "Extensions et scripts",
         "description": "Créez vos propres méthodes d'analyse en Python. Idéal pour les besoins spécifiques non couverts.",
         "category": "extension", "icon": "sparkles", "available": True,
         "requires": "Compte utilisateur actif", "applicable_columns": all_cols_list,

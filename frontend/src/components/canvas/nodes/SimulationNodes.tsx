@@ -194,7 +194,7 @@ export function SimulationNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
                         disabled={isExcluded}
                         step="any"
                         className="w-full px-2 py-1 rounded bg-black/30 border border-white/[0.08] text-surface-100 text-[11px] placeholder:text-surface-600 focus:outline-none focus:border-accent-500/50 disabled:opacity-40 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                        placeholder={`${range.min.toFixed(2)} — ${range.max.toFixed(2)}`}
+                        placeholder={`${range.min.toFixed(2)} à ${range.max.toFixed(2)}`}
                       />
                       {!isExcluded && (
                         <div className="text-[8px] text-surface-600 mt-1 flex justify-between">

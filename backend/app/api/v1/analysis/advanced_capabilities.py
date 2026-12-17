@@ -36,8 +36,8 @@ def build_advanced_capabilities(
         },
         {
             "key": "causal",
-            "label": "Inférence causale (PSM + Love Plot / DiD)",
-            "description": "Score de propension (ATT + diagramme de balance Love Plot) ou Différences-en-Différences",
+            "label": "Inférence causale (PSM + Love plot / DiD)",
+            "description": "Score de propension (ATT + diagramme de balance Love plot) ou Différences-en-Différences",
             "category": "hypothesis",
             "icon": "git_compare",
             "available": has_numeric and has_binary,
@@ -51,7 +51,7 @@ def build_advanced_capabilities(
         },
         {
             "key": "panel",
-            "label": "Économétrie de panel (Effets fixes / aléatoires & Hausman)",
+            "label": "Économétrie de panel (effets fixes / aléatoires & Hausman)",
             "description": "Estimation Within (FE) et GLS (RE), test de spécification de Hausman et coefficients",
             "category": "modeling",
             "icon": "grid",

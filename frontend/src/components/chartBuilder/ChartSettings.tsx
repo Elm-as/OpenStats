@@ -63,7 +63,7 @@ export function ChartSettings({ capabilities, state, options, onState, onOptions
               role="radio"
               aria-checked={type === chart.key}
               className="os-chart-type ui-focusable"
-              title={`${chart.label} — ${chart.desc}`}
+              title={`${chart.label}: ${chart.desc}`}
               onClick={() => onState({ chartType: chart.key as ChartType })}
             >
               <StatGlyph name={CHART_LOOK[chart.key].glyph} />

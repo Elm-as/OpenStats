@@ -67,7 +67,7 @@ export default function TimeSeriesPanel(props: Props) {
         <Card>
           <p className="text-default text-sm mb-4 ui-num">
             Analyse de <code className="text-accent-300 text-xs">{valueCol}</code> selon{' '}
-            <code className="text-accent-300 text-xs">{dateCol}</code> — horizon :{' '}
+            <code className="text-accent-300 text-xs">{dateCol}</code>, horizon :{' '}
             <Badge variant="info">{forecastSteps} pas</Badge>
           </p>
           {error && (
@@ -108,7 +108,7 @@ export default function TimeSeriesPanel(props: Props) {
       <div className="section-header">
         <div className="flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-          <h3 className="section-title">Résultats — Séries temporelles</h3>
+          <h3 className="section-title">Résultats: Séries temporelles</h3>
         </div>
         <Button variant="secondary" size="sm" onClick={onBack} icon={<ArrowLeft className="w-4 h-4" />}>
           Nouvelle analyse
@@ -140,7 +140,7 @@ export default function TimeSeriesPanel(props: Props) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {'adf' in results.stationarity && !('error' in (results.stationarity.adf as any)) && (
             <div className="ui-panel p-3.5">
-              <p className="text-xs text-muted mb-1.5">ADF — H₀ : non-stationnaire</p>
+              <p className="text-xs text-muted mb-1.5">ADF (H₀ : non-stationnaire)</p>
               <div className="ui-num text-xs space-y-1">
                 <div className="text-default">stat = <span className="text-strong">{(results.stationarity.adf as any).statistic}</span></div>
                 <div>p = <span className={(results.stationarity.adf as any).p_value < 0.05 ? 'text-emerald-400 font-bold' : 'text-red-400'}>
@@ -152,7 +152,7 @@ export default function TimeSeriesPanel(props: Props) {
           )}
           {'kpss' in results.stationarity && !('error' in (results.stationarity.kpss as any)) && (
             <div className="ui-panel p-3.5">
-              <p className="text-xs text-muted mb-1.5">KPSS — H₀ : stationnaire</p>
+              <p className="text-xs text-muted mb-1.5">KPSS (H₀ : stationnaire)</p>
               <div className="ui-num text-xs space-y-1">
                 <div className="text-default">stat = <span className="text-strong">{(results.stationarity.kpss as any).statistic}</span></div>
                 <div>p = <span className={(results.stationarity.kpss as any).p_value > 0.05 ? 'text-emerald-400 font-bold' : 'text-red-400'}>

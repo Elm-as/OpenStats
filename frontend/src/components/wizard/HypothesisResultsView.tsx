@@ -21,7 +21,7 @@ export function StationarityBadge(props: {
     all_nonstationary: {
       tone: props.cointegrationLikely ? 'info' : 'warning',
       title: props.cointegrationLikely
-        ? `${entries.length} séries I(1) — cointégration probable`
+        ? `${entries.length} séries I(1), cointégration probable`
         : 'Séries non-stationnaires I(1)',
       rec: props.cointegrationLikely ? 'VECM recommandé.' : 'ARIMA d = 1 ou VAR en différences.',
     },
@@ -98,7 +98,7 @@ export function StationarityBadge(props: {
           <strong className="ui-mono">{props.configCol}</strong> :{' '}
           {focusCol.order === 0
             ? 'stationnaire (d = 0).'
-            : `non-stationnaire I(${focusCol.order}) — ${focusCol.order} différenciation(s) recommandée(s).`}
+            : `non-stationnaire I(${focusCol.order}): ${focusCol.order} différenciation(s) recommandée(s).`}
         </p>
       )}
     </div>

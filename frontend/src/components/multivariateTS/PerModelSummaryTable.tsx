@@ -106,7 +106,7 @@ export function PerModelSummaryTable({
             if (valid.length >= 2) {
               return (
                 <div className="mt-3 p-2.5 rounded border border-emerald-500/30 bg-emerald-500/10 text-xs text-emerald-400 ui-num">
-                  <strong>Meilleur modèle (AIC) :</strong> {valid[0].label} — AIC = {valid[0].aic.toFixed(1)}
+                  <strong>Meilleur modèle (AIC) :</strong> {valid[0].label}: AIC = {valid[0].aic.toFixed(1)}
                 </div>
               );
             }

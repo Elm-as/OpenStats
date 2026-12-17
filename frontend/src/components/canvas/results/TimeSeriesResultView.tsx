@@ -205,7 +205,7 @@ export const TimeSeriesResultView = ({
     const params = resultData.garch_parameters || {};
     return (
       <div className="space-y-4">
-        <Section title={`Volatilité GARCH(1,1) — ${resultData.variable}`} icon={TrendingUp} color="#f59e0b">
+        <Section title={`Volatilité GARCH(1,1): ${resultData.variable}`} icon={TrendingUp} color="#f59e0b">
           <SummaryStrip
             items={[
               { label: 'Volatilité inconditionnelle', value: resultData.unconditional_volatility },

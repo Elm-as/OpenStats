@@ -79,7 +79,7 @@ export function useCanvasExport(props: UseCanvasExportProps) {
 
   const handleSaveTemplate = (customName?: string) => {
     if (nodes.length === 0) return;
-    const name = customName?.trim() || `Modèle (${nodes.length} blocs — ${new Date().toLocaleTimeString('fr-FR')})`;
+    const name = customName?.trim() || `Modèle (${nodes.length} blocs, ${new Date().toLocaleTimeString('fr-FR')})`;
     const cleanNodes = nodes.map(n => {
       const cleanData = { ...n.data };
       delete cleanData.runResult;
