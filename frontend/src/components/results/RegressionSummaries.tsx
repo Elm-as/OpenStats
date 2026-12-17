@@ -74,7 +74,7 @@ export function LogitSummaryView({ logitSummary }: { logitSummary: any }) {
       <header className="ui-panel-header">
         <span className="flex items-center gap-1.5" style={{ color: 'var(--ui-text)' }}>
           <Activity className="w-3.5 h-3.5" style={{ color: 'var(--ui-accent)' }} />
-          Régression logistique — Odds ratios
+          Régression logistique: Odds ratios
         </span>
         <span className="flex items-center gap-3 text-xs ui-num ui-t-muted">
           {logitSummary.pseudo_r2_mcfadden !== undefined && (

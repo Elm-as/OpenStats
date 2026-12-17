@@ -72,7 +72,7 @@ export default function MethodologyPanel({ datasetId, datasetName }: Props) {
     if (running) {
       setStatus({
         busy: true,
-        message: stages.length ? `Étape ${stages.length}/11 — ${stages[stages.length - 1].title}` : 'Démarrage',
+        message: stages.length ? `Étape ${stages.length}/11: ${stages[stages.length - 1].title}` : 'Démarrage',
         items: [{ id: 'stages', label: `${stages.length}/11 étapes` }],
       });
     } else if (done && correction) {

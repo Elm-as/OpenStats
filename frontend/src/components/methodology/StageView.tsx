@@ -170,7 +170,7 @@ export default function StageView({ stage }: { stage: Stage }) {
         >
           <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: 'var(--ui-text-muted)' }} />
           <span className="ui-t-muted" style={{ fontSize: 'var(--ui-fs-sm)' }}>
-            Étape non exécutée — les conditions n’étaient pas réunies.
+            Étape non exécutée: les conditions n’étaient pas réunies.
           </span>
         </div>
       )}

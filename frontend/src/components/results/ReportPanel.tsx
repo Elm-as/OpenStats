@@ -69,7 +69,7 @@ export default function ReportPanel({ datasetId }: Props) {
       const blob = await generateReport({
         id: datasetId,
         title,
-        organization: organization || 'OpenStats — Elmas Labs',
+        organization: organization || 'OpenStats, Elmas Labs',
       }).unwrap();
       downloadBlob(blob, `rapport_${datasetId}.pdf`);
     } catch (err) {
@@ -88,7 +88,7 @@ export default function ReportPanel({ datasetId }: Props) {
       const response = await apiFetch(`/datasets/${datasetId}/export/${fmt}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, organization: organization || 'OpenStats — Elmas Labs' }),
+        body: JSON.stringify({ title, organization: organization || 'OpenStats, Elmas Labs' }),
       });
       if (!response.ok) throw new Error((await response.text()) || 'Erreur export');
       const blob = await response.blob();

@@ -169,7 +169,7 @@ export default function SimulationPanel({ datasetId, onBack }: Props) {
                     disabled={isExcluded}
                     step="any"
                     className="ui-input w-full text-xs ui-num"
-                    placeholder={range?.type === 'numeric' ? `${range.min} — ${range.max}` : ''}
+                    placeholder={range?.type === 'numeric' ? `${range.min} à ${range.max}` : ''}
                   />
                 )}
 
@@ -245,7 +245,7 @@ export default function SimulationPanel({ datasetId, onBack }: Props) {
           </div>
 
           <div className="text-[11px] ui-t-muted border-t border-white/10 pt-2">
-            Modèle : <strong>{predictions.model_used}</strong> — Variables : {predictions.features_used.join(', ')}
+            Modèle : <strong>{predictions.model_used}</strong>, Variables : {predictions.features_used.join(', ')}
           </div>
         </div>
       )}

@@ -32,7 +32,7 @@ export const PanelResultView = ({ resultData }: { resultData: any }) => {
   return (
     <div className="space-y-5">
       <Section
-        title={`Économétrie de panel — ${resultData.target_column || ''}`}
+        title={`Économétrie de panel: ${resultData.target_column || ''}`}
         icon={Grid3x3}
         color="#d97706"
       >
@@ -64,7 +64,7 @@ export const PanelResultView = ({ resultData }: { resultData: any }) => {
       </Section>
 
       <Section
-        title={`Coefficients — ${prefereFE ? 'effets fixes (within)' : 'effets aléatoires (GLS)'}`}
+        title={`Coefficients: ${prefereFE ? 'effets fixes (within)' : 'effets aléatoires (GLS)'}`}
         icon={Layers}
         color="#0284c7"
       >

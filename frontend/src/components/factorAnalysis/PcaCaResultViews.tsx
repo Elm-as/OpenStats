@@ -68,7 +68,7 @@ export function PCAResultView({
             individuals={individualCoords}
             variables={biplotVariables}
             explainedVariance={result.explained_variance_ratio.map((v: any) => v ?? NaN)}
-            title="Biplot — Individus & Variables"
+            title="Biplot: Individus & Variables"
           />
         </div>
       )}

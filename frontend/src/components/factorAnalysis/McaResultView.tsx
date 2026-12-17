@@ -47,7 +47,7 @@ export function MCAResultView({
         <div className="flex items-center justify-between mb-3">
           <h4 className="font-semibold text-[var(--ui-text)]">Résumé ACM</h4>
           <span className="text-sm ui-num ui-t-muted">
-            {result.n_observations} obs. — {result.n_modalities} modalités —{' '}
+            {result.n_observations} obs., {result.n_modalities} modalités,{' '}
             {result.n_variables} var.
           </span>
         </div>

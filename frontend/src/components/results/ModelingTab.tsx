@@ -40,7 +40,7 @@ export function ModelingTab(props: {
         <header className="ui-panel-header">
           <span className="flex items-center gap-2" style={{ color: 'var(--ui-text)' }}>
             <Brain className="w-3.5 h-3.5" style={{ color: 'var(--ui-accent)' }} />
-            Modélisation — {problemType?.replace(/_/g, ' ')}
+            Modélisation: {problemType?.replace(/_/g, ' ')}
             {target && <span className="ui-tag ui-tag-accent ui-mono">{target}</span>}
           </span>
           {result.best_model_key && (

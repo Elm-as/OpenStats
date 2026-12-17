@@ -55,7 +55,7 @@ export function MultivariateModelsTab(props: MultivariateModelsTabProps) {
               <div className="ui-panel p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <h4 className="font-semibold text-[var(--ui-text)] text-sm">
-                    {selectedModel?.toUpperCase()} — Détails
+                    {selectedModel?.toUpperCase()}: Détails
                   </h4>
                   <div className="flex flex-wrap gap-4 text-xs ui-num">
                     <span><span className="ui-t-muted">AIC :</span> <strong>{currentModel.aic?.toFixed(1) ?? '—'}</strong></span>

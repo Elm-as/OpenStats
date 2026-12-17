@@ -18,7 +18,7 @@ export function PinnedDrawer() {
   if (!isOpen) return null;
 
   const handleCopyMemo = () => {
-    let markdown = '# Carnet de bord de l’Analyste — Synthèse OpenStats\n\n';
+    let markdown = '# Carnet de bord de l’Analyste: Synthèse OpenStats\n\n';
     markdown += `*Généré le ${new Date().toLocaleDateString('fr-FR')} à ${new Date().toLocaleTimeString('fr-FR')}*\n\n`;
 
     items.forEach((item, idx) => {

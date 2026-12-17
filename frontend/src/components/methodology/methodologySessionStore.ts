@@ -182,8 +182,8 @@ export async function applyMethodologyRemedies(
     updateMethodologySession(datasetId, {
       applyResult:
         `${count} correction(s) appliquée(s)`
-        + (version ? ` — version ${version} enregistrée` : '')
-        + ` — ${payload.shape.rows} lignes × ${payload.shape.columns} colonnes.`,
+        + (version ? `, version ${version} enregistrée` : '')
+        + `: ${payload.shape.rows} lignes × ${payload.shape.columns} colonnes.`,
     });
     return payload;
   } catch (err) {

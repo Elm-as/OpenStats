@@ -165,7 +165,7 @@ export default function SpreadsheetWorkbench({
                       color: isSelected ? 'var(--ui-text)' : 'var(--ui-text-secondary)',
                       boxShadow: isSelected ? 'inset 0 2px 0 var(--ui-accent)' : undefined,
                     }}
-                    title={`${col} — ${meta.label}${missingPct > 0 ? ` · ${missingPct} % manquantes` : ''}`}
+                    title={`${col}: ${meta.label}${missingPct > 0 ? ` · ${missingPct} % manquantes` : ''}`}
                   >
                     <div className="flex flex-col gap-1.5">
                       <div className="flex items-center gap-1.5 min-w-0">

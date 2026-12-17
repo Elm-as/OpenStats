@@ -286,7 +286,7 @@ export const CausalResultView = ({ resultData }: { resultData: any }) => {
                 },
               ]}
               layout={{
-                title: { text: 'Love Plot — Équilibre des covariables (|SMD|)', font: { size: 13 } },
+                title: { text: 'Love Plot: Équilibre des covariables (|SMD|)', font: { size: 13 } },
                 xaxis: { title: { text: 'Différence moyenne standardisée absolue |SMD|' }, zeroline: true },
                 yaxis: { automargin: true },
                 legend: { orientation: 'h', y: -0.22 },

@@ -80,7 +80,7 @@ export function PerModelExploration(props: Props) {
 
       {/* Info */}
       <div className="ui-panel px-3.5 py-2 text-xs ui-num">
-        Variables : <strong>{valueCols.join(', ')}</strong> — Date : <strong>{dateCol}</strong> — Horizon :{' '}
+        Variables : <strong>{valueCols.join(', ')}</strong>, Date : <strong>{dateCol}</strong>, Horizon :{' '}
         <strong>{forecastSteps}</strong> pas
       </div>
 
@@ -232,7 +232,7 @@ export function PerModelExploration(props: Props) {
                         <div className="card">
                           <h4 className="font-semibold mb-3 flex items-center gap-2">
                             <TrendingUp className="w-4 h-4 text-accent-400" />
-                            IRF — {modelData.irf!.periods} périodes
+                            IRF: {modelData.irf!.periods} périodes
                           </h4>
                           <IRFGrid cells={cells} title="" />
                         </div>

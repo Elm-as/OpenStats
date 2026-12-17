@@ -19,7 +19,7 @@ interface Props {
   title?: string;
 }
 
-export default function SHAPSummary({ data, topN = 15, height, title = 'SHAP — Impact sur les prédictions' }: Props) {
+export default function SHAPSummary({ data, topN = 15, height, title = 'SHAP: Impact sur les prédictions' }: Props) {
   const theme = useCurrentTheme();
   const isLight = theme === 'light';
   const sorted = useMemo(() => {

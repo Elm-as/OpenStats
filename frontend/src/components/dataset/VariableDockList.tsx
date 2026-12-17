@@ -74,7 +74,7 @@ export default function VariableDockList({ columns, selectedColumn, onSelectColu
                   color: active ? 'var(--ui-text)' : 'var(--ui-text-secondary)',
                   boxShadow: active ? 'inset 2px 0 0 var(--ui-accent)' : undefined,
                 }}
-                title={`${col.nom_brut} — ${meta.label} · Cardinalité : ${col.cardinalite.toLocaleString('fr-FR')}`}
+                title={`${col.nom_brut}: ${meta.label} · Cardinalité : ${col.cardinalite.toLocaleString('fr-FR')}`}
               >
                 <VariableTypeGlyph statType={col.type_statistique} size={13} />
                 <span

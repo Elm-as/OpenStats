@@ -138,7 +138,7 @@ export function WizardResultsStep({
         />
       )}
 
-      {/* Time series (multivarié — VAR / VECM) */}
+      {/* Time series (multivarié: VAR / VECM) */}
       {selectedAnalysis.key === 'timeseries_multivariate' && capabilities && (
         <MultivariateTimeSeriesPanel
           datasetId={datasetId}

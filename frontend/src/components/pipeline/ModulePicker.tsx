@@ -40,7 +40,7 @@ export function ModulePicker({ modules, selected, onToggle }: Props) {
                   className="os-module ui-focusable"
                   onClick={() => onToggle(module.key)}
                   disabled={!module.applicable && !isOn}
-                  title={module.applicable ? module.description : `${module.description} — non applicable à ce jeu`}
+                  title={module.applicable ? module.description : `${module.description}, non applicable à ce jeu`}
                 >
                   <span className="os-module-art"><StatGlyph name={look.glyph} /></span>
                   <strong className="os-module-text">{look.name}</strong>
