@@ -127,12 +127,12 @@ def test_node_packages_are_emitted():
     """Les packages declares par les noeuds doivent figurer en tete."""
     for node_type, package in (("sql", "library(duckdb)"),
                                ("survival", "library(survival)"),
-                               ("timeseries", "library(forecast)"),
-                               ("multivariateTimeseries", "library(vars)"),
+                               ("timeseries", "series_temporelles <- function"),
+                               ("multivariateTimeseries", "retard_bic <- function"),
                                ("pca", "library(FactoMineR)"),
                                ("vif", "library(car)"),
                                ("cointegration", "library(urca)"),
-                               ("testStationarity", "library(tseries)")):
+                               ("testStationarity", "adf_mackinnon <- function")):
         code = _script(node_type).code
         assert package in code, f"{package} manquant pour {node_type}"
 

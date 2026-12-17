@@ -108,8 +108,86 @@ def emit_cluster(params: dict[str, Any]) -> CodeBlock:
     ])
 
 
+def _regression_application_r(app: dict[str, Any]) -> CodeBlock:
+    """Rejoue en R le modele retenu par l'application : memes variables, meme decoupage.
+
+    Les forets et le boosting de R (ranger, gbm) ne tirent pas le hasard comme
+    scikit-learn : les chiffres sont proches, pas identiques. La regression
+    lineaire, elle, donne les memes chiffres.
+    """
+    from app.core.code_generation.r_nodes_econometrics import IMPORTS_TEMPORELS_R
+
+    p = app.get("params") or {}
+    n = int(app["train_size"])
+    classe = app["classe"]
+    imports = list(IMPORTS_TEMPORELS_R)
+    if classe == "RandomForestRegressor":
+        imports.append("library(ranger)")
+        profondeur = p.get("max_depth")
+        ajuste = (
+            f"ranger::ranger(formule, data = train, num.trees = {int(p.get('n_estimators', 100))}, "
+            f"max.depth = {int(profondeur) if profondeur else 0}, min.node.size = {int(p.get('min_samples_split', 2))}, "
+            "mtry = ncol(train) - 1, seed = 42)"
+        )
+        predit = "predict(modele, data = test)$predictions"
+        note = "Foret aleatoire (ranger) : chiffres proches de l'application, pas identiques."
+    elif classe == "GradientBoostingRegressor":
+        imports.append("library(gbm)")
+        ajuste = (
+            f"gbm::gbm(formule, data = train, distribution = 'gaussian', n.trees = {int(p.get('n_estimators', 100))}, "
+            f"interaction.depth = {int(p.get('max_depth', 3))}, shrinkage = {float(p.get('learning_rate', 0.1))}, "
+            "bag.fraction = 1, n.minobsinnode = 1)"
+        )
+        predit = f"predict(modele, newdata = test, n.trees = {int(p.get('n_estimators', 100))})"
+        note = "Gradient boosting (gbm) : chiffres proches de l'application, pas identiques."
+    else:
+        ajuste = "lm(formule, data = train)"
+        predit = "predict(modele, newdata = test)"
+        note = ("" if classe == "LinearRegression"
+                else f"{app.get('model_name') or classe} n'existe pas tel quel en R : regression lineaire a la place.")
+    body = [
+        f"# Modele retenu par l'application : {app.get('model_name') or classe}",
+    ]
+    if note:
+        body.append(f"# {note}")
+    body += [
+        "set.seed(42)",
+        f"variables <- {r_cols(app['features'])}",
+        f"cible <- {r_literal(app['target'])}",
+        "mod_df <- as.data.frame(df)[!is.na(df[[cible]]), , drop = FALSE]",
+    ]
+    if app.get("temporal_column"):
+        body += [
+            f"# Decoupage temporel : les {n} premieres dates pour l'entrainement, la suite pour le test",
+            f"mod_df <- mod_df[order(lire_dates(mod_df[[{r_literal(app['temporal_column'])}]])), , drop = FALSE]",
+        ]
+    body += [
+        "mod_df <- mod_df[, c(variables, cible), drop = FALSE]",
+        f"train <- mod_df[1:{n}, , drop = FALSE]; test <- mod_df[-(1:{n}), , drop = FALSE]",
+        "# Valeurs manquantes : mediane (nombres) ou modalite la plus frequente, calculees sur l'entrainement",
+        "for (v in variables) {",
+        "  if (is.numeric(train[[v]])) {",
+        "    m <- median(train[[v]], na.rm = TRUE); train[[v]][is.na(train[[v]])] <- m; test[[v]][is.na(test[[v]])] <- m",
+        "  } else {",
+        "    m <- names(which.max(table(train[[v]]))); train[[v]][is.na(train[[v]])] <- m; test[[v]][is.na(test[[v]])] <- m",
+        "    train[[v]] <- factor(train[[v]]); test[[v]] <- factor(test[[v]], levels = levels(train[[v]]))",
+        "  }",
+        "}",
+        "formule <- as.formula(paste0('`', cible, '` ~ ', paste0('`', variables, '`', collapse = ' + ')))",
+        f"modele <- {ajuste}",
+        f"prev <- {predit}",
+        "r2 <- 1 - sum((test[[cible]] - prev)^2) / sum((test[[cible]] - mean(test[[cible]]))^2)",
+        "rmse <- sqrt(mean((test[[cible]] - prev)^2))",
+        'cat(sprintf("Test : R2 = %.4f  RMSE = %.4f  (%d observations)\\n", r2, rmse, nrow(test)))',
+        "RESULTATS$modele <- list(r2 = r2, rmse = rmse)",
+    ]
+    return CodeBlock(imports=imports, body=body)
+
+
 def emit_regression(params: dict[str, Any]) -> CodeBlock:
     """Regression lineaire ordinaire ou avec erreurs robustes."""
+    if isinstance(params.get("_app"), dict):
+        return _regression_application_r(params["_app"])
     target = target_helper(params)
     if not target:
         return CodeBlock(body=["# Regression : aucune variable cible configuree."],
