@@ -116,7 +116,7 @@ export const SimulationResultView = ({ resultData }: { resultData: any }) => {
 
   return (
     <div className="space-y-4">
-      <Section title={`Résultat de Simulation (${simType})`} icon={Zap} color="#ec4899">
+      <Section title={`Résultat de simulation (${simType})`} icon={Zap} color="#ec4899">
         {simItems.length > 0 && <SummaryStrip items={simItems} />}
       </Section>
 

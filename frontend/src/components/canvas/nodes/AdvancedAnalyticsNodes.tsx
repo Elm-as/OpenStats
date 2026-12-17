@@ -22,7 +22,7 @@ export function SurvivalNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
         Courbes Kaplan-Meier (IC Greenwood 95%), test du Log-Rank et modèle de Cox.
       </div>
       <div>
-        <NodeLabel>Variable de Temps / Durée</NodeLabel>
+        <NodeLabel>Variable de temps / Durée</NodeLabel>
         <NodeColumnSelect name="durationCol" placeholder="-- Durée --" value={(data.durationCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
       <div>
@@ -30,7 +30,7 @@ export function SurvivalNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
         <NodeColumnSelect name="eventCol" placeholder="-- Événement binaire --" value={(data.eventCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
       <div>
-        <NodeLabel>Groupe de Comparaison (optionnel - Log-Rank)</NodeLabel>
+        <NodeLabel>Groupe de comparaison (optionnel - Log-Rank)</NodeLabel>
         <NodeColumnSelect name="groupCol" placeholder="-- Comparer 2 groupes --" value={(data.groupCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
     </NodeShell>
@@ -50,17 +50,17 @@ export function CausalNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
       <div>
         <NodeLabel>Méthode d'Inférence</NodeLabel>
         <NodeSelect name="method" value={method} onChange={handleChange}>
-          <option value="psm">Score de Propension (PSM + Love Plot)</option>
+          <option value="psm">Score de propension (PSM + Love Plot)</option>
           <option value="did">Diff-in-Diff (DiD)</option>
-          <option value="iv2sls">Variables Instrumentales (2SLS)</option>
+          <option value="iv2sls">Variables instrumentales (2SLS)</option>
         </NodeSelect>
       </div>
       <div>
-        <NodeLabel>Variable Traitement (0/1)</NodeLabel>
+        <NodeLabel>Variable traitement (0/1)</NodeLabel>
         <NodeColumnSelect name="treatmentCol" placeholder="-- Traitement --" value={(data.treatmentCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
       <div>
-        <NodeLabel>Variable Résultat (Y)</NodeLabel>
+        <NodeLabel>Variable résultat (Y)</NodeLabel>
         <NodeColumnSelect name="outcomeCol" placeholder="-- Outcome Y --" value={(data.outcomeCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
     </NodeShell>

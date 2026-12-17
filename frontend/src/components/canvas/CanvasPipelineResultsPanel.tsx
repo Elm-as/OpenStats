@@ -42,7 +42,7 @@ export function CanvasPipelineResultsPanel(props: CanvasPipelineResultsPanelProp
             <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
           )}
           <div>
-            <h3 className="text-xs font-bold text-[var(--ui-text)]">Résultats du Pipeline</h3>
+            <h3 className="text-xs font-bold text-[var(--ui-text)]">Résultats du pipeline</h3>
             {summary && (
               <p className="text-[10px] ui-t-muted font-semibold mt-0.5 ui-num">
                 {summary.success} OK · {summary.error > 0 ? `${summary.error} FAIL · ` : ''}

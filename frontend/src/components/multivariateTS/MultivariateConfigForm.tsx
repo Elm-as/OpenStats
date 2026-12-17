@@ -97,7 +97,7 @@ export function MultivariateConfigForm(props: MultivariateConfigFormProps) {
       <div className="flex items-center justify-between">
         <h3 className="text-base font-bold text-[var(--ui-text)] flex items-center gap-2">
           <TrendingUp className="w-4 h-4 text-accent-400" />
-          Séries Temporelles Multivariées
+          Séries temporelles multivariées
         </h3>
         <button onClick={onBack} className="ui-btn text-xs">
           <ArrowLeft className="w-3.5 h-3.5" /> Retour

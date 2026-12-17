@@ -70,7 +70,7 @@ export const TimeSeriesResultView = ({
           </div>
         </Section>
         {details.length > 0 && (
-          <Section title="Relations de Causalité Identifiées" icon={Shuffle} color="#f59e0b">
+          <Section title="Relations de causalité identifiées" icon={Shuffle} color="#f59e0b">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {details.filter((d: any) => d.significant).map((d: any, idx: number) => (
                 <div key={idx} className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-200 flex items-center justify-between">
@@ -91,8 +91,8 @@ export const TimeSeriesResultView = ({
         <Section title="Test de Johansen (Cointégration)" icon={Shuffle} color="#f59e0b">
           <SummaryStrip
             items={[
-              { label: 'Statistique Trace (r=0)', value: resultData.r0_stat },
-              { label: 'Valeur Critique 5%', value: resultData.r0_crit_5pct },
+              { label: 'Statistique trace (r=0)', value: resultData.r0_stat },
+              { label: 'Valeur critique 5%', value: resultData.r0_crit_5pct },
             ]}
           />
         </Section>
@@ -119,14 +119,14 @@ export const TimeSeriesResultView = ({
         <Section title={`Décomposition STL (${resultData.column})`} icon={LineChart} color="#f59e0b">
           <SummaryStrip
             items={[
-              { label: 'Moyenne Tendance', value: resultData.trend_mean },
+              { label: 'Moyenne tendance', value: resultData.trend_mean },
               { label: 'Écart-type Saison', value: resultData.seasonal_std },
               { label: 'Écart-type Bruit', value: resultData.resid_std },
             ]}
           />
         </Section>
         {hasVector && (
-          <Section title="Composantes Isolées (Tendance, Saisonnalité, Résidus)" icon={LineChart} color="#f59e0b">
+          <Section title="Composantes isolées (Tendance, Saisonnalité, Résidus)" icon={LineChart} color="#f59e0b">
             <div className="space-y-2">
               <div className="text-xs text-surface-400">
                 Période saisonnière : <span className="font-semibold text-surface-200">{resultData.period}</span> observations
@@ -157,12 +157,12 @@ export const TimeSeriesResultView = ({
   if (nodeType === 'chowTest') {
     return (
       <div className="space-y-4">
-        <Section title={`Test de Rupture Structurelle de Chow (${resultData.target_col})`} icon={Shuffle} color="#f59e0b">
+        <Section title={`Test de rupture structurelle de Chow (${resultData.target_col})`} icon={Shuffle} color="#f59e0b">
           <SummaryStrip
             items={[
               { label: 'Statistique F', value: resultData.f_statistic },
               { label: 'p-value', value: resultData.p_value, tone: resultData.is_significant ? 'success' : 'neutral' },
-              { label: 'Point de Rupture', value: resultData.break_label },
+              { label: 'Point de rupture', value: resultData.break_label },
               { label: 'Échantillon N', value: resultData.sample_size },
             ]}
           />
@@ -188,7 +188,7 @@ export const TimeSeriesResultView = ({
             items={[
               { label: 'Obs. Atypiques', value: resultData.n_outliers },
               { label: 'Pourcentage', value: `${resultData.outlier_percentage?.toFixed(1)}%` },
-              { label: 'Variables Analysées', value: resultData.n_features },
+              { label: 'Variables analysées', value: resultData.n_features },
             ]}
           />
         </Section>
@@ -208,8 +208,8 @@ export const TimeSeriesResultView = ({
         <Section title={`Volatilité GARCH(1,1) — ${resultData.variable}`} icon={TrendingUp} color="#f59e0b">
           <SummaryStrip
             items={[
-              { label: 'Volatilité Inconditionnelle', value: resultData.unconditional_volatility },
-              { label: 'Volatilité Moyenne', value: resultData.mean_conditional_volatility },
+              { label: 'Volatilité inconditionnelle', value: resultData.unconditional_volatility },
+              { label: 'Volatilité moyenne', value: resultData.mean_conditional_volatility },
               { label: 'Persistance (α+β)', value: params['persistence'] },
             ]}
           />
@@ -220,14 +220,14 @@ export const TimeSeriesResultView = ({
 
   if (nodeType === 'timeseries') {
     const bestModel =
-      resultData.best_model_name || resultData.model_selected || resultData.model || 'Série Temporelle';
+      resultData.best_model_name || resultData.model_selected || resultData.model || 'Série temporelle';
     const metrics = resultData.metrics || {};
     const forecast = resultData.forecast || resultData.predictions || [];
     const isArrayForecast = Array.isArray(forecast);
 
     return (
       <div className="space-y-5">
-        <Section title={`Analyse de Série Temporelle (${bestModel})`} icon={TrendingUp} color="#f59e0b">
+        <Section title={`Analyse de série temporelle (${bestModel})`} icon={TrendingUp} color="#f59e0b">
           <SummaryStrip
             items={[
               { label: 'Modèle', value: bestModel },
@@ -271,7 +271,7 @@ export const TimeSeriesResultView = ({
 
     return (
       <div className="space-y-5">
-        <Section title={`Séries Temporelles Multivariées (${model})`} icon={Activity} color="#f59e0b">
+        <Section title={`Séries temporelles multivariées (${model})`} icon={Activity} color="#f59e0b">
           <SummaryStrip
             items={[
               { label: 'Modèle', value: model },

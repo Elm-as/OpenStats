@@ -116,7 +116,7 @@ export function MultivariateModelsTab(props: MultivariateModelsTabProps) {
 
               {currentModel.bounds_test && !currentModel.bounds_test.error && (
                 <div className="ui-panel p-3 border border-teal-500/35 bg-teal-500/10 text-xs space-y-1.5 ui-num">
-                  <p className="font-semibold text-teal-400">Bounds Test (Pesaran, Shin &amp; Smith)</p>
+                  <p className="font-semibold text-teal-400">Bounds test (Pesaran, Shin &amp; Smith)</p>
                   <div className="flex flex-wrap gap-4">
                     <span>
                       <span className="ui-t-muted">F-stat :</span>{' '}

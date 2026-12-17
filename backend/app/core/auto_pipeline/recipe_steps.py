@@ -282,7 +282,7 @@ def add_model_and_output_steps(ctx: RecipeBuildContext) -> None:
             PipelineStep(
                 key="insights",
                 operation="insights",
-                label="Génération d'Insights Narratifs",
+                label="Génération d'Insights narratifs",
                 rationale="Synthèse interprétative automatisée et recommandations statistiques actionnables.",
                 params={},
             ),

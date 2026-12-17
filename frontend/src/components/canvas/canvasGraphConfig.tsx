@@ -176,7 +176,7 @@ const NODE_LABELS_MAP: Record<string, string> = {
   clustering: 'Clustering',
   regression: 'Régression',
   classification: 'Classif.',
-  timeseries: 'Séries Temp.',
+  timeseries: 'Séries temp.',
   multivariateTimeseries: 'TS Multivarié',
   simulation: 'Simulation',
   visualization: 'Graphique',

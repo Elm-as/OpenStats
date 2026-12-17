@@ -3,7 +3,7 @@ export const FORECAST_COLORS = ['#22d3ee', '#a78bfa', '#fbbf24', '#fb7185', '#34
 
 export const MODEL_DEFS = [
   { key: 'var', label: 'VAR', desc: 'Vector Auto-Regression classique' },
-  { key: 'vecm', label: 'VECM', desc: 'Vector Error Correction (cointégration)' },
+  { key: 'vecm', label: 'VECM', desc: 'Vector error correction (cointégration)' },
   { key: 'ardl', label: 'ARDL', desc: 'Retards distribués (ordres d\'intégration mixtes)' },
   { key: 'bvar', label: 'BVAR', desc: 'VAR Bayésien (petits échantillons)' },
   { key: 'pairwise_var', label: 'Pairwise', desc: 'VAR bivariés sur chaque paire' },

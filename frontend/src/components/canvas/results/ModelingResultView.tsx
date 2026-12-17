@@ -52,8 +52,8 @@ export const ManifoldResultView = ({ resultData }: { resultData: any }) => {
         <SummaryStrip
           items={[
             { label: 'Observations', value: resultData.n_observations },
-            { label: 'Clusters Densité', value: resultData.n_clusters },
-            { label: 'Points de Bruit', value: resultData.n_noise_points },
+            { label: 'Clusters densité', value: resultData.n_clusters },
+            { label: 'Points de bruit', value: resultData.n_noise_points },
           ]}
         />
       </Section>
@@ -66,7 +66,7 @@ export const ManifoldResultView = ({ resultData }: { resultData: any }) => {
             label: p.cluster === -1 ? 'Bruit' : `C${p.cluster}`,
             color: p.cluster === -1 ? '#64748b' : `hsl(${(p.cluster * 137.5) % 360}, 70%, 55%)`,
           }))}
-          title="Projection Manifold 2D (t-SNE)"
+          title="Projection manifold 2D (t-SNE)"
           xLabel="Axe t-SNE 1"
           yLabel="Axe t-SNE 2"
         />
@@ -88,7 +88,7 @@ export const ClusteringResultView = ({ resultData }: { resultData: any }) => {
             ...(resultData.n_clusters !== undefined ? [{ label: 'Clusters détectés', value: resultData.n_clusters }] : []),
             ...(resultData.silhouette !== undefined
               ? [{
-                  label: 'Score Silhouette',
+                  label: 'Score silhouette',
                   value: resultData.silhouette,
                   tone: (resultData.silhouette > 0.5 ? 'success' : resultData.silhouette > 0.25 ? 'warning' : 'danger') as 'success' | 'warning' | 'danger',
                 }]
@@ -205,7 +205,7 @@ export const RegressionClassificationResultView = ({
               />
             </Section>
             {cm && Array.isArray(cm) && (
-              <Section title="Matrice de confusion (Meilleur Modèle)" icon={Grid3X3} color="#ec4899">
+              <Section title="Matrice de confusion (Meilleur modèle)" icon={Grid3X3} color="#ec4899">
                 <SvgHeatmap
                   matrix={cm}
                   labels={labels}

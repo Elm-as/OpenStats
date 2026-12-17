@@ -133,7 +133,7 @@ def export_html(output_path: str, payload: dict) -> str:
 
     mts_summary = _multivariate_summary_frame(payload)
     if not mts_summary.empty:
-        sections.append(("Series Temporelles Multivariees", _render_dataframe(mts_summary, max_rows=10)))
+        sections.append(("Séries temporelles multivariées", _render_dataframe(mts_summary, max_rows=10)))
 
     granger = _granger_frame(payload)
     if not granger.empty:

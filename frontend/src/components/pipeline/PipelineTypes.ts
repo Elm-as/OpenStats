@@ -33,7 +33,7 @@ export const PROBLEM_LABEL: Record<
   { label: string; icon: any; color: string; bg: string; border: string; gradient: string }
 > = {
   regression: {
-    label: 'Régression Numérique & ML',
+    label: 'Régression numérique & ML',
     icon: TrendingUp,
     color: 'text-blue-400',
     bg: 'bg-blue-500/10',
@@ -41,7 +41,7 @@ export const PROBLEM_LABEL: Record<
     gradient: 'from-blue-500/15 via-blue-500/5 to-transparent',
   },
   binary_classification: {
-    label: 'Classification Binaire (2 classes)',
+    label: 'Classification binaire (2 classes)',
     icon: Binary,
     color: 'text-emerald-400',
     bg: 'bg-emerald-500/10',
@@ -49,7 +49,7 @@ export const PROBLEM_LABEL: Record<
     gradient: 'from-emerald-500/15 via-emerald-500/5 to-transparent',
   },
   multiclass_classification: {
-    label: 'Classification Multi-classes',
+    label: 'Classification multi-classes',
     icon: Target,
     color: 'text-teal-400',
     bg: 'bg-teal-500/10',
@@ -57,7 +57,7 @@ export const PROBLEM_LABEL: Record<
     gradient: 'from-teal-500/15 via-teal-500/5 to-transparent',
   },
   forecast: {
-    label: 'Séries Temporelles & Économétrie',
+    label: 'Séries temporelles & Économétrie',
     icon: Cpu,
     color: 'text-sky-400',
     bg: 'bg-sky-500/10',
@@ -65,7 +65,7 @@ export const PROBLEM_LABEL: Record<
     gradient: 'from-sky-500/15 via-sky-500/5 to-transparent',
   },
   exploration: {
-    label: 'Exploration & Profilage Multivarié',
+    label: 'Exploration & Profilage multivarié',
     icon: Sparkles,
     color: 'text-accent-400',
     bg: 'bg-accent-500/10',
@@ -89,7 +89,7 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'descriptive',
       category: 'prep' as const,
-      label: 'Statistiques Descriptives & Distributions',
+      label: 'Statistiques descriptives & Distributions',
       description: "Tendances centrales, dispersions, quartiles et tests d'asymétrie.",
       icon: BarChart2,
       recommended: true,
@@ -99,7 +99,7 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'correlations',
       category: 'prep' as const,
-      label: 'Matrice de Corrélation & Dépendances',
+      label: 'Matrice de corrélation & Dépendances',
       description: 'Détection des associations linéaires et de rangs entre variables.',
       icon: GitMerge,
       recommended: (profile?.numeric_cols?.length || 0) >= 2,
@@ -108,27 +108,27 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'stationarity',
       category: 'timeseries' as const,
-      label: 'Tests de Stationnarité (ADF & KPSS)',
+      label: 'Tests de stationnarité (ADF & KPSS)',
       description: "Détecte les racines unitaires et calcule l'ordre d'intégration I(0)/I(1).",
       icon: Activity,
       recommended: Boolean(profile?.has_temporal),
       applicable: Boolean(profile?.has_temporal && (profile?.numeric_cols?.length || 0) > 0),
-      badgeText: profile?.has_temporal ? 'Recommandé Économétrie' : undefined,
+      badgeText: profile?.has_temporal ? 'Recommandé économétrie' : undefined,
     },
     {
       key: 'cointegration',
       category: 'timeseries' as const,
-      label: 'Test de Cointégration de Johansen',
+      label: 'Test de cointégration de Johansen',
       description: "Vérifie les relations d'équilibre de long terme entre séries non-stationnaires.",
       icon: Compass,
       recommended: Boolean(profile?.has_temporal && (profile?.numeric_cols?.length || 0) >= 2),
       applicable: Boolean(profile?.has_temporal && (profile?.numeric_cols?.length || 0) >= 2),
-      badgeText: 'Long Terme',
+      badgeText: 'Long terme',
     },
     {
       key: 'timeseries_forecast',
       category: 'timeseries' as const,
-      label: 'Prévision Temporelle (ARIMA / Holt-Winters)',
+      label: 'Prévision temporelle (ARIMA / Holt-Winters)',
       description: 'Modélisation univariée avec projection future et intervalles de confiance.',
       icon: LineChart,
       recommended: Boolean(profile?.has_temporal && selectedTarget),
@@ -138,7 +138,7 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'panel',
       category: 'timeseries' as const,
-      label: 'Économétrie de Panel (Effets Fixes / Aléatoires)',
+      label: 'Économétrie de panel (Effets fixes / Aléatoires)',
       description:
         "Entités suivies dans le temps : effets fixes, effets aléatoires et test de Hausman.",
       icon: Layers,
@@ -149,7 +149,7 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'timeseries_multivariate',
       category: 'timeseries' as const,
-      label: 'Modélisation Multivariée (VAR / VECM / ARDL)',
+      label: 'Modélisation multivariée (VAR / VECM / ARDL)',
       description: 'Dynamiques croisées, causalité de Granger et chocs impulsionnels.',
       icon: Cpu,
       recommended: Boolean(profile?.has_temporal && (profile?.numeric_cols?.length || 0) >= 2),
@@ -159,7 +159,7 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'count_model',
       category: 'model' as const,
-      label: 'Modèle de Comptage (Poisson / Binomiale négative)',
+      label: 'Modèle de comptage (Poisson / Binomiale négative)',
       description:
         "Pour une cible de dénombrement : teste la surdispersion et évite les prédictions négatives.",
       icon: Binary,
@@ -170,7 +170,7 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'regression_diagnostics',
       category: 'model' as const,
-      label: 'Diagnostics du Modèle (hypothèses)',
+      label: 'Diagnostics du modèle (hypothèses)',
       description:
         "Homoscédasticité, indépendance des résidus et forme fonctionnelle : un R² élevé ne garantit pas des p-values fiables.",
       icon: ShieldCheck,
@@ -181,7 +181,7 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'vif',
       category: 'model' as const,
-      label: 'Vérification Multicolinéarité (VIF)',
+      label: 'Vérification multicolinéarité (VIF)',
       description: 'Détecte les corrélations excessives avant modélisation.',
       icon: Filter,
       recommended: Boolean(selectedTarget && (profile?.numeric_cols?.length || 0) >= 3),
@@ -199,7 +199,7 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'pca',
       category: 'prep' as const,
-      label: 'Analyse en Composantes Principales (ACP)',
+      label: 'Analyse en composantes principales (ACP)',
       description: 'Réduction de dimensions et projection sur les axes factoriels majeurs.',
       icon: Layers,
       recommended: (profile?.numeric_cols?.length || 0) >= 4,
@@ -209,8 +209,8 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
       key: 'model',
       category: 'model' as const,
       label: profile?.has_temporal
-        ? 'Modélisation ML (Validation Temporelle)'
-        : 'Modélisation Machine Learning Compétitive',
+        ? 'Modélisation ML (Validation temporelle)'
+        : 'Modélisation Machine Learning compétitive',
       description: profile?.has_temporal
         ? 'Entraînement multi-modèles avec validation temporelle TimeSeriesSplit sans fuite de données.'
         : 'Compétition multi-modèles (Ridge, Lasso, Random Forest, XGBoost) avec CV k-fold.',
@@ -222,7 +222,7 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'explainability',
       category: 'model' as const,
-      label: 'Explicabilité SHAP & Feature Importance',
+      label: 'Explicabilité SHAP & Feature importance',
       description: 'Attribution des contributions locales et globales de chaque variable.',
       icon: Lightbulb,
       recommended: Boolean(selectedTarget),
@@ -232,7 +232,7 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'insights',
       category: 'output' as const,
-      label: 'Synthèse & Recommandations Méthodologiques',
+      label: 'Synthèse & Recommandations méthodologiques',
       description: 'Génération de conclusions statistiques et aide à la décision opérationnelle.',
       icon: Sparkles,
       recommended: true,
@@ -242,7 +242,7 @@ export function getAvailableAnalyses(profile: any, selectedTarget: string | null
     {
       key: 'report',
       category: 'output' as const,
-      label: 'Génération du Rapport Professionnel (PDF)',
+      label: 'Génération du rapport professionnel (PDF)',
       description: 'Compilation automatisée de tous les résultats dans un document exportable.',
       icon: FileText,
       recommended: true,

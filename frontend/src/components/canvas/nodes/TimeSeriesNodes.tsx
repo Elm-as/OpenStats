@@ -16,7 +16,7 @@ export function TimeSeriesNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
     <NodeShell id={id} data={data} color="#f59e0b" icon={LineChart} title="Prévision (ARIMA)" hasInput>
       <div>
         <NodeLabel>Colonne date</NodeLabel>
-        <NodeColumnSelect name="dateCol" placeholder="-- Variable Date --" value={(data.dateCol as string) || ''} onChange={handleChange} columns={columns} />
+        <NodeColumnSelect name="dateCol" placeholder="-- Variable date --" value={(data.dateCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
       <div>
         <NodeLabel>Variable à prédire</NodeLabel>
@@ -94,7 +94,7 @@ export function MultivariateTimeSeriesNode({ id, data }: NodeProps<Node<CanvasNo
       </div>
       <div>
         <NodeLabel>Colonne date</NodeLabel>
-        <NodeColumnSelect name="dateCol" placeholder="-- Variable Date --" value={(data.dateCol as string) || ''} onChange={handleChange} columns={columns} />
+        <NodeColumnSelect name="dateCol" placeholder="-- Variable date --" value={(data.dateCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
       <div>
         <NodeLabel>Variables (séparées par virgule)</NodeLabel>
@@ -135,7 +135,7 @@ export function MultivariateTimeSeriesNode({ id, data }: NodeProps<Node<CanvasNo
         <NodeCollapsible title="Paramètres avancés" defaultOpen>
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <NodeLabel>Max Lag</NodeLabel>
+              <NodeLabel>Max lag</NodeLabel>
               <NodeNumberInput name="maxLag" placeholder="auto" value={(data.maxLag as string) || ''} onChange={handleChange} min={1} max={24} />
             </div>
             <div>
@@ -154,7 +154,7 @@ export function MultivariateTimeSeriesNode({ id, data }: NodeProps<Node<CanvasNo
               <NodeNumberInput name="irfPeriods" placeholder="10" value={(data.irfPeriods as string) || ''} onChange={handleChange} min={1} max={100} />
             </div>
             <div>
-              <NodeLabel>Granger Max Lag</NodeLabel>
+              <NodeLabel>Granger Max lag</NodeLabel>
               <NodeNumberInput name="grangerMaxLag" placeholder="4" value={(data.grangerMaxLag as string) || ''} onChange={handleChange} min={1} max={24} />
             </div>
           </div>
@@ -254,7 +254,7 @@ export function ChowTestNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
       </div>
       <div>
         <NodeLabel>Variable dépendante (Y)</NodeLabel>
-        <NodeColumnSelect name="targetCol" placeholder="-- Variable Cible --" value={(data.targetCol as string) || ''} onChange={handleChange} columns={columns} />
+        <NodeColumnSelect name="targetCol" placeholder="-- Variable cible --" value={(data.targetCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
       <div>
         <NodeLabel>Variables explicatives (X)</NodeLabel>

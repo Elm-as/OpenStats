@@ -173,7 +173,7 @@ export default function MultivariateTimeSeriesPanel({
           <div>
             <h3 className="text-base font-bold text-[var(--ui-text)] flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-accent-400" />
-              Séries Temporelles Multivariées
+              Séries temporelles multivariées
             </h3>
             <p className="text-xs ui-t-muted ui-num">
               {mvRun.results.n_variables} variables • {mvRun.results.n_observations} observations •
@@ -221,9 +221,9 @@ export default function MultivariateTimeSeriesPanel({
           { key: 'granger', label: 'Causalité de Granger', icon: GitCompare },
           { key: 'johansen', label: 'Cointégration', icon: Layers },
           { key: 'models', label: 'Modèles & Prévisions', icon: Brain },
-          { key: 'irf', label: 'Réponses Impulsionnelles (IRF)', icon: TrendingUp },
-          { key: 'fevd', label: 'Décomposition Variance (FEVD)', icon: BarChart3 },
-          { key: 'diagnostics', label: 'Diagnostics Résidus', icon: CheckCircle2 },
+          { key: 'irf', label: 'Réponses impulsionnelles (IRF)', icon: TrendingUp },
+          { key: 'fevd', label: 'Décomposition variance (FEVD)', icon: BarChart3 },
+          { key: 'diagnostics', label: 'Diagnostics résidus', icon: CheckCircle2 },
         ].map(tab => {
           const Icon = tab.icon;
           const active = activeTab === tab.key;

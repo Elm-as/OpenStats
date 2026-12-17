@@ -90,7 +90,7 @@ export default function CleaningPanel({ datasetId, onCleaned }: Props) {
                   <option value="mode">Mode</option>
                   <option value="knn">KNN (K=5)</option>
                   <option value="drop">Suppression</option>
-                  <option value="forward_fill">Forward Fill</option>
+                  <option value="forward_fill">Forward fill</option>
                   <option value="interpolate">Interpolation linéaire</option>
                 </select>
               </div>

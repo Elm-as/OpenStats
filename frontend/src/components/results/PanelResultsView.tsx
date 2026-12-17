@@ -77,7 +77,7 @@ export function PanelResultsView({ result }: PanelResultsViewProps) {
             </div>
             <div>
               <h3 className="text-base font-semibold text-surface-100">
-                Économétrie des Données de Panel
+                Économétrie des données de panel
               </h3>
               <p className="text-xs text-surface-400">
                 Entité : <code className="text-cyan-300 bg-surface-700 px-1 py-0.5 rounded">{result.entity_column}</code> | Temps : <code className="text-cyan-300 bg-surface-700 px-1 py-0.5 rounded">{result.time_column}</code> | Cible : <code className="text-cyan-300 bg-surface-700 px-1 py-0.5 rounded">{result.target_column}</code>
@@ -116,7 +116,7 @@ export function PanelResultsView({ result }: PanelResultsViewProps) {
               <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
                 isFE ? 'bg-sky-500/20 text-sky-400' : 'bg-emerald-500/20 text-emerald-400'
               }`}>
-                {isFE ? 'Modèle recommandé : Fixed Effects (Within)' : 'Modèle recommandé : Random Effects (GLS)'}
+                {isFE ? 'Modèle recommandé : Fixed effects (Within)' : 'Modèle recommandé : Random effects (GLS)'}
               </span>
             </div>
             <p className="text-surface-300">{hausman_test.conclusion}</p>
@@ -128,7 +128,7 @@ export function PanelResultsView({ result }: PanelResultsViewProps) {
       <div className="ui-panel p-4">
         <h4 className="text-sm font-semibold text-surface-100 mb-3 flex items-center gap-2">
           <TrendingUp className="w-4 h-4 text-accent-400" />
-          Comparaison des Estimateurs : Pooled OLS vs Fixed Effects vs Random Effects
+          Comparaison des estimateurs : Pooled OLS vs Fixed effects vs Random effects
         </h4>
 
         <div className="overflow-x-auto border border-white/10 rounded-lg">

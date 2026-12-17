@@ -277,7 +277,7 @@ export default function SettingsPage() {
                 <div className="space-y-2">
                   <DiagRow
                     label="Mode d’exécution"
-                    value={isElectron ? 'Desktop Electron (autonome)' : 'Application Web locale'}
+                    value={isElectron ? 'Desktop Electron (autonome)' : 'Application web locale'}
                     icon={Monitor}
                   />
                   <DiagRow label="API Backend" value={health.version ? `OpenStats v${health.version}` : health.status} mono />

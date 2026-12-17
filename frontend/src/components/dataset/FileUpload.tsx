@@ -133,7 +133,7 @@ export default function FileUpload({ onUploaded }: Props) {
               Ingestion et profilage en cours…
             </p>
             <p style={{ fontSize: 'var(--ui-fs-xs)', color: 'var(--ui-text-muted)' }}>
-              Conversion Parquet locale et détection des échelles
+              Conversion parquet locale et détection des échelles
             </p>
           </div>
         ) : uploadSuccess ? (

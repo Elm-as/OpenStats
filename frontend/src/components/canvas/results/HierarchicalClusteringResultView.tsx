@@ -95,24 +95,24 @@ export const HierarchicalClusteringResultView: React.FC<HierarchicalClusteringRe
   return (
     <div className="space-y-6">
       {/* Synthèse & Qualité */}
-      <Section title="Diagnostic du Clustering Hiérarchique" icon={Radar} color="#0ea5e9">
+      <Section title="Diagnostic du clustering hiérarchique" icon={Radar} color="#0ea5e9">
         <SummaryStrip
           items={[
             { label: 'Clusters (k)', value: k },
             { label: 'Méthode', value: resultData.method?.toUpperCase() || '—' },
             {
-              label: 'Score Silhouette',
+              label: 'Score silhouette',
               value: sil !== null ? sil : 'N/A',
               tone: sil !== null && sil > 0.4 ? 'success' : sil > 0.25 ? 'warning' : 'danger',
             },
-            { label: 'Seuil de Coupure', value: cutThreshold ?? 'Auto' },
+            { label: 'Seuil de coupure', value: cutThreshold ?? 'Auto' },
           ]}
         />
       </Section>
 
       {/* Dendrogramme Plotly */}
       {dendroTraces.length > 0 && (
-        <Section title="Dendrogramme & Ligne de Coupure" icon={Layers} color="#0ea5e9">
+        <Section title="Dendrogramme & Ligne de coupure" icon={Layers} color="#0ea5e9">
           <PlotlyChart
             data={dendroTraces}
             layout={{
@@ -148,7 +148,7 @@ export const HierarchicalClusteringResultView: React.FC<HierarchicalClusteringRe
 
       {/* Profil des clusters */}
       {rows.length > 0 && (
-        <Section title="Profils Comparatifs des Clusters" icon={Hash} color="#10b981">
+        <Section title="Profils comparatifs des clusters" icon={Hash} color="#10b981">
           <DataTable headers={headers} rows={rows} />
         </Section>
       )}

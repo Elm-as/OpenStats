@@ -95,7 +95,7 @@ export function VisualizationNode({ id, data }: NodeProps<Node<CanvasNodeData>>)
           <NodeLabel>Couleur / Grouper par</NodeLabel>
           <NodeColumnSelect
             name="colorCol"
-            placeholder="-- Variable Couleur --"
+            placeholder="-- Variable couleur --"
             value={(data.colorCol as string) || ''}
             onChange={handleChange}
             columns={columns}
@@ -108,7 +108,7 @@ export function VisualizationNode({ id, data }: NodeProps<Node<CanvasNodeData>>)
           <NodeLabel>Taille des bulles</NodeLabel>
           <NodeColumnSelect
             name="sizeCol"
-            placeholder="-- Variable Taille --"
+            placeholder="-- Variable taille --"
             value={(data.sizeCol as string) || ''}
             onChange={handleChange}
             columns={columns}

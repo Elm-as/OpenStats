@@ -24,7 +24,7 @@ export function usePipelineRecipe(opts: UsePipelineRecipeOptions) {
   } = opts;
   const [buildRecipe, { isLoading: isBuilding }] = useBuildPipelineRecipeMutation();
   const [editableSteps, setEditableSteps] = useState<EditableStep[]>([]);
-  const [pipelineTitle, setPipelineTitle] = useState<string>('Pipeline Personnalisé');
+  const [pipelineTitle, setPipelineTitle] = useState<string>('Pipeline personnalisé');
   const [pipelineDesc, setPipelineDesc] = useState<string>('');
   const [pipelineWarnings, setPipelineWarnings] = useState<string[]>([]);
   const [showAddStepModal, setShowAddStepModal] = useState(false);

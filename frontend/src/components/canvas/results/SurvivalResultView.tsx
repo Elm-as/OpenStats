@@ -65,8 +65,8 @@ export const SurvivalResultView = ({ resultData }: { resultData: any }) => {
     const layout: Partial<Layout> = {
       title: {
         text: logRank
-          ? `Courbe de Survie Kaplan-Meier (Log-Rank p = ${Number(logRank.p_value).toFixed(4)})`
-          : 'Courbe de Survie Kaplan-Meier (IC 95%)',
+          ? `Courbe de survie Kaplan-Meier (Log-Rank p = ${Number(logRank.p_value).toFixed(4)})`
+          : 'Courbe de survie Kaplan-Meier (IC 95%)',
         font: { size: 14 },
       },
       xaxis: { title: { text: resultData.duration_column || 'Temps' } },
@@ -78,24 +78,24 @@ export const SurvivalResultView = ({ resultData }: { resultData: any }) => {
 
   return (
     <div className="space-y-5">
-      <Section title={`Analyse de Survie (${resultData.duration_column || ''})`} icon={Activity} color="#0284c7">
+      <Section title={`Analyse de survie (${resultData.duration_column || ''})`} icon={Activity} color="#0284c7">
         <SummaryStrip
           items={[
             { label: 'Observations', value: resultData.n_observations },
             { label: 'Événements', value: resultData.n_events },
-            { label: 'Survie Médiane', value: resultData.median_survival_time ?? 'Non atteinte', tone: 'success' },
+            { label: 'Survie médiane', value: resultData.median_survival_time ?? 'Non atteinte', tone: 'success' },
           ]}
         />
       </Section>
 
       {kmPlot.traces.length > 0 && (
-        <Section title="Courbe de Survie (Kaplan-Meier)" icon={TrendingUp} color="#0284c7">
+        <Section title="Courbe de survie (Kaplan-Meier)" icon={TrendingUp} color="#0284c7">
           <PlotlyChart data={kmPlot.traces} layout={kmPlot.layout} height={360} />
         </Section>
       )}
 
       {logRank && (
-        <Section title="Test du Log-Rank (Mantel-Cox)" icon={Activity} color="#0284c7">
+        <Section title="Test du log-Rank (Mantel-Cox)" icon={Activity} color="#0284c7">
           <SummaryStrip
             items={[
               { label: 'Comparaison', value: `${logRank.group1} vs ${logRank.group2}` },
@@ -108,9 +108,9 @@ export const SurvivalResultView = ({ resultData }: { resultData: any }) => {
       )}
 
       {km.length > 0 && (
-        <Section title="Table de Survie Kaplan-Meier & IC Greenwood (95%)" icon={BarChart2} color="#0284c7">
+        <Section title="Table de survie Kaplan-Meier & IC Greenwood (95%)" icon={BarChart2} color="#0284c7">
           <DataTable
-            headers={['Temps', 'À Risque', 'Événements', 'Censurés', 'Probabilité Survie', 'IC 95%']}
+            headers={['Temps', 'À Risque', 'Événements', 'Censurés', 'Probabilité survie', 'IC 95%']}
             rows={km.slice(0, 40).map((r: any) => [
               r.time,
               r.n_at_risk,
@@ -124,9 +124,9 @@ export const SurvivalResultView = ({ resultData }: { resultData: any }) => {
       )}
 
       {cox && (
-        <Section title="Régression de Cox (Hazard Ratios)" icon={TrendingUp} color="#059669">
+        <Section title="Régression de Cox (Hazard ratios)" icon={TrendingUp} color="#059669">
           <DataTable
-            headers={['Variable', 'Hazard Ratio (HR)', 'p-value']}
+            headers={['Variable', 'Hazard ratio (HR)', 'p-value']}
             rows={Object.keys(cox.hazard_ratios || {}).map((col: string) => [
               col,
               cox.hazard_ratios[col],

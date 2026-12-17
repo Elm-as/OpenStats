@@ -6,9 +6,9 @@ import { PCAResultView, CAResultView } from './PcaCaResultViews';
 import { MCAResultView } from './McaResultView';
 
 const METHODS = [
-  { key: 'pca', label: 'ACP — Analyse en Composantes Principales', icon: Layers },
-  { key: 'ca', label: 'AFC — Analyse Factorielle des Correspondances', icon: Grid3X3 },
-  { key: 'mca', label: 'ACM — Analyse des Correspondances Multiples', icon: Layers },
+  { key: 'pca', label: 'ACP — Analyse en composantes principales', icon: Layers },
+  { key: 'ca', label: 'AFC — Analyse factorielle des correspondances', icon: Grid3X3 },
+  { key: 'mca', label: 'ACM — Analyse des correspondances multiples', icon: Layers },
 ] as const;
 
 type MethodKey = (typeof METHODS)[number]['key'];

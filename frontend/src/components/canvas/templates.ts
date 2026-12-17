@@ -12,7 +12,7 @@ export interface CanvasTemplate {
 export const TEMPLATES: CanvasTemplate[] = [
   {
     id: 'blank',
-    name: 'Canvas Vierge',
+    name: 'Canvas vierge',
     description: 'Partez de zéro et construisez votre propre pipeline d\'analyse.',
     icon: '',
     nodes: [],
@@ -20,16 +20,16 @@ export const TEMPLATES: CanvasTemplate[] = [
   },
   {
     id: 'sales_analysis',
-    name: 'Analyse des Ventes',
+    name: 'Analyse des ventes',
     description: 'Pipeline type pour nettoyer et analyser des données de ventes (corrélations, tendances).',
     icon: '',
     nodes: [
-      { id: 'node_1', type: 'dataset', position: { x: 50, y: 150 }, data: { label: 'Source de Données' } },
-      { id: 'node_2', type: 'cleaning', position: { x: 300, y: 150 }, data: { label: 'Nettoyage des Données' } },
-      { id: 'node_3', type: 'descriptiveNumeric', position: { x: 550, y: 50 }, data: { label: 'Statistiques Descriptives' } },
-      { id: 'node_4', type: 'correlation', position: { x: 550, y: 250 }, data: { label: 'Analyse de Corrélation' } },
-      { id: 'node_5', type: 'insights', position: { x: 850, y: 150 }, data: { label: 'Génération Insights IA' } },
-      { id: 'node_6', type: 'output', position: { x: 1100, y: 150 }, data: { label: 'Export Rapport PDF' } },
+      { id: 'node_1', type: 'dataset', position: { x: 50, y: 150 }, data: { label: 'Source de données' } },
+      { id: 'node_2', type: 'cleaning', position: { x: 300, y: 150 }, data: { label: 'Nettoyage des données' } },
+      { id: 'node_3', type: 'descriptiveNumeric', position: { x: 550, y: 50 }, data: { label: 'Statistiques descriptives' } },
+      { id: 'node_4', type: 'correlation', position: { x: 550, y: 250 }, data: { label: 'Analyse de corrélation' } },
+      { id: 'node_5', type: 'insights', position: { x: 850, y: 150 }, data: { label: 'Génération insights IA' } },
+      { id: 'node_6', type: 'output', position: { x: 1100, y: 150 }, data: { label: 'Export rapport PDF' } },
     ],
     edges: [
       { id: 'e1-2', source: 'node_1', target: 'node_2', type: 'animatedDataEdge' },
@@ -46,11 +46,11 @@ export const TEMPLATES: CanvasTemplate[] = [
     description: 'Idéal pour un mémoire ou un projet (ACP, statistiques, tests d\'hypothèses).',
     icon: '',
     nodes: [
-      { id: 'node_1', type: 'dataset', position: { x: 50, y: 150 }, data: { label: 'Données Étude' } },
-      { id: 'node_2', type: 'typing', position: { x: 300, y: 150 }, data: { label: 'Vérification Types' } },
-      { id: 'node_3', type: 'pca', position: { x: 550, y: 50 }, data: { label: 'Analyse Composantes Principales' } },
-      { id: 'node_4', type: 'testCompareMeans', position: { x: 550, y: 250 }, data: { label: 'Comparaison Moyennes (T-Test)' } },
-      { id: 'node_5', type: 'visualization', position: { x: 850, y: 150 }, data: { label: 'Génération Graphiques' } },
+      { id: 'node_1', type: 'dataset', position: { x: 50, y: 150 }, data: { label: 'Données étude' } },
+      { id: 'node_2', type: 'typing', position: { x: 300, y: 150 }, data: { label: 'Vérification types' } },
+      { id: 'node_3', type: 'pca', position: { x: 550, y: 50 }, data: { label: 'Analyse composantes principales' } },
+      { id: 'node_4', type: 'testCompareMeans', position: { x: 550, y: 250 }, data: { label: 'Comparaison moyennes (T-Test)' } },
+      { id: 'node_5', type: 'visualization', position: { x: 850, y: 150 }, data: { label: 'Génération graphiques' } },
     ],
     edges: [
       { id: 'e1-2', source: 'node_1', target: 'node_2', type: 'animatedDataEdge', data: { color: '#38bdf8', speed: '2s', speedOffset: '1s' } },
@@ -62,16 +62,16 @@ export const TEMPLATES: CanvasTemplate[] = [
   },
   {
     id: 'quick_cleaning',
-    name: 'Nettoyage Rapide',
+    name: 'Nettoyage rapide',
     description: 'Pipeline express : détection de types, nettoyage automatique, transformation et statistiques de contrôle.',
     icon: '',
     nodes: [
       { id: 'node_1', type: 'dataset', position: { x: 50, y: 150 }, data: { label: 'Fichier source' } },
-      { id: 'node_2', type: 'typing', position: { x: 300, y: 150 }, data: { label: 'Détection de Types' } },
+      { id: 'node_2', type: 'typing', position: { x: 300, y: 150 }, data: { label: 'Détection de types' } },
       { id: 'node_3', type: 'cleaning', position: { x: 550, y: 80 }, data: { label: 'Nettoyage Auto', strategy: 'auto' } },
       { id: 'node_4', type: 'transform', position: { x: 550, y: 250 }, data: { label: 'Normalisation' } },
-      { id: 'node_5', type: 'descriptiveNumeric', position: { x: 850, y: 150 }, data: { label: 'Statistiques de Contrôle' } },
-      { id: 'node_6', type: 'output', position: { x: 1100, y: 150 }, data: { label: 'Export Résultat' } },
+      { id: 'node_5', type: 'descriptiveNumeric', position: { x: 850, y: 150 }, data: { label: 'Statistiques de contrôle' } },
+      { id: 'node_6', type: 'output', position: { x: 1100, y: 150 }, data: { label: 'Export résultat' } },
     ],
     edges: [
       { id: 'e1-2', source: 'node_1', target: 'node_2', type: 'animatedDataEdge', data: { color: '#10b981', speed: '2s', speedOffset: '1s' } },
@@ -84,7 +84,7 @@ export const TEMPLATES: CanvasTemplate[] = [
   },
   {
     id: 'full_statistical_analysis',
-    name: 'Analyse Statistique Complète',
+    name: 'Analyse statistique complète',
     description: 'Pipeline exhaustif : détection de types, descriptif, corrélations, VIF, ACP, ACM, clustering, régression et classification.',
     icon: '',
     nodes: [

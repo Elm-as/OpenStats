@@ -206,25 +206,25 @@ export function PythonNode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
             <div className="space-y-3 bg-surface-950 p-3 rounded-xl border border-white/[0.06] nodrag nopan nowheel">
               <div>
                 <label className="text-[10px] font-semibold text-surface-400 block mb-1">
-                  Type de Transformation :
+                  Type de transformation :
                 </label>
                 <select
                   value={builderType}
                   onChange={e => setBuilderType(e.target.value as any)}
                   className="w-full bg-surface-900 border border-white/10 rounded-lg p-2 text-xs text-surface-200"
                 >
-                  <option value="math">Opération Mathématique (+, -, *, /)</option>
+                  <option value="math">Opération mathématique (+, -, *, /)</option>
                   <option value="filter">Filtrer les lignes selon un seuil</option>
                   <option value="fillna">Remplir les valeurs manquantes (Imputation)</option>
                   <option value="zscore">Normalisation Z-Score (Centrage &amp; Réduction)</option>
-                  <option value="bining">Discrétisation en Quartiles (Q1-Q4)</option>
-                  <option value="date">Extraction de Date (Année, Mois)</option>
+                  <option value="bining">Discrétisation en quartiles (Q1-Q4)</option>
+                  <option value="date">Extraction de date (Année, Mois)</option>
                 </select>
               </div>
 
               <div>
                 <label className="text-[10px] font-semibold text-surface-400 block mb-1">
-                  Colonne Cible :
+                  Colonne cible :
                 </label>
                 <select
                   value={targetCol1}

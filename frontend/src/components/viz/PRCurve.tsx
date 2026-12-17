@@ -15,7 +15,7 @@ interface Props {
   title?: string;
 }
 
-export default function PRCurve({ curves, baseline, height = 400, title = 'Courbe Précision-Rappel' }: Props) {
+export default function PRCurve({ curves, baseline, height = 400, title = 'Courbe précision-Rappel' }: Props) {
   const theme = useCurrentTheme();
   const { traces, layout } = useMemo(() => {
     const tr: Data[] = curves.map((c, i) => ({

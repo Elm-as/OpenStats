@@ -10,7 +10,7 @@ export function PCANode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
   return (
     <NodeShell id={id} data={data} color="#4e96e3" icon={Layers} title="ACP" hasInput>
       <div className="text-surface-400 text-[11px] leading-relaxed mb-2">
-        Analyse en Composantes Principales : valeurs propres, cercle des corrélations, biplot.
+        Analyse en composantes principales : valeurs propres, cercle des corrélations, biplot.
       </div>
       <div>
         <NodeLabel>Nb composantes</NodeLabel>
@@ -36,11 +36,11 @@ export function CANode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
       </div>
       <div>
         <NodeLabel>Variable en ligne</NodeLabel>
-        <NodeColumnSelect name="rowCol" placeholder="-- Variable Ligne --" value={(data.rowCol as string) || ''} onChange={handleChange} columns={columns} />
+        <NodeColumnSelect name="rowCol" placeholder="-- Variable ligne --" value={(data.rowCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
       <div>
         <NodeLabel>Variable en colonne</NodeLabel>
-        <NodeColumnSelect name="colCol" placeholder="-- Variable Colonne --" value={(data.colCol as string) || ''} onChange={handleChange} columns={columns} />
+        <NodeColumnSelect name="colCol" placeholder="-- Variable colonne --" value={(data.colCol as string) || ''} onChange={handleChange} columns={columns} />
       </div>
     </NodeShell>
   );
@@ -50,7 +50,7 @@ export function MCANode({ id, data }: NodeProps<Node<CanvasNodeData>>) {
   return (
     <NodeShell id={id} data={data} color="#4e96e3" icon={Layers} title="ACM" hasInput>
       <div className="text-surface-400 text-[11px] leading-relaxed">
-        Analyse des Correspondances Multiples. Nuage des modalités, η², contributions.
+        Analyse des correspondances multiples. Nuage des modalités, η², contributions.
       </div>
     </NodeShell>
   );

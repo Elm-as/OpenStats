@@ -144,7 +144,7 @@ export function DescriptiveResults({ stats, type }: { stats: DescriptiveStats; t
         <div className="card">
           <div className="flex items-center gap-2 mb-4">
             <Clock className="w-5 h-5 text-cyan-500" />
-            <h3 className="font-semibold" style={{ color: 'var(--ui-text)' }}>Dimensions Temporelles & Index</h3>
+            <h3 className="font-semibold" style={{ color: 'var(--ui-text)' }}>Dimensions temporelles & Index</h3>
             <span className="ui-tag ui-tag-accent ui-num">{temporalEntries.length} index</span>
           </div>
           <div className="overflow-x-auto">
@@ -178,7 +178,7 @@ export function DescriptiveResults({ stats, type }: { stats: DescriptiveStats; t
         <div className="card">
           <div className="flex items-center gap-2 mb-4">
             <Tag className="w-5 h-5 text-amber-500" />
-            <h3 className="font-semibold" style={{ color: 'var(--ui-text)' }}>Identifiants & Clés Techniques</h3>
+            <h3 className="font-semibold" style={{ color: 'var(--ui-text)' }}>Identifiants & Clés techniques</h3>
             <span className="ui-tag ui-tag-warning ui-num">{idEntries.length} clé(s)</span>
           </div>
           <div className="overflow-x-auto">
