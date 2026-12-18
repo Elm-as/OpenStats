@@ -208,6 +208,9 @@ def run_advanced_analysis(dataset_id):
         "powerAnalysis",
         "equivalenceTest",
     }
+    from app.api.v1.analysis.atelier_capabilities import CLES_ATELIER
+
+    allowed_keys |= set(CLES_ATELIER)
     if analysis_key not in allowed_keys:
         return jsonify({"error": f"Analyse avancée '{analysis_key}' non supportée"}), 400
 

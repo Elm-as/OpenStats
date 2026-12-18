@@ -322,6 +322,9 @@ def get_capabilities(dataset_id):
     from app.api.v1.analysis.advanced_capabilities import build_advanced_capabilities
     analyses.extend(build_advanced_capabilities(numeric_cols, categorical_cols, temporal_cols, binary_cols, all_cols_list))
 
+    from app.api.v1.analysis.atelier_capabilities import build_atelier_capabilities
+    analyses.extend(build_atelier_capabilities(numeric_cols, temporal_cols, all_cols_list))
+
     return jsonify({
         "dataset_id": dataset_id,
         "columns": {

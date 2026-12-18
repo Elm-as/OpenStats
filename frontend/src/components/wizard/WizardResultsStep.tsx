@@ -27,6 +27,7 @@ import { SurvivalResultView } from '../canvas/results/SurvivalResultView';
 import { CausalResultView } from '../canvas/results/StatisticalTestsResultView';
 import { PanelResultView } from '../canvas/results/PanelResultView';
 import { AnalyticResultView } from '../canvas/results/AnalyticResultView';
+import { ResultatAtelier, CLES_VUE_ATELIER } from './ResultatAtelier';
 const ExtensionPanel = React.lazy(() => import('../extension/ExtensionPanel'));
 
 interface WizardResultsStepProps {
@@ -124,6 +125,9 @@ export function WizardResultsStep({
           )}
           {advancedResult.key === 'equivalenceTest' && (
             <AnalyticResultView resultData={advancedResult.data} titre="Test d'équivalence (TOST)" couleur="#059669" />
+          )}
+          {CLES_VUE_ATELIER.has(advancedResult.key) && (
+            <ResultatAtelier cle={advancedResult.key} resultData={advancedResult.data} />
           )}
         </>
       )}
